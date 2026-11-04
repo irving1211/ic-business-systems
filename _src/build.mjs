@@ -10,7 +10,10 @@ import { strings } from "./strings.mjs";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const ORIGIN = "https://icbusinesssystems.com";
-const ASSET_VERSION = "24";
+const ASSET_VERSION = "25";
+// Public Cloudflare Turnstile site key (widget "icbusinesssystems.com contact form", Irving's Cloudflare account;
+// the matching secret is TURNSTILE_SECRET_KEY on the Pages project). Empty string = the form skips Turnstile.
+const TURNSTILE_SITEKEY = "0x4AAAAAAFzIEdDfNswGYp-_";
 // Last content update: shown in each page byline and used as dateModified in its structured data.
 const UPDATED = "2026-10-29";
 const UPDATED_TEXT = { en: "October 29, 2026", es: "29 de octubre de 2026" };
@@ -23,8 +26,12 @@ const service = (svc, en, es, rel) => ({
 });
 const PAGES = {
   index: { en: "/", es: "/es/", out: { en: "index.html", es: "es/index.html" } },
-  audit: { en: "/audit.html", es: "/es/audit.html", out: { en: "audit.html", es: "es/audit.html" } },
-  thanks: { en: "/thanks.html", es: "/es/gracias.html", out: { en: "thanks.html", es: "es/gracias.html" } },
+  // Public paths are extensionless: Cloudflare Pages 308-redirects /x.html to /x, and GitHub Pages serves /x from x.html too.
+  audit: { en: "/audit", es: "/es/audit", out: { en: "audit.html", es: "es/audit.html" } },
+  thanks: { en: "/thanks", es: "/es/gracias", out: { en: "thanks.html", es: "es/gracias.html" } },
+  // Hosts serve a top-level 404.html for unknown URLs (without it Cloudflare Pages answers 200 with the home page).
+  // English only; `es` is where the language switch on that page goes.
+  notFound: { en: "/404.html", es: "/es/", out: { en: "404.html" } },
   web: service("web", "/websites-for-plumbers-hvac/", "/es/sitios-web-para-plomeros-hvac/", ["gbp", "analytics", "squarespace"]),
   gbp: service("gbp", "/google-business-profile/", "/es/perfil-de-google-business/", ["gbpSuspended", "web", "aiCheck"]),
   gbpSuspended: service("gbpSuspended", "/google-business-profile-suspended/", "/es/perfil-de-google-suspendido/", ["gbp", "aiCheck", "web"]),
@@ -69,6 +76,7 @@ function render(tpl, lang, page) {
     thanksPath: PAGES.thanks[lang],
     auditPath: PAGES.audit[lang],
     v: ASSET_VERSION,
+    turnstileSitekey: TURNSTILE_SITEKEY,
     updated: UPDATED,
     updatedText: UPDATED_TEXT[lang],
   };
@@ -118,6 +126,7 @@ const allUsed = new Set();
 for (const page of Object.keys(PAGES)) {
   const tpl = readLf(join(SRC, "pages", (PAGES[page].tpl || page) + ".html"));
   for (const lang of ["en", "es"]) {
+    if (!PAGES[page].out[lang]) continue;
     const { html, used } = render(tpl, lang, page);
     used.forEach((k) => allUsed.add(k));
     const outPath = join(ROOT, PAGES[page].out[lang]);
@@ -131,7 +140,7 @@ for (const page of Object.keys(PAGES)) {
   }
 }
 // sitemap.xml (indexable pages only; thanks pages are noindex) with hreflang alternates, plus robots.txt
-const INDEXABLE = Object.keys(PAGES).filter((page) => page !== "thanks");
+const INDEXABLE = Object.keys(PAGES).filter((page) => page !== "thanks" && page !== "notFound");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${INDEXABLE.flatMap((page) => ["en", "es"].map((lang) => `  <url>

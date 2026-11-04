@@ -518,8 +518,10 @@
 
         <div class="form-card" id="quote-form">
           <noscript><p class="form-privacy">{{t:form.noscript}} <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
-          <!-- Spam guard: no action in the HTML. site.js sets the (base64) FormSubmit endpoint on a real submit,
-               so bots that read the HTML and post the fields directly have nowhere to send them. -->
+          <!-- Spam guard: no action in the HTML. On a real submit site.js POSTs to /api/contact (Pages Function). Until that
+               function has a mail provider it answers "not_configured" and site.js posts to FormSubmit instead, using the
+               base64 endpoint below (kept out of the HTML text so bots that read the page have nowhere to send fields).
+               The _subject/_captcha/_template/_blacklist/_autoresponse/_next fields are FormSubmit's; the function reads only _subject. -->
           <form class="review-form" method="POST" aria-label="{{t:form.label}}" data-review-form
                 data-ep="aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2lydmluZ2NhcnJpb24uMTdAZ21haWwuY29t"
                 data-err-site="{{t:form.errSite}}" data-err-name="{{t:form.errName}}" data-err-email="{{t:form.errEmail}}" data-err-phone="{{t:form.errPhone}}"
@@ -528,6 +530,7 @@
                 data-subject-review="{{t:form.subject}}" data-subject-consulting="{{t:form.subject.consulting}}" data-subject-support="{{t:form.subject.support}}" data-subject-ongoing="{{t:form.subject.ongoing}}" data-subject-project="{{t:form.subject.project}}"
                 data-autoresponse-review="{{t:form.autoresponse}}" data-autoresponse-paid="{{t:form.autoresponsePaid}}"
                 data-topic-consulting="{{t:topic.consulting}}" data-topic-support="{{t:topic.support}}" data-topic-ongoing="{{t:topic.ongoing}}" data-topic-project="{{t:topic.project}}"
+                data-err-send="{{t:form.errSend}}" data-err-verify="{{t:form.errVerify}}" data-turnstile="{{@turnstileSitekey}}"
                 data-next="{{@thanksAbs}}">
             <input type="hidden" name="_subject" value="{{t:form.subject}}">
             <input type="hidden" name="_captcha" value="false">
@@ -582,6 +585,8 @@
               <label for="f-message">{{t:form.message}}</label>
               <textarea id="f-message" name="message" rows="3" maxlength="2000" placeholder="{{t:form.messageHint}}"></textarea>
             </div>
+            <div class="turnstile-slot" data-turnstile-slot></div>
+            <p class="field-error send-error" role="alert" tabindex="-1" hidden></p>
             <button type="submit" class="button button-large button-block">{{t:form.submit}}</button>
             <p class="form-privacy">{{t:form.privacy}}</p>
           </form>

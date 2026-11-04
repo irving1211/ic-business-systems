@@ -3,7 +3,7 @@
    - Mobile menu
    - Hero request-flow loop (pausable; skipped for reduced motion)
    - "Follow one request" step demo (tabs)
-   - Review form: contact-method switch + accessible validation
+   - Review form: contact-method switch + accessible validation, POST to /api/contact (FormSubmit fallback)
    - Sticky CTA tucks away when the form is on screen
    - Plausible events (never form contents) */
 (() => {
@@ -163,6 +163,7 @@
     const methods = form.querySelectorAll('[name="contact_method"]');
     const submitBtn = form.querySelector('[type="submit"]');
     let started = false;
+    let startedAt = 0;
     let touched = false;
     ["pointerdown", "keydown", "input"].forEach((t) => form.addEventListener(t, (e) => { if (e.isTrusted) touched = true; }, true));
 
@@ -229,7 +230,9 @@
       return problems;
     };
 
-    form.addEventListener("focusin", () => { if (!started) { started = true; track("Review Form Start", { topic: topicSel.value }); } });
+    form.addEventListener("focusin", () => {
+      if (!started) { started = true; startedAt = performance.now(); track("Review Form Start", { topic: topicSel.value }); loadTurnstile(); }
+    });
     [site, name, contact].forEach((input) => input.addEventListener("input", () => { if (input.getAttribute("aria-invalid")) clearError(input); }));
 
     form.addEventListener("submit", (ev) => {
@@ -251,15 +254,74 @@
         track("Review Form Error", { fields: String(problems.length) });
         return;
       }
-      // Spam guard: the endpoint is only set after a real tap, click or key press in the form
+      // Spam guard: nothing is sent without a real tap, click or key press in the form
       // (every person does one to send it); scripted submits without one go nowhere.
-      if (!touched) { ev.preventDefault(); return; }
-      form.action = atob(form.dataset.ep);
+      ev.preventDefault();
+      if (!touched) return;
       summary.hidden = true;
+      setSendError("");
       submitBtn.disabled = true;
       submitBtn.textContent = form.dataset.sending;
       track("Quote Submit Attempted", { topic: topicSel.value });
+      whenHuman(send);
     });
+
+    /* Delivery: POST to /api/contact (Cloudflare Pages Function: origin check, honeypot, time trap, rate limit,
+       optional Turnstile, then email). While that function has no mail provider it answers 503 "not_configured"
+       and the form is posted to FormSubmit exactly as before (data-ep, base64). Delete data-ep once the function
+       is live and trusted, and the fallback goes with it. */
+    const sendError = form.querySelector(".send-error");
+    const setSendError = (msg) => { sendError.textContent = msg; sendError.hidden = !msg; if (msg) sendError.focus(); };
+    const fail = (msg) => { submitBtn.disabled = false; submitBtn.textContent = submitLabel; setSendError(msg); };
+    const viaFormSubmit = () => {
+      if (!form.dataset.ep) return fail(form.dataset.errSend);
+      form.action = atob(form.dataset.ep);
+      form.submit();                       // programmatic submit: does not run this handler again
+    };
+    const send = () => {
+      const data = new FormData(form);
+      data.set("elapsed_ms", String(Math.round(performance.now() - startedAt)));
+      fetch("/api/contact", { method: "POST", body: data, headers: { Accept: "application/json" }, credentials: "same-origin" })
+        .then((res) => res.json().catch(() => ({})).then((body) => ({ status: res.status, body })))
+        .then(({ status, body }) => {
+          if (body.ok && typeof body.redirect === "string" && /^\/(?!\/)/.test(body.redirect)) { location.assign(body.redirect); return; }
+          if (body.error === "not_configured" || status === 404 || status === 405) return viaFormSubmit();
+          fail(body.error === "verification" ? form.dataset.errVerify : form.dataset.errSend);
+        })
+        .catch(viaFormSubmit);             // offline or function down: the old path still works
+    };
+
+    /* Cloudflare Turnstile (managed mode, normally no click). Loaded on the first focus in the form, and only
+       when the page carries a site key. If it cannot load, the send goes ahead without a token and the server
+       decides. */
+    const slot = form.querySelector("[data-turnstile-slot]");
+    let tsState = "idle", tsToken = "", tsWaiting = null;
+    const tsDone = (token) => { tsToken = token; if (tsWaiting) { const go = tsWaiting; tsWaiting = null; go(); } };
+    function loadTurnstile() {
+      if (!form.dataset.turnstile || !slot || tsState !== "idle") return;
+      tsState = "loading";
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      sc.async = true;
+      sc.onload = () => {
+        try {
+          window.turnstile.render(slot, {
+            sitekey: form.dataset.turnstile, theme: "dark", appearance: "interaction-only", language: document.documentElement.lang,
+            callback: (t) => { tsState = "ready"; tsDone(t); },
+            "expired-callback": () => { tsToken = ""; },
+            "error-callback": () => { tsState = "failed"; tsDone(""); },
+          });
+        } catch (e) { tsState = "failed"; tsDone(""); }
+      };
+      sc.onerror = () => { tsState = "failed"; tsDone(""); };
+      document.head.appendChild(sc);
+    }
+    function whenHuman(go) {
+      if (!form.dataset.turnstile || tsToken || tsState === "failed") return go();
+      loadTurnstile();
+      tsWaiting = go;
+      setTimeout(() => { if (tsWaiting === go) { tsWaiting = null; go(); } }, 10000);
+    }
     // bfcache: re-enable the button if the visitor comes back
     const submitLabel = submitBtn.textContent;
     window.addEventListener("pageshow", () => { submitBtn.disabled = false; submitBtn.textContent = submitLabel; });

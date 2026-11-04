@@ -11,7 +11,7 @@
 
 - [Home (English)](https://icbusinesssystems.com/): services, live client sites, pricing, FAQ, free site review form
 - [Inicio (español)](https://icbusinesssystems.com/es/): the same page in Spanish
-- [Free website self-check](https://icbusinesssystems.com/audit.html): check a site in 90 seconds
+- [Free website self-check](https://icbusinesssystems.com/audit): check a site in 90 seconds
 
 ## Services
 

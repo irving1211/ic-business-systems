@@ -25,11 +25,11 @@
 
 {{> footer}}
 
-  <!-- Confirmed-success signal: FormSubmit redirects here (_next) only after accepting the request.
+  <!-- Confirmed-success signal: /api/contact (or FormSubmit's _next) sends the visitor here only after accepting the request.
        Event name kept as "Quote Submitted" so the RUNBOOK baseline stays comparable. -->
   <script>
     (function () {
-      // FormSubmit's _next carries ?topic=… for paid inquiries; the free review is the default text.
+      // The redirect carries ?topic=… for paid inquiries; the free review is the default text.
       var topic = new URLSearchParams(location.search).get('topic') || 'review';
       var lede = document.querySelector('.thanks-lede');
       var label = lede && lede.getAttribute('data-topic-' + topic);

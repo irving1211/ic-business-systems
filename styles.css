@@ -438,6 +438,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .error-summary ul { margin: 0; padding-left: 20px; }
 .error-summary a { color: var(--error); font-weight: 500; }
 .hp { display: none; }
+.turnstile-slot:not(:empty) { margin-bottom: 12px; }
+.send-error:not([hidden]) { padding: 12px 14px; border: 1px solid var(--error); border-radius: 6px; }
 .form-privacy { margin: 0; font-size: .875rem; color: var(--ink-muted); }
 
 /* footer */
@@ -512,6 +514,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 /* ---------------- before/after compare (work spread + case study) ----------------
    The range input sits over the whole image: native keyboard, touch and screen-reader support.
    Without JS the divider stays at 50%, so both halves still show. */
+.compare { --pos: 50%; }
 .compare-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-card); }
 .compare-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .compare-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); object-position: center 30%; }

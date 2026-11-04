@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=24">
+  <link rel="stylesheet" href="/styles.css?v=25">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IC Business Systems">
@@ -241,7 +241,7 @@
 
         <article class="spread">
           <div class="spread-media">
-            <div class="browser compare" style="--pos: 50%">
+            <div class="browser compare">
               <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>smeredithplumbing.com</span></span>
               <div class="compare-stage">
                 <img class="compare-after" src="/images/work/smeredith-desktop-800.webp" srcset="/images/work/smeredith-desktop-800.webp 800w, /images/work/smeredith-desktop-1600.webp 1600w" sizes="(min-width: 1080px) 640px, 100vw" width="1600" height="1000" alt="After: the live smeredithplumbing.com homepage, “The plumber who answers the phone.”" loading="lazy" decoding="async">
@@ -584,13 +584,15 @@
               <li>The same free offer promised three different turnaround times.</li>
             </ol>
           </details>
-          <p class="review-self">Prefer to check it yourself first? <a href="/audit.html" data-track="Self Check Click">Check it yourself in 90 seconds <span aria-hidden="true">→</span></a></p>
+          <p class="review-self">Prefer to check it yourself first? <a href="/audit" data-track="Self Check Click">Check it yourself in 90 seconds <span aria-hidden="true">→</span></a></p>
         </div>
 
         <div class="form-card" id="quote-form">
           <noscript><p class="form-privacy">This form needs JavaScript. You can email me instead: <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
-          <!-- Spam guard: no action in the HTML. site.js sets the (base64) FormSubmit endpoint on a real submit,
-               so bots that read the HTML and post the fields directly have nowhere to send them. -->
+          <!-- Spam guard: no action in the HTML. On a real submit site.js POSTs to /api/contact (Pages Function). Until that
+               function has a mail provider it answers "not_configured" and site.js posts to FormSubmit instead, using the
+               base64 endpoint below (kept out of the HTML text so bots that read the page have nowhere to send fields).
+               The _subject/_captcha/_template/_blacklist/_autoresponse/_next fields are FormSubmit's; the function reads only _subject. -->
           <form class="review-form" method="POST" aria-label="Free site review request" data-review-form
                 data-ep="aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2lydmluZ2NhcnJpb24uMTdAZ21haWwuY29t"
                 data-err-site="Add your website or Google listing so I know what to review." data-err-name="Add your name so I know who I'm writing to." data-err-email="Add an email address like name@business.com." data-err-phone="Add a phone number with at least 10 digits."
@@ -599,13 +601,14 @@
                 data-subject-review="IC Business Systems: free site review request" data-subject-consulting="IC Business Systems: consulting request" data-subject-support="IC Business Systems: monthly support request" data-subject-ongoing="IC Business Systems: ongoing consulting request" data-subject-project="IC Business Systems: project inquiry"
                 data-autoresponse-review="Thanks for asking for a site review. I got your request and will send your video and fixes within 3 business days. Irving, IC Business Systems" data-autoresponse-paid="Thanks for reaching out about {topic}. I got your message and will reply within 2 business days to set up a short call. Irving, IC Business Systems"
                 data-topic-consulting="consulting and troubleshooting" data-topic-support="monthly website support" data-topic-ongoing="ongoing consulting and implementation" data-topic-project="a new website or larger project"
-                data-next="https://icbusinesssystems.com/thanks.html">
+                data-err-send="That didn't send. Try again in a minute, or email irving@icbusinesssystems.com and I'll reply from there." data-err-verify="I couldn't confirm you're a person. Reload the page and try again, or email irving@icbusinesssystems.com." data-turnstile="0x4AAAAAAFzIEdDfNswGYp-_"
+                data-next="https://icbusinesssystems.com/thanks">
             <input type="hidden" name="_subject" value="IC Business Systems: free site review request">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_blacklist" value="wholesale prices, shop now, buy backlinks, guest post, casino, viagra, cialis">
             <input type="hidden" name="_autoresponse" value="Thanks for asking for a site review. I got your request and will send your video and fixes within 3 business days. Irving, IC Business Systems">
-            <input type="hidden" name="_next" value="https://icbusinesssystems.com/thanks.html">
+            <input type="hidden" name="_next" value="https://icbusinesssystems.com/thanks">
             <input type="hidden" name="page_language" value="en">
             <div class="hp" aria-hidden="true"><label for="f-honey">Leave empty</label><input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
 
@@ -653,6 +656,8 @@
               <label for="f-message">Anything specific? (optional)</label>
               <textarea id="f-message" name="message" rows="3" maxlength="2000" placeholder="Missed calls, slow quotes, a page that looks dated…"></textarea>
             </div>
+            <div class="turnstile-slot" data-turnstile-slot></div>
+            <p class="field-error send-error" role="alert" tabindex="-1" hidden></p>
             <button type="submit" class="button button-large button-block">Send it to Irving</button>
             <p class="form-privacy">I'll reply within 3 business days. Your details are only used to reply to you.</p>
           </form>
@@ -685,7 +690,7 @@
         </ul>
       </nav>
       <ul class="footer-links">
-        <li><a href="/audit.html">Check your site in 90 seconds</a></li>
+        <li><a href="/audit">Check your site in 90 seconds</a></li>
         <li><a href="/es/" lang="ES" data-track="Language Switch">Español</a></li>
         <li><a href="https://www.fiverr.com/irving1211" target="_blank" rel="noopener me" data-track="Fiverr Click">Also on Fiverr</a></li>
         <li>© 2026 IC Business Systems</li>
@@ -723,6 +728,6 @@
       track('Quote Prefill Success');
     }).catch(() => { try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {} track('Quote Prefill Failed'); });
   </script>
-  <script src="/site.js?v=24" defer></script>
+  <script src="/site.js?v=25" defer></script>
 </body>
 </html>
