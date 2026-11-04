@@ -9,3 +9,8 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+dist/
+.wrangler/
+.dev.vars
+node_modules/

@@ -1,3 +1,14 @@
 # GitHub Pages (Jekyll) skips dot-folders by default; publish .well-known/security.txt.
 include:
   - .well-known
+# Cloudflare Pages migration files live in this repo too; do not publish them as static files on GitHub Pages
+# (rollback path). _src/ and _headers-style underscore names are already skipped by Jekyll.
+exclude:
+  - functions
+  - test
+  - dist
+  - package.json
+  - package-lock.json
+  - node_modules
+  - README-CLOUDFLARE.md
+  - wrangler.toml
