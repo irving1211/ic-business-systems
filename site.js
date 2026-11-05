@@ -376,7 +376,9 @@
         return;
       }
       setEmailError("");
-      if (!gTouched) return;               // scripted submit with no real tap, click or key press: send nothing
+      // Scripted submit with no real tap, click or key press: send nothing, but never fail silently
+      // (the normal message with the email fallback, so a person on an odd device still has a way through).
+      if (!gTouched) { gFail(guide.dataset.errSend); return; }
       const body = { email };
       const business = gBusiness.value.trim();
       const website = gWebsite.value.trim();
@@ -390,10 +392,13 @@
       gBusy = true;
       gSubmit.disabled = true;
       gSubmit.textContent = guide.dataset.sending;
-      fetch(guide.dataset.endpoint, {
+      const init = {
         method: "POST", mode: "cors", credentials: "omit",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-      })
+      };
+      // Give up after 15 s (rejects with TimeoutError -> the normal failure message). Older browsers: no timeout.
+      if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") init.signal = AbortSignal.timeout(15000);
+      fetch(guide.dataset.endpoint, init)
         .then((res) => res.json().catch(() => ({})).then((data) => ({ status: res.status, data })))
         .then(({ status, data }) => {
           if (status >= 200 && status < 300 && data && data.ok === true) {

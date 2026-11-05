@@ -143,15 +143,15 @@
       <div class="wrap guide-grid">
         <!-- Form first in the source (first thing on a phone); on wide screens the CSS puts it in the right column. -->
         <div class="form-card guide-card">
-          <noscript><p class="form-privacy">This form needs JavaScript. Email me and I'll send you the checklist: <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
+          <noscript><p class="form-privacy">This form needs JavaScript. Email me and I'll reply with the checklist: <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
           <!-- No action in the HTML: site.js POSTs JSON to the icbs-agency Worker (data-endpoint) and shows the download
                only after it answers {ok:true}. company_website_hp is the honeypot the Worker checks. -->
           <form class="review-form guide-form" method="post" aria-labelledby="form-title" data-guide-form
                 data-endpoint="https://agency.icbusinesssystems.com/api/leads/public" data-magnet="gbp-checklist"
-                data-err-email="Add an email address like name@business.com." data-err-send="That didn't go through. Try again in a minute, or email irving@icbusinesssystems.com and I'll send you the checklist." data-err-busy="Too many tries from this connection. Wait a bit, or email irving@icbusinesssystems.com and I'll send you the checklist." data-sending="Sending…">
+                data-err-email="Add an email address like name@business.com." data-err-send="That didn't go through. Try again in a minute, or email irving@icbusinesssystems.com and I'll reply with the checklist." data-err-busy="Too many tries from this connection. Wait a bit, or email irving@icbusinesssystems.com and I'll reply with the checklist." data-sending="Sending…">
             <div>
               <h2 id="form-title" class="guide-form-title">Get the free checklist</h2>
-              <p class="guide-form-lede">Tell me where to send it. The download opens right here, no account needed.</p>
+              <p class="guide-form-lede">Tell me where to reach you. The download opens right here, no account needed.</p>
             </div>
             <div class="hp" aria-hidden="true"><label for="g-hp">Leave empty</label><input type="text" id="g-hp" name="company_website_hp" tabindex="-1" autocomplete="off"></div>
             <div class="field">
@@ -169,7 +169,7 @@
             </div>
             <p class="field-error send-error" role="alert" tabindex="-1" hidden></p>
             <button type="submit" class="button button-large button-block">Get the checklist</button>
-            <p class="form-privacy">I use your email for this guide and an occasional tip from me. Ask me to stop anytime and I will. I never sell or share it.</p>
+            <p class="form-privacy">I'll only use your email to follow up about this guide. I never sell or share it.</p>
           </form>
 
           <div class="guide-done" data-guide-done tabindex="-1" role="region" aria-labelledby="done-title" hidden>

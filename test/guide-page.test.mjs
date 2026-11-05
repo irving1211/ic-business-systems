@@ -142,3 +142,26 @@ test("PDF source: first person, no italics, no AI wording, booking link from the
   assert.ok(src.includes("{{BOOKING_URL}}"), "booking link is filled in from _src/links.mjs at build time");
   assert.ok(BOOKING_URL.length > 1);
 });
+
+// Phase 1 sends no email: nothing on the page, in the strings or in the PDF may say the guide or tips are emailed.
+const EMAIL_PROMISE_EN = /where to send it|occasional tip|tips? (by|in your) email|check your (inbox|email)|in your inbox|email(ed)? (it )?to you|we['’]ll (send|email)|I['’]ll (send|email)|send(s)? you the (guide|checklist|pdf)|arrives? by email|delivery email|newsletter|weekly email/i;
+const EMAIL_PROMISE_ES = /a dónde mandarla|consejo de vez en cuando|revisa tu (correo|bandeja)|te (la )?mand(o|amos|aremos)|te (la )?env(ío|iamos|iaremos)|por correo te|boletín/i;
+
+test("no copy promises that the guide (or anything else) is emailed: page, strings, PDF", async () => {
+  const { strings } = await import("../_src/strings.mjs");
+  const html = read(PAGE);
+  assert.doesNotMatch(visibleText(main(html)), EMAIL_PROMISE_EN, "page main");
+  for (const m of html.matchAll(/data-[\w-]+="([^"]*)"/g)) assert.doesNotMatch(m[1], EMAIL_PROMISE_EN, "data attribute: " + m[1]);
+  for (const k of Object.keys(strings.en).filter((k) => k.startsWith("guide."))) {
+    assert.doesNotMatch(strings.en[k], EMAIL_PROMISE_EN, "en " + k);
+    assert.doesNotMatch(strings.es[k], EMAIL_PROMISE_ES, "es " + k);
+  }
+  assert.doesNotMatch(visibleText(read(PDF_SRC)), EMAIL_PROMISE_EN, "PDF source");
+});
+
+test("footer links to the guide through the build's URL helper, English path on every page", () => {
+  assert.match(read("_src/partials/footer.html"), /href="\{\{url:guideGbp\}\}"/);
+  for (const page of ["index.html", "es/index.html", "es/perfil-de-google-business/index.html", PAGE]) {
+    assert.match(read(page), /<a href="\/guides\/google-profile-checklist" hreflang="en">/, page);
+  }
+});

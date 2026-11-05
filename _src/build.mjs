@@ -102,10 +102,10 @@ function render(tpl, lang, page) {
     if (!v) throw new Error(`{{${name}}} used in ${page}, which has no value for it`);
     return v;
   });
-  // {{url:pageKey}} = that page's path in the current language
+  // {{url:pageKey}} = that page's path in the current language (English-only pages: always the English path)
   tpl = tpl.replace(/\{\{url:(\w+)\}\}/g, (_, key) => {
     if (!PAGES[key]) throw new Error(`Unknown page "${key}" in {{url:}} (${page})`);
-    return PAGES[key][lang];
+    return PAGES[key].enOnly ? PAGES[key].en : PAGES[key][lang];
   });
   const used = new Set();
   let out = tpl

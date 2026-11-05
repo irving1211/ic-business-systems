@@ -97,7 +97,7 @@ function buildPage() {
   return { body, form, email, emailErr, business, website, hp, sendErr, submit, done, download };
 }
 
-function run({ search = "", fetchImpl } = {}) {
+function run({ search = "", fetchImpl, AbortSignal } = {}) {
   const page = buildPage();
   const calls = [];
   const events = [];
@@ -121,6 +121,7 @@ function run({ search = "", fetchImpl } = {}) {
     window: win, document: doc, fetch, URLSearchParams, setTimeout, clearTimeout, console, JSON, Promise,
     location: { search, pathname: "/guides/google-profile-checklist", assign() {} },
     history: { replaceState() {} }, performance: { now: () => 1000 }, atob,
+    ...(AbortSignal ? { AbortSignal } : {}),
   };
   vm.createContext(ctx);
   vm.runInContext(SITE_JS, ctx);
@@ -206,13 +207,80 @@ for (const [label, fetchImpl, msg] of [
   });
 }
 
-test("scripted submit with no real interaction sends nothing", async () => {
+test("scripted submit with no real interaction sends nothing and shows the normal send error", async () => {
   const p = run({ fetchImpl: okJson({ ok: true }) });
   p.email.value = "bot@example.com";
   p.form.dispatch("submit");
   await settle();
   assert.equal(p.calls.length, 0);
   assert.equal(p.done.hidden, true);
+  assert.equal(p.sendErr.hidden, false, "never fails silently");
+  assert.equal(p.sendErr.textContent, "That didn't go through.");
+  assert.equal(p.sendErr.focused, true);
+});
+
+test("double submit while the first request is pending sends exactly one request", async () => {
+  let release;
+  const p = run({ fetchImpl: () => new Promise((res) => { release = () => res(new Response(JSON.stringify({ ok: true }), { status: 200 })); }) });
+  fill(p);
+  p.form.dispatch("submit");
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.calls.length, 1);
+  assert.equal(p.submit.disabled, true);
+  release();
+  await settle();
+  assert.equal(p.calls.length, 1);
+  assert.equal(p.done.hidden, false);
+});
+
+test("the email error clears as soon as the visitor types", async () => {
+  const p = run({ fetchImpl: okJson({ ok: true }) });
+  fill(p, { email: "pat@" });
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.email.getAttribute("aria-invalid"), "true");
+  p.email.value = "pat@example-plumbing.com";
+  p.email.dispatch("input");
+  assert.equal(p.email.getAttribute("aria-invalid"), null);
+  assert.equal(p.emailErr.hidden, true);
+  assert.equal(p.emailErr.textContent, "");
+});
+
+test("send error receives focus on failure", async () => {
+  const p = run({ fetchImpl: okJson({ error: "could not save" }, 500) });
+  fill(p);
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.sendErr.focused, true);
+});
+
+test("request gets a 15 s AbortSignal.timeout and a timeout takes the normal failure path", async () => {
+  const timeouts = [];
+  const signal = { aborted: false };
+  const p = run({
+    AbortSignal: { timeout: (ms) => { timeouts.push(ms); return signal; } },
+    fetchImpl: async () => { throw Object.assign(new Error("signal timed out"), { name: "TimeoutError" }); },
+  });
+  fill(p);
+  p.form.dispatch("submit");
+  await settle();
+  assert.deepEqual(timeouts, [15000]);
+  assert.equal(p.calls[0].init.signal, signal);
+  assert.equal(p.done.hidden, true);
+  assert.equal(p.sendErr.hidden, false);
+  assert.equal(p.sendErr.textContent, "That didn't go through.");
+  assert.equal(p.submit.disabled, false);
+});
+
+test("without AbortSignal.timeout (older browsers) the request still goes out, with no signal", async () => {
+  const p = run({ AbortSignal: {}, fetchImpl: okJson({ ok: true }) });
+  fill(p);
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.calls.length, 1);
+  assert.equal(p.calls[0].init.signal, undefined);
+  assert.equal(p.done.hidden, false);
 });
 
 test("honeypot value is passed through so the Worker can drop the bot", async () => {
