@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Source of guides/google-profile-checklist.pdf. Rebuild with: node _src/guide-pdf.mjs
+     {{BOOKING_URL}} is filled in from _src/links.mjs. Letter size, 3 pages, ICBS noir/gold, Fraunces + IBM Plex, upright type only. -->
+<title>The Google Business Profile checklist · IC Business Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=block">
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  :root {
+    --noir: #0A0A0A; --noir-2: #161615; --gold: #D4AF37; --gold-ink: #80651F; --paper: #ECEBE6; --paper-soft: #F7F6F2;
+    --ink: #141412; --muted: #55534D; --rule: #D8D6CF; --on-dark: #FFFFFF; --on-dark-muted: #C9C5BD;
+    --display: "Fraunces", Georgia, serif; --sans: "IBM Plex Sans", Arial, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font: 400 10pt/1.42 var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .sheet { position: relative; width: 8.5in; height: 11in; overflow: hidden; break-after: page; page-break-after: always; background: #fff; }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+
+  /* top band */
+  .band { background: var(--noir); color: var(--on-dark); padding: 0.5in 0.6in 0.42in; }
+  .band-slim { padding: 0.26in 0.6in; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 10pt/1 var(--sans); letter-spacing: .01em; }
+  .mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 5px; background: var(--gold); color: var(--noir); font: 600 12pt/1 var(--display); }
+  .band-meta { font: 500 7.5pt/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .band-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.42in; }
+  .kicker { font: 500 8pt/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  h1 { font: 600 34pt/1.02 var(--display); letter-spacing: -.02em; max-width: 6.4in; }
+  h1 span { color: var(--gold); }
+  .sub { margin-top: 12px; font-size: 11.5pt; line-height: 1.45; color: var(--on-dark-muted); max-width: 6.2in; }
+  .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #2E2D2A; display: flex; gap: 14px; align-items: flex-start; max-width: 7.3in; }
+  .note p { font-size: 10pt; line-height: 1.5; color: var(--on-dark); }
+  .note .sig { flex: none; font: 500 7.5pt/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); width: 0.9in; padding-top: 2px; }
+
+  .body { padding: 0.32in 0.6in 0; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: var(--paper-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; margin-bottom: 0.24in; }
+  .how-step b { display: block; font: 500 7.5pt/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 5px; }
+  .how-step p { font-size: 9pt; line-height: 1.38; color: var(--ink); }
+
+  .sec { margin-bottom: 0.2in; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); margin-bottom: 4px; }
+  .sec-num { font: 600 9pt/1 var(--mono); color: var(--gold-ink); }
+  h2 { font: 600 15.5pt/1.1 var(--display); letter-spacing: -.01em; }
+  .sec-lede { margin-left: auto; font: 400 8.5pt/1.3 var(--sans); color: var(--muted); text-align: right; max-width: 2.8in; }
+  .items { list-style: none; }
+  .items li { display: grid; grid-template-columns: 18px 1.45in 1fr; gap: 0 10px; align-items: start; padding: 7px 0 7px; border-bottom: 1px solid var(--rule); }
+  .items li:last-child { border-bottom: 0; }
+  .box { width: 13px; height: 13px; border: 1.5px solid var(--ink); border-radius: 2px; margin-top: 2px; }
+  .items .what { font: 600 10pt/1.3 var(--sans); }
+  .items .good { font-size: 9.5pt; line-height: 1.4; color: var(--ink); }
+  .items .good .why { color: var(--muted); }
+  .never li { grid-template-columns: 18px 1fr; }
+  .x { width: 13px; height: 13px; margin-top: 2px; position: relative; }
+  .x::before, .x::after { content: ""; position: absolute; left: 6px; top: -1px; width: 2px; height: 15px; background: #A1271C; transform: rotate(45deg); }
+  .x::after { transform: rotate(-45deg); }
+
+  .record { border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 16px 6px; }
+  .record p.lede { font-size: 9.5pt; color: var(--muted); margin-bottom: 4px; }
+  .line { display: grid; grid-template-columns: 2.3in 1fr; align-items: end; gap: 10px; padding: 14px 0 3px; }
+  .line span { font: 600 9.5pt/1.2 var(--sans); }
+  .line .blank { display: block; border-bottom: 1px solid var(--muted); height: 15px; }
+
+  .panel { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin-top: 0.1in; }
+  .panel > div { padding: 14px 16px; }
+  .panel .tint { background: var(--paper-soft); border-right: 1px solid var(--rule); }
+  .panel h3 { font: 600 12pt/1.15 var(--display); margin-bottom: 8px; }
+  .panel p { font-size: 9.5pt; line-height: 1.45; }
+  .panel p + p { margin-top: 8px; }
+  .panel .muted { color: var(--muted); }
+  .sms { background: var(--noir); color: var(--on-dark); border-radius: 12px 12px 12px 3px; padding: 11px 13px; font-size: 9.5pt; line-height: 1.45; margin: 4px 0 10px; }
+  .sms b { color: var(--gold); font-weight: 500; }
+  .tag { display: block; font: 500 7.5pt/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 8px; }
+  .quick { display: grid; grid-template-columns: 1.6in repeat(3, 1fr); gap: 14px; align-items: start; background: var(--paper-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; }
+  .quick h3 { font: 600 12pt/1.15 var(--display); }
+  .quick p { font-size: 9pt; line-height: 1.4; }
+  .quick p b { display: block; font: 600 9pt/1.3 var(--mono); color: var(--gold-ink); margin-bottom: 3px; }
+
+  .close { position: absolute; left: 0; right: 0; bottom: 0; background: var(--noir); color: var(--on-dark); padding: 0.36in 0.6in 0.34in; display: grid; grid-template-columns: 1fr auto; gap: 8px 30px; align-items: center; }
+  .close h2 { font-size: 19pt; color: var(--on-dark); }
+  .close p { color: var(--on-dark-muted); font-size: 10pt; margin-top: 6px; max-width: 4.6in; }
+  .cta { display: inline-block; background: var(--gold); color: var(--noir); font: 600 10.5pt/1 var(--sans); padding: 12px 18px; border-radius: 4px; }
+  .close .contact { grid-column: 1 / -1; margin-top: 12px; padding-top: 12px; border-top: 1px solid #2E2D2A; display: flex; justify-content: space-between; font: 400 8pt/1.4 var(--mono); color: var(--on-dark-muted); letter-spacing: .02em; }
+  .close .contact b { color: var(--gold); font-weight: 500; }
+
+  .foot { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.3in; display: flex; justify-content: space-between; font: 400 7.5pt/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="sheet">
+  <header class="band">
+    <div class="band-top">
+      <div class="brand"><span class="mark">IC</span> IC Business Systems</div>
+      <div class="band-meta">Free guide · 3 pages</div>
+    </div>
+    <p class="kicker">For plumbers, HVAC, electricians and other local trades</p>
+    <h1>The Google Business Profile <span>checklist</span></h1>
+    <p class="sub">Every part of your Google profile, what good looks like, and the mistakes to stay away from. In plain words, in the order that matters most for a service business.</p>
+    <div class="note">
+      <span class="sig">From Irving</span>
+      <p>I’m Irving Carrion. When I clean up a Google profile for a trade business, these are the checks I go through first. Most fixes take a few minutes, so do them in one sitting with this list next to you.</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="how">
+      <div class="how-step"><b>1 · Look</b><p>Open your profile the way a customer does: search your business name on your phone, in a private tab.</p></div>
+      <div class="how-step"><b>2 · Mark</b><p>Go down the list. Tick the box when a line is right. Circle it when it needs fixing.</p></div>
+      <div class="how-step"><b>3 · Fix</b><p>Sign in to Google, search “my business”, and fix the circled lines in your profile.</p></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">01</span><h2>The basics that decide whether you get the call</h2></div>
+      <ul class="items">
+        <li><span class="box"></span><span class="what">Business name</span><span class="good">Your real name, exactly as it’s on your van and your website. <span class="why">No towns, services or slogans added: Google’s rules forbid it, and it can get the profile suspended.</span></span></li>
+        <li><span class="box"></span><span class="what">Main category</span><span class="good">The most specific one that’s true: “Plumber”, not “Plumbing supply store”. <span class="why">Google uses it to match you to searches.</span></span></li>
+        <li><span class="box"></span><span class="what">Other categories</span><span class="good">The other ones that are true. <span class="why">Skip any service you don’t actually sell.</span></span></li>
+        <li><span class="box"></span><span class="what">Service area</span><span class="good">The towns you really work in, within about 2 hours’ drive of your base. <span class="why">Work from home? Hide your street address.</span></span></li>
+        <li><span class="box"></span><span class="what">Hours</span><span class="good">The hours customers can reach you, the same as on your website. <span class="why">Only list 24 hours if you really pick up at 2 AM.</span></span></li>
+        <li><span class="box"></span><span class="what">Phone</span><span class="good">Your main local number, the same one that’s on your website and your truck.</span></li>
+        <li><span class="box"></span><span class="what">Website link</span><span class="good">Goes to your own website, and the page it opens works on a phone.</span></li>
+        <li><span class="box"></span><span class="what">Who holds the login</span><span class="good">You are an owner on the profile and know which Google account it’s on. <span class="why">Not only a past web person or an employee who left.</span></span></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="foot"><span>The Google Business Profile checklist · Irving Carrion</span><span>1 / 3</span></footer>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="sheet">
+  <header class="band band-slim">
+    <div class="brand"><span class="mark">IC</span> IC Business Systems</div>
+    <div class="band-meta">Google profile checklist</div>
+  </header>
+  <div class="body">
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">02</span><h2>What makes people pick you</h2><span class="sec-lede">They’re comparing you with the next listing. Give them a reason.</span></div>
+      <ul class="items">
+        <li><span class="box"></span><span class="what">Description</span><span class="good">A few plain sentences: what you do, where, and what’s different about you. <span class="why">Write it for a person, not a list of keywords.</span></span></li>
+        <li><span class="box"></span><span class="what">Services</span><span class="good">Every service on your website is listed, each with a one-line description. <span class="why">Use the same names your website uses.</span></span></li>
+        <li><span class="box"></span><span class="what">Photos</span><span class="good">Real ones: your work, your van, you. Add a few new photos after good jobs, and a short clip if you have one. <span class="why">No stock photos.</span></span></li>
+        <li><span class="box"></span><span class="what">Logo and cover</span><span class="good">Your real logo, and a real photo as the cover.</span></li>
+        <li><span class="box"></span><span class="what">Attributes</span><span class="good">Tick only the ones that are true for you, like online estimates.</span></li>
+        <li><span class="box"></span><span class="what">Booking or estimate link</span><span class="good">If you take requests online, add the link so people can ask from the profile.</span></li>
+        <li><span class="box"></span><span class="what">Social profiles</span><span class="good">If your profile offers the option, link the pages you actually keep up.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Keep it working</h2><span class="sec-lede">Customers can tell a profile someone looks after from one that was left alone.</span></div>
+      <ul class="items">
+        <li><span class="box"></span><span class="what">Asking for reviews</span><span class="good">Ask every customer the same way, about a day after the job, with your direct review link. <span class="why">Don’t ask only the happy ones, and never offer anything for a review: Google’s rules don’t allow either.</span></span></li>
+        <li><span class="box"></span><span class="what">Answering reviews</span><span class="good">Reply to every review, good and bad, in a calm sentence or two. <span class="why">The next customer reads your replies.</span></span></li>
+        <li><span class="box"></span><span class="what">Posts</span><span class="good">Share a real job photo now and then. <span class="why">Posts are proof for customers. Don’t expect them to move you up on their own.</span></span></li>
+        <li><span class="box"></span><span class="what">Questions</span><span class="good">If your profile shows a questions section, answer 3 to 5 real questions customers ask you. <span class="why">Put the same answers on your website too.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="tint">
+        <span class="tag">Your review link</span>
+        <h3>Make asking take 10 seconds</h3>
+        <p>Sign in to Google and search “my business”. On your profile, look for “Ask for reviews” or “Get more reviews” and copy the link it gives you.</p>
+        <p>Save the message on the right as a text shortcut on your phone, with your link in it. Send it the day after every job.</p>
+        <p class="muted">Same message, every customer. That’s what keeps it fair and inside Google’s rules.</p>
+      </div>
+      <div>
+        <span class="tag">A text you can copy</span>
+        <p class="sms">Hi Maria, thanks for having me out yesterday. If you have a minute, a Google review helps a small business like mine a lot: <b>[your review link]</b> Thanks, Joe</p>
+        <p class="muted">Change the names and put it in your own words. Keep it short and personal.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>The Google Business Profile checklist · Irving Carrion</span><span>2 / 3</span></footer>
+</section>
+
+<!-- ======================= PAGE 3 ======================= -->
+<section class="sheet">
+  <header class="band band-slim">
+    <div class="brand"><span class="mark">IC</span> IC Business Systems</div>
+    <div class="band-meta">Google profile checklist</div>
+  </header>
+  <div class="body">
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Never do these</h2><span class="sec-lede">Some of these can get a profile suspended.</span></div>
+      <ul class="items never">
+        <li><span class="x"></span><span class="good"><b>Add towns or services to your business name.</b> <span class="why">“Joe’s Plumbing Lawrence MA Emergency” breaks Google’s rules. Use your real name.</span></span></li>
+        <li><span class="x"></span><span class="good"><b>Make a second profile for the same business.</b> <span class="why">If you find a duplicate, ask Google support to merge or remove it.</span></span></li>
+        <li><span class="x"></span><span class="good"><b>Use a virtual office, a mailbox store or a PO box as your address.</b> <span class="why">If customers can’t visit, hide the address and list your service area.</span></span></li>
+        <li><span class="x"></span><span class="good"><b>Pay for reviews, offer discounts for them, or ask only the customers you know are happy.</b> <span class="why">Google can remove the reviews.</span></span></li>
+        <li><span class="x"></span><span class="good"><b>Pay someone who calls promising the #1 spot or a special Google badge.</b> <span class="why">Google says no one can guarantee top placement. Check Google’s own help pages before you believe a new program.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Write it down once</h2></div>
+      <div class="record">
+        <p class="lede">These should read the same, word for word, on your Google profile, your website, Facebook, Yelp and anywhere else you’re listed.</p>
+        <div class="line"><span>Business name</span><span class="blank"></span></div>
+        <div class="line"><span>Phone</span><span class="blank"></span></div>
+        <div class="line"><span>Address or service area</span><span class="blank"></span></div>
+        <div class="line"><span>Hours</span><span class="blank"></span></div>
+        <div class="line"><span>Website</span><span class="blank"></span></div>
+        <div class="line"><span>Google account that owns the profile</span><span class="blank"></span></div>
+      </div>
+    </div>
+
+    <div class="quick">
+      <h3>Only have 10 minutes?</h3>
+      <p><b>1</b>Fix the business name so it’s only your real name.</p>
+      <p><b>2</b>Pick the most specific main category.</p>
+      <p><b>3</b>Make the hours and phone match your website.</p>
+    </div>
+  </div>
+
+  <div class="close">
+    <div>
+      <h2>Want me to look at yours?</h2>
+      <p>Book a 15-minute call and we’ll go through your profile together. I’ll tell you what I’d fix first.</p>
+    </div>
+    <a class="cta" href="{{BOOKING_URL}}">Book a 15-minute call</a>
+    <div class="contact"><span><b>Irving Carrion</b> · IC Business Systems · Lawrence, MA</span><span>irving@icbusinesssystems.com · icbusinesssystems.com</span></div>
+  </div>
+</section>
+
+</body>
+</html>

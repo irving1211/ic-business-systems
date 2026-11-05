@@ -60,3 +60,11 @@ Optional hard limit: Cloudflare dashboard -> Security -> WAF -> Rate limiting ru
 
 `_src/`, `functions/`, `test/`, `package.json` and this file are excluded from the GitHub Pages build (`_config.yml`)
 and from `dist/`.
+
+## Free guide (/guides/google-profile-checklist)
+
+The page posts JSON to the icbs-agency Worker (`AGENCY_LEADS_URL` in `_src/links.mjs`; CSP `connect-src` allows it) and
+shows the PDF download only after the Worker answers `{ok:true}`. The PDF is built from
+`_src/guides/google-profile-checklist.pdf.html` with `node _src/guide-pdf.mjs` (Playwright + internet for Google Fonts),
+which also writes the page-1 preview JPG. When Irving's calendar link arrives, set `BOOKING_URL` in `_src/links.mjs`,
+then run `node _src/build.mjs` and `node _src/guide-pdf.mjs` (the link is baked into the PDF).

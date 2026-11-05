@@ -6,11 +6,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strings } from "./strings.mjs";
+import { BOOKING_URL, AGENCY_LEADS_URL } from "./links.mjs";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const ORIGIN = "https://icbusinesssystems.com";
-const ASSET_VERSION = "25";
+const ASSET_VERSION = "26";
 // Public Cloudflare Turnstile site key (widget "icbusinesssystems.com contact form", Irving's Cloudflare account;
 // the matching secret is TURNSTILE_SECRET_KEY on the Pages project). Empty string = the form skips Turnstile.
 const TURNSTILE_SITEKEY = "0x4AAAAAAFzIEdDfNswGYp-_";
@@ -43,6 +44,13 @@ const PAGES = {
   caseSm: {
     en: "/work/s-meredith-plumbing/", es: "/es/trabajos/s-meredith-plumbing/", tpl: "case", cs: "sm",
     out: { en: "work/s-meredith-plumbing/index.html", es: "es/trabajos/s-meredith-plumbing/index.html" },
+  },
+  // Free guides (lead magnets). English only: no es output, no hreflang alternates, an English-only sitemap entry;
+  // `es` is where the language switch goes. `updated` overrides the site-wide byline date for this page.
+  guideGbp: {
+    en: "/guides/google-profile-checklist", es: "/es/", tpl: "guides/google-profile-checklist", enOnly: true,
+    updated: "2026-11-04", updatedText: { en: "November 4, 2026", es: "4 de noviembre de 2026" },
+    out: { en: "guides/google-profile-checklist.html" },
   },
 };
 
@@ -77,8 +85,10 @@ function render(tpl, lang, page) {
     auditPath: PAGES.audit[lang],
     v: ASSET_VERSION,
     turnstileSitekey: TURNSTILE_SITEKEY,
-    updated: UPDATED,
-    updatedText: UPDATED_TEXT[lang],
+    updated: PAGES[page].updated || UPDATED,
+    updatedText: (PAGES[page].updatedText || UPDATED_TEXT)[lang],
+    bookingUrl: BOOKING_URL,
+    agencyLeadsUrl: AGENCY_LEADS_URL,
   };
   // includes first (one level is enough for this site; repeat for nested partials)
   for (let i = 0; i < 3; i++) {
@@ -115,6 +125,8 @@ function render(tpl, lang, page) {
       return vars[name];
     })
     .replace(/\{\{if:(en|es)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, l, body) => (l === lang ? body : ""));
+  // English-only pages: drop the hreflang alternates the shared head adds (there is no Spanish version to point at).
+  if (def.enOnly) out = out.replace(/\n[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
   if (/\{\{/.test(out)) throw new Error(`Unrendered template tag left in ${page} (${lang}): ${out.match(/\{\{[^}]*\}\}/)[0]}`);
   return { html: out, used };
 }
@@ -143,7 +155,9 @@ for (const page of Object.keys(PAGES)) {
 const INDEXABLE = Object.keys(PAGES).filter((page) => page !== "thanks" && page !== "notFound");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${INDEXABLE.flatMap((page) => ["en", "es"].map((lang) => `  <url>
+${INDEXABLE.flatMap((page) => PAGES[page].enOnly ? [`  <url>
+    <loc>${ORIGIN + PAGES[page].en}</loc>
+  </url>`] : ["en", "es"].map((lang) => `  <url>
     <loc>${ORIGIN + PAGES[page][lang]}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN + PAGES[page].en}"/>
     <xhtml:link rel="alternate" hreflang="es" href="${ORIGIN + PAGES[page].es}"/>

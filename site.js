@@ -4,6 +4,7 @@
    - Hero request-flow loop (pausable; skipped for reduced motion)
    - "Follow one request" step demo (tabs)
    - Review form: contact-method switch + accessible validation, POST to /api/contact (FormSubmit fallback)
+   - Free guide form: JSON POST to the icbs-agency Worker, download shown on {ok:true}
    - Sticky CTA tucks away when the form is on screen
    - Plausible events (never form contents) */
 (() => {
@@ -325,6 +326,87 @@
     // bfcache: re-enable the button if the visitor comes back
     const submitLabel = submitBtn.textContent;
     window.addEventListener("pageshow", () => { submitBtn.disabled = false; submitBtn.textContent = submitLabel; });
+  }
+
+  /* ---------- free guide form (/guides/*): JSON POST to the icbs-agency Worker ----------
+     Body: email, business, website, magnet (data-magnet), angle + utm_source/utm_campaign from the page URL, and the
+     company_website_hp honeypot (the Worker answers ok and stores nothing when it is filled). The download panel is
+     shown only after the Worker answers {ok:true}. Analytics never get the form contents. */
+  const guide = document.querySelector("[data-guide-form]");
+  if (guide) {
+    guide.noValidate = true;
+    const gEmail = guide.querySelector('[name="email"]');
+    const gEmailErr = document.getElementById(gEmail.id + "-err");
+    const gBusiness = guide.querySelector('[name="business"]');
+    const gWebsite = guide.querySelector('[name="website"]');
+    const gHp = guide.querySelector('[name="company_website_hp"]');
+    const gSendErr = guide.querySelector(".send-error");
+    const gSubmit = guide.querySelector('[type="submit"]');
+    const gDone = document.querySelector("[data-guide-done]");
+    const gLabel = gSubmit.textContent;
+    const ANGLES = ["tradesman", "growth-studio", "niche"];
+    const params = new URLSearchParams(location.search);
+    let gStarted = false, gTouched = false, gBusy = false;
+    ["pointerdown", "keydown", "input"].forEach((t) => guide.addEventListener(t, (e) => { if (e.isTrusted) gTouched = true; }, true));
+    guide.addEventListener("focusin", () => { if (!gStarted) { gStarted = true; track("Guide Form Start", { magnet: guide.dataset.magnet }); } });
+    const setEmailError = (msg) => {
+      gEmailErr.textContent = msg;
+      gEmailErr.hidden = !msg;
+      if (msg) { gEmail.setAttribute("aria-invalid", "true"); gEmail.setAttribute("aria-describedby", gEmailErr.id); }
+      else { gEmail.removeAttribute("aria-invalid"); gEmail.removeAttribute("aria-describedby"); }
+    };
+    gEmail.addEventListener("input", () => { if (gEmail.getAttribute("aria-invalid")) setEmailError(""); });
+    const gFail = (msg) => {
+      gBusy = false;
+      gSubmit.disabled = false;
+      gSubmit.textContent = gLabel;
+      gSendErr.textContent = msg;
+      gSendErr.hidden = false;
+      gSendErr.focus();
+    };
+    guide.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      if (gBusy) return;
+      gSendErr.hidden = true;
+      const email = gEmail.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setEmailError(guide.dataset.errEmail);
+        gEmail.focus();
+        track("Guide Form Error");
+        return;
+      }
+      setEmailError("");
+      if (!gTouched) return;               // scripted submit with no real tap, click or key press: send nothing
+      const body = { email };
+      const business = gBusiness.value.trim();
+      const website = gWebsite.value.trim();
+      if (business) body.business = business.slice(0, 200);
+      if (website) body.website = website.slice(0, 300);
+      body.magnet = guide.dataset.magnet;
+      const angle = params.get("angle");
+      if (ANGLES.includes(angle)) body.angle = angle;
+      ["utm_source", "utm_campaign"].forEach((k) => { const v = (params.get(k) || "").trim().slice(0, 100); if (v) body[k] = v; });
+      body.company_website_hp = gHp.value;
+      gBusy = true;
+      gSubmit.disabled = true;
+      gSubmit.textContent = guide.dataset.sending;
+      fetch(guide.dataset.endpoint, {
+        method: "POST", mode: "cors", credentials: "omit",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      })
+        .then((res) => res.json().catch(() => ({})).then((data) => ({ status: res.status, data })))
+        .then(({ status, data }) => {
+          if (status >= 200 && status < 300 && data && data.ok === true) {
+            guide.hidden = true;
+            gDone.hidden = false;
+            gDone.focus();
+            track("Guide Signup", { magnet: guide.dataset.magnet });
+            return;
+          }
+          gFail(status === 429 ? guide.dataset.errBusy : guide.dataset.errSend);
+        })
+        .catch(() => gFail(guide.dataset.errSend));
+    });
   }
 
   /* ---------- sticky CTA tucks away while the form is visible ---------- */

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+  <title>{{t:guide.gbp.title}}</title>
+  <meta name="description" content="{{t:guide.gbp.description}}">
+{{> head}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IC Business Systems">
+  <meta property="og:title" content="{{t:guide.gbp.h1}}">
+  <meta property="og:description" content="{{t:guide.gbp.description}}">
+  <meta property="og:url" content="{{@canonical}}">
+  <meta property="og:locale" content="{{@ogLocale}}">
+  <meta property="og:image" content="https://icbusinesssystems.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IC Business Systems">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{t:guide.gbp.h1}}">
+  <meta name="twitter:description" content="{{t:guide.gbp.description}}">
+  <meta name="twitter:image" content="https://icbusinesssystems.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "{{@canonical}}#webpage",
+        "url": "{{@canonical}}",
+        "name": "{{j:guide.gbp.title}}",
+        "description": "{{j:guide.gbp.description}}",
+        "inLanguage": "{{@lang}}",
+        "isPartOf": {"@id": "https://icbusinesssystems.com/#website"},
+        "breadcrumb": {"@id": "{{@canonical}}#breadcrumb"},
+        "author": {"@type": "Person", "@id": "https://icbusinesssystems.com/#irving", "name": "Irving Carrion"},
+        "publisher": {"@type": "ProfessionalService", "@id": "https://icbusinesssystems.com/#business", "name": "IC Business Systems", "url": "https://icbusinesssystems.com/"},
+        "dateModified": "{{@updated}}",
+        "mainEntity": {
+          "@type": "DigitalDocument",
+          "@id": "https://icbusinesssystems.com/guides/google-profile-checklist.pdf",
+          "name": "{{j:guide.gbp.h1}}",
+          "url": "https://icbusinesssystems.com/guides/google-profile-checklist.pdf",
+          "encodingFormat": "application/pdf",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "author": {"@id": "https://icbusinesssystems.com/#irving"}
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{@canonical}}#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "{{j:svc.home}}", "item": "https://icbusinesssystems.com{{@base}}"},
+          {"@type": "ListItem", "position": 2, "name": "{{j:guide.gbp.short}}", "item": "{{@canonical}}"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="page-guide">
+{{> header}}
+
+  <main id="main">
+    <!-- ================= ANSWER FIRST: what this is, who it's for ================= -->
+    <section class="hero svc-hero guide-hero" aria-labelledby="guide-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap svc-head">
+        <nav class="crumbs" aria-label="{{t:svc.crumbLabel}}">
+          <ol>
+            <li><a href="{{@base}}">{{t:svc.home}}</a></li>
+            <li><span aria-current="page">{{t:guide.gbp.short}}</span></li>
+          </ol>
+        </nav>
+        <p class="hero-kicker">{{t:guide.kicker}}</p>
+        <h1 id="guide-title" class="svc-title">{{t:guide.gbp.h1}}</h1>
+        <p class="hero-sub svc-answer">{{t:guide.gbp.lede}}</p>
+        <div class="hero-actions">
+          <a class="button button-large" href="#get" data-track="CTA Click" data-position="guide-hero">{{t:guide.gbp.toForm}} <span aria-hidden="true">↓</span></a>
+        </div>
+        {{> byline}}
+      </div>
+    </section>
+
+    <!-- ================= WHAT'S INSIDE + THE FORM ================= -->
+    <section id="get" class="section paper guide-get" aria-labelledby="inside-title">
+      <div class="wrap guide-grid">
+        <!-- Form first in the source (first thing on a phone); on wide screens the CSS puts it in the right column. -->
+        <div class="form-card guide-card">
+          <noscript><p class="form-privacy">{{t:guide.noscript}} <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
+          <!-- No action in the HTML: site.js POSTs JSON to the icbs-agency Worker (data-endpoint) and shows the download
+               only after it answers {ok:true}. company_website_hp is the honeypot the Worker checks. -->
+          <form class="review-form guide-form" method="post" aria-labelledby="form-title" data-guide-form
+                data-endpoint="{{@agencyLeadsUrl}}" data-magnet="gbp-checklist"
+                data-err-email="{{t:guide.errEmail}}" data-err-send="{{t:guide.errSend}}" data-err-busy="{{t:guide.errBusy}}" data-sending="{{t:guide.sending}}">
+            <div>
+              <h2 id="form-title" class="guide-form-title">{{t:guide.formTitle}}</h2>
+              <p class="guide-form-lede">{{t:guide.formLede}}</p>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="g-hp">Leave empty</label><input type="text" id="g-hp" name="company_website_hp" tabindex="-1" autocomplete="off"></div>
+            <div class="field">
+              <label for="g-email">{{t:guide.email}}</label>
+              <input type="email" id="g-email" name="email" autocomplete="email" inputmode="email" required maxlength="254">
+              <p class="field-error" id="g-email-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="g-business">{{t:guide.business}}</label>
+              <input type="text" id="g-business" name="business" autocomplete="organization" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="g-website">{{t:guide.website}}</label>
+              <input type="text" id="g-website" name="website" inputmode="url" autocomplete="url" maxlength="300">
+            </div>
+            <p class="field-error send-error" role="alert" tabindex="-1" hidden></p>
+            <button type="submit" class="button button-large button-block">{{t:guide.submit}}</button>
+            <p class="form-privacy">{{t:guide.privacy}}</p>
+          </form>
+
+          <div class="guide-done" data-guide-done tabindex="-1" role="region" aria-labelledby="done-title" hidden>
+            <h2 id="done-title" class="guide-form-title">{{t:guide.doneTitle}}</h2>
+            <p class="guide-form-lede">{{t:guide.doneText}}</p>
+            <a class="button button-large button-block" href="/guides/google-profile-checklist.pdf" download data-guide-download data-track="Guide Download" data-position="guide-done">{{t:guide.download}}</a>
+            <p class="guide-done-call">{{t:guide.doneCall}}</p>
+            <a class="button button-ghost-ink button-block" href="{{@bookingUrl}}" data-booking data-track="CTA Click" data-position="guide-done-book">{{t:guide.book}}</a>
+          </div>
+        </div>
+
+        <div class="guide-copy">
+          <h2 id="inside-title" class="svc-h2">{{t:guide.insideTitle}}</h2>
+          <ul class="plan-list svc-list guide-list">
+            <li>{{t:guide.gbp.in.1}}</li>
+            <li>{{t:guide.gbp.in.2}}</li>
+            <li>{{t:guide.gbp.in.3}}</li>
+            <li>{{t:guide.gbp.in.4}}</li>
+            <li>{{t:guide.gbp.in.5}}</li>
+          </ul>
+          <p class="guide-fit">{{t:guide.gbp.fit}}</p>
+          <figure class="guide-cover">
+            <img src="/guides/google-profile-checklist-cover.jpg" width="704" height="911" alt="{{t:guide.gbp.coverAlt}}" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHO WROTE IT + CALL ================= -->
+    <section class="section guide-about" aria-labelledby="about-title">
+      <div class="wrap guide-about-inner">
+        <div>
+          <h2 id="about-title" class="svc-h2">{{t:guide.aboutTitle}}</h2>
+          <p class="svc-text">{{t:guide.aboutP1}}</p>
+          <p class="svc-text">{{t:guide.aboutP2}}</p>
+          <div class="hero-actions">
+            <a class="button button-large" href="{{@bookingUrl}}" data-booking data-track="CTA Click" data-position="guide-about-book">{{t:guide.book}}</a>
+            <a class="text-link" href="{{url:gbp}}">{{t:guide.serviceLink}} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{> footer}}
+
+  <script src="/site.js?v={{@v}}" defer></script>
+</body>
+</html>

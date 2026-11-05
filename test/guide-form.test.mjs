@@ -1,0 +1,225 @@
+// Unit tests for the guide form in site.js (/guides/google-profile-checklist).
+// site.js runs in a node:vm sandbox against a small fake DOM; fetch is a recorder, so nothing is sent anywhere.
+// Run: node --test test/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const SITE_JS = readFileSync(new URL("../site.js", import.meta.url), "utf8");
+const ENDPOINT = "https://agency.icbusinesssystems.com/api/leads/public";
+
+// ---------- minimal fake DOM: enough for site.js to find and drive the guide form ----------
+class El {
+  constructor(tag, attrs = {}, children = []) {
+    this.tagName = tag.toUpperCase();
+    this.attrs = {};
+    this.dataset = {};
+    this.listeners = {};
+    this.children = children;
+    this.hidden = false;
+    this.disabled = false;
+    this.value = "";
+    this.textContent = "";
+    this.focused = false;
+    for (const [k, v] of Object.entries(attrs)) this.setAttribute(k, v);
+    for (const c of children) c.parent = this;
+  }
+  setAttribute(k, v) {
+    v = String(v);
+    this.attrs[k] = v;
+    if (k.startsWith("data-")) this.dataset[k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = v;
+    if (k === "hidden") this.hidden = true;
+    if (k === "value") this.value = v;
+    if (k === "id") this.id = v;
+    if (k === "name") this.name = v;
+    if (k === "type") this.type = v;
+    if (k === "href") this.href = v;
+  }
+  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  removeAttribute(k) { delete this.attrs[k]; if (k === "hidden") this.hidden = false; }
+  hasAttribute(k) { return k in this.attrs; }
+  addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+  removeEventListener() {}
+  dispatch(type, extra = {}) {
+    const ev = { type, target: this, isTrusted: true, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...extra };
+    for (let n = this; n; n = n.parent) for (const fn of n.listeners[type] || []) fn(ev);
+    return ev;
+  }
+  focus() { this.focused = true; }
+  closest(sel) { for (let n = this; n; n = n.parent) if (n.matches && n.matches(sel)) return n; return null; }
+  get classList() {
+    const self = this;
+    return {
+      contains: (c) => (self.getAttribute("class") || "").split(/\s+/).includes(c),
+      add() {}, remove() {}, toggle() {},
+    };
+  }
+  matches(sel) {
+    return sel.split(",").map((s) => s.trim()).some((s) => {
+      let m;
+      if ((m = s.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/))) return m[2] === undefined ? this.hasAttribute(m[1]) : this.getAttribute(m[1]) === m[2];
+      if ((m = s.match(/^\.([\w-]+)$/))) return this.classList.contains(m[1]);
+      if ((m = s.match(/^#([\w-]+)$/))) return this.id === m[1];
+      if ((m = s.match(/^([a-z]+)\[([\w-]+)(?:="([^"]*)")?\]$/i))) return this.tagName === m[1].toUpperCase() && (m[3] === undefined ? this.hasAttribute(m[2]) : this.getAttribute(m[2]) === m[3]);
+      if (/^[a-z]+$/i.test(s)) return this.tagName === s.toUpperCase();
+      return false;
+    });
+  }
+  *walk() { for (const c of this.children) { yield c; yield* c.walk(); } }
+  querySelectorAll(sel) { return [...this.walk()].filter((e) => e.matches(sel)); }
+  querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+}
+
+function buildPage() {
+  const email = new El("input", { type: "email", id: "g-email", name: "email", required: "" });
+  const emailErr = new El("p", { class: "field-error", id: "g-email-err", hidden: "" });
+  const business = new El("input", { type: "text", id: "g-business", name: "business" });
+  const website = new El("input", { type: "text", id: "g-website", name: "website" });
+  const hp = new El("input", { type: "text", id: "g-hp", name: "company_website_hp" });
+  const sendErr = new El("p", { class: "field-error send-error", hidden: "" });
+  const submit = new El("button", { type: "submit" });
+  submit.textContent = "Get the checklist";
+  const form = new El("form", {
+    "data-guide-form": "", "data-endpoint": ENDPOINT, "data-magnet": "gbp-checklist",
+    "data-err-email": "Add an email address like name@business.com.", "data-err-send": "That didn't go through.",
+    "data-err-busy": "Too many tries.", "data-sending": "Sending…",
+  }, [
+    new El("div", { class: "hp" }, [hp]),
+    new El("div", { class: "field" }, [email, emailErr]),
+    new El("div", { class: "field" }, [business]),
+    new El("div", { class: "field" }, [website]),
+    sendErr, submit,
+  ]);
+  const download = new El("a", { class: "button", href: "/guides/google-profile-checklist.pdf", "data-guide-download": "" });
+  const done = new El("div", { class: "guide-done", "data-guide-done": "", hidden: "" }, [download]);
+  const body = new El("body", {}, [form, done]);
+  return { body, form, email, emailErr, business, website, hp, sendErr, submit, done, download };
+}
+
+function run({ search = "", fetchImpl } = {}) {
+  const page = buildPage();
+  const calls = [];
+  const events = [];
+  const doc = {
+    listeners: {},
+    documentElement: { lang: "en" },
+    head: new El("head"),
+    querySelector: (s) => page.body.querySelector(s),
+    querySelectorAll: (s) => page.body.querySelectorAll(s),
+    getElementById: (id) => [...page.body.walk()].find((e) => e.id === id) || null,
+    addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); },
+    createElement: (t) => new El(t),
+  };
+  const win = {
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    plausible: (name, opts) => events.push({ name, opts }),
+    addEventListener() {},
+  };
+  const fetch = async (url, init) => { calls.push({ url: String(url), init }); return fetchImpl(String(url), init); };
+  const ctx = {
+    window: win, document: doc, fetch, URLSearchParams, setTimeout, clearTimeout, console, JSON, Promise,
+    location: { search, pathname: "/guides/google-profile-checklist", assign() {} },
+    history: { replaceState() {} }, performance: { now: () => 1000 }, atob,
+  };
+  vm.createContext(ctx);
+  vm.runInContext(SITE_JS, ctx);
+  return { ...page, calls, events };
+}
+
+const okJson = (body, status = 200) => async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+const settle = async () => { for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r)); };
+const fill = (p, { email = "pat@example-plumbing.com", business = "Pat's Plumbing", website = "example-plumbing.com" } = {}) => {
+  p.email.value = email; p.business.value = business; p.website.value = website;
+  p.form.dispatch("input");           // a real keystroke in the form
+};
+
+test("submit posts JSON to the Worker with magnet, fields, angle and UTM from the URL", async () => {
+  const p = run({ search: "?angle=tradesman&utm_source=instagram&utm_campaign=gbp-tip-1&utm_medium=social", fetchImpl: okJson({ ok: true, download: "https://icbusinesssystems.com/guides/google-profile-checklist.pdf" }) });
+  fill(p);
+  const ev = p.form.dispatch("submit");
+  assert.equal(ev.defaultPrevented, true);
+  await settle();
+  assert.equal(p.calls.length, 1);
+  const { url, init } = p.calls[0];
+  assert.equal(url, ENDPOINT);
+  assert.equal(init.method, "POST");
+  assert.equal(init.headers["Content-Type"], "application/json");
+  assert.equal(init.credentials, "omit");
+  assert.deepEqual(JSON.parse(init.body), {
+    email: "pat@example-plumbing.com", business: "Pat's Plumbing", website: "example-plumbing.com",
+    magnet: "gbp-checklist", angle: "tradesman", utm_source: "instagram", utm_campaign: "gbp-tip-1", company_website_hp: "",
+  });
+});
+
+test("on {ok:true} the download panel appears and the form is hidden", async () => {
+  const p = run({ fetchImpl: okJson({ ok: true }) });
+  assert.equal(p.done.hidden, true, "download is hidden before submit");
+  fill(p);
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.done.hidden, false);
+  assert.equal(p.form.hidden, true);
+  assert.equal(p.done.focused, true, "focus moves to the download panel");
+  assert.equal(p.download.getAttribute("href"), "/guides/google-profile-checklist.pdf");
+  assert.ok(p.events.some((e) => e.name === "Guide Signup"), "signup event tracked (no form contents)");
+  assert.ok(!JSON.stringify(p.events).includes("pat@"), "no email in analytics");
+});
+
+test("unknown angle and empty optional fields are left out of the body", async () => {
+  const p = run({ search: "?angle=hacker", fetchImpl: okJson({ ok: true }) });
+  fill(p, { business: "  ", website: "" });
+  p.form.dispatch("submit");
+  await settle();
+  assert.deepEqual(JSON.parse(p.calls[0].init.body), { email: "pat@example-plumbing.com", magnet: "gbp-checklist", company_website_hp: "" });
+});
+
+test("invalid email: nothing is sent, the field shows an error, no download", async () => {
+  const p = run({ fetchImpl: okJson({ ok: true }) });
+  fill(p, { email: "pat@" });
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.calls.length, 0);
+  assert.equal(p.email.getAttribute("aria-invalid"), "true");
+  assert.equal(p.emailErr.hidden, false);
+  assert.equal(p.emailErr.textContent, "Add an email address like name@business.com.");
+  assert.equal(p.done.hidden, true);
+});
+
+for (const [label, fetchImpl, msg] of [
+  ["server error", okJson({ error: "could not save" }, 500), "That didn't go through."],
+  ["ok:false body", okJson({ ok: false }), "That didn't go through."],
+  ["rate limited", okJson({ error: "too many requests" }, 429), "Too many tries."],
+  ["network down", async () => { throw new TypeError("Failed to fetch"); }, "That didn't go through."],
+]) {
+  test(`${label}: no download, error shown, button re-enabled`, async () => {
+    const p = run({ fetchImpl });
+    fill(p);
+    p.form.dispatch("submit");
+    await settle();
+    assert.equal(p.done.hidden, true);
+    assert.equal(p.form.hidden, false);
+    assert.equal(p.sendErr.hidden, false);
+    assert.equal(p.sendErr.textContent, msg);
+    assert.equal(p.submit.disabled, false);
+    assert.equal(p.submit.textContent, "Get the checklist");
+  });
+}
+
+test("scripted submit with no real interaction sends nothing", async () => {
+  const p = run({ fetchImpl: okJson({ ok: true }) });
+  p.email.value = "bot@example.com";
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(p.calls.length, 0);
+  assert.equal(p.done.hidden, true);
+});
+
+test("honeypot value is passed through so the Worker can drop the bot", async () => {
+  const p = run({ fetchImpl: okJson({ ok: true }) });
+  fill(p);
+  p.hp.value = "http://spam.example";
+  p.form.dispatch("submit");
+  await settle();
+  assert.equal(JSON.parse(p.calls[0].init.body).company_website_hp, "http://spam.example");
+});
