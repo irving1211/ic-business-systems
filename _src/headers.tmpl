@@ -20,6 +20,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
 
+# The gated guide PDF (unguessable name, set in _src/links.mjs) must never be indexed or followed. It is deliberately not in
+# robots.txt (that would publish the file name) and not in sitemap.xml; this header is what keeps it out of search.
+{{GUIDE_PDF_PATH}}
+  X-Robots-Tag: noindex, nofollow
+
 # The *.pages.dev copies must never compete with icbusinesssystems.com in search.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

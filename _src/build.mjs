@@ -6,12 +6,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strings } from "./strings.mjs";
-import { BOOKING_URL, AGENCY_LEADS_URL } from "./links.mjs";
+import { BOOKING_URL, AGENCY_LEADS_URL, GUIDE_PDF_PATH } from "./links.mjs";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const ORIGIN = "https://icbusinesssystems.com";
-const ASSET_VERSION = "26";
+const ASSET_VERSION = "27";
 // Public Cloudflare Turnstile site key (widget "icbusinesssystems.com contact form", Irving's Cloudflare account;
 // the matching secret is TURNSTILE_SECRET_KEY on the Pages project). Empty string = the form skips Turnstile.
 const TURNSTILE_SITEKEY = "0x4AAAAAAFzIEdDfNswGYp-_";
@@ -49,7 +49,7 @@ const PAGES = {
   // `es` is where the language switch goes. `updated` overrides the site-wide byline date for this page.
   guideGbp: {
     en: "/guides/google-profile-checklist", es: "/es/", tpl: "guides/google-profile-checklist", enOnly: true,
-    updated: "2026-11-04", updatedText: { en: "November 4, 2026", es: "4 de noviembre de 2026" },
+    updated: "2026-11-05", updatedText: { en: "November 5, 2026", es: "5 de noviembre de 2026" },
     out: { en: "guides/google-profile-checklist.html" },
   },
 };
@@ -89,6 +89,7 @@ function render(tpl, lang, page) {
     updatedText: (PAGES[page].updatedText || UPDATED_TEXT)[lang],
     bookingUrl: BOOKING_URL,
     agencyLeadsUrl: AGENCY_LEADS_URL,
+    guidePdfPath: GUIDE_PDF_PATH,
   };
   // includes first (one level is enough for this site; repeat for nested partials)
   for (let i = 0; i < 3; i++) {

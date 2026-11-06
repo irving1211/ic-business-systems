@@ -33,17 +33,7 @@
         "breadcrumb": {"@id": "{{@canonical}}#breadcrumb"},
         "author": {"@type": "Person", "@id": "https://icbusinesssystems.com/#irving", "name": "Irving Carrion"},
         "publisher": {"@type": "ProfessionalService", "@id": "https://icbusinesssystems.com/#business", "name": "IC Business Systems", "url": "https://icbusinesssystems.com/"},
-        "dateModified": "{{@updated}}",
-        "mainEntity": {
-          "@type": "DigitalDocument",
-          "@id": "https://icbusinesssystems.com/guides/google-profile-checklist.pdf",
-          "name": "{{j:guide.gbp.h1}}",
-          "url": "https://icbusinesssystems.com/guides/google-profile-checklist.pdf",
-          "encodingFormat": "application/pdf",
-          "inLanguage": "en",
-          "isAccessibleForFree": true,
-          "author": {"@id": "https://icbusinesssystems.com/#irving"}
-        }
+        "dateModified": "{{@updated}}"
       },
       {
         "@type": "BreadcrumbList",
@@ -87,20 +77,30 @@
         <!-- Form first in the source (first thing on a phone); on wide screens the CSS puts it in the right column. -->
         <div class="form-card guide-card">
           <noscript><p class="form-privacy">{{t:guide.noscript}} <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
-          <!-- No action in the HTML: site.js POSTs JSON to the icbs-agency Worker (data-endpoint) and shows the download
-               only after it answers {ok:true}. company_website_hp is the honeypot the Worker checks. -->
+          <!-- No action in the HTML: site.js POSTs JSON to the icbs-agency Worker (data-endpoint) and reveals the download
+               only after it answers 2xx {ok:true}. company_website_hp is the honeypot the Worker checks. -->
           <form class="review-form guide-form" method="post" aria-labelledby="form-title" data-guide-form
                 data-endpoint="{{@agencyLeadsUrl}}" data-magnet="gbp-checklist"
-                data-err-email="{{t:guide.errEmail}}" data-err-send="{{t:guide.errSend}}" data-err-busy="{{t:guide.errBusy}}" data-sending="{{t:guide.sending}}">
+                data-err-name="{{t:guide.errName}}" data-err-email="{{t:guide.errEmail}}" data-err-phone="{{t:guide.errPhone}}" data-err-send="{{t:guide.errSend}}" data-err-busy="{{t:guide.errBusy}}" data-sending="{{t:guide.sending}}">
             <div>
               <h2 id="form-title" class="guide-form-title">{{t:guide.formTitle}}</h2>
               <p class="guide-form-lede">{{t:guide.formLede}}</p>
             </div>
             <div class="hp" aria-hidden="true"><label for="g-hp">Leave empty</label><input type="text" id="g-hp" name="company_website_hp" tabindex="-1" autocomplete="off"></div>
             <div class="field">
+              <label for="g-name">{{t:guide.name}}</label>
+              <input type="text" id="g-name" name="name" autocomplete="name" required maxlength="200">
+              <p class="field-error" id="g-name-err" hidden></p>
+            </div>
+            <div class="field">
               <label for="g-email">{{t:guide.email}}</label>
               <input type="email" id="g-email" name="email" autocomplete="email" inputmode="email" required maxlength="254">
               <p class="field-error" id="g-email-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="g-phone">{{t:guide.phone}}</label>
+              <input type="tel" id="g-phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="50">
+              <p class="field-error" id="g-phone-err" hidden></p>
             </div>
             <div class="field">
               <label for="g-business">{{t:guide.business}}</label>
@@ -118,7 +118,7 @@
           <div class="guide-done" data-guide-done tabindex="-1" role="region" aria-labelledby="done-title" hidden>
             <h2 id="done-title" class="guide-form-title">{{t:guide.doneTitle}}</h2>
             <p class="guide-form-lede">{{t:guide.doneText}}</p>
-            <a class="button button-large button-block" href="/guides/google-profile-checklist.pdf" download data-guide-download data-track="Guide Download" data-position="guide-done">{{t:guide.download}}</a>
+            <a class="button button-large button-block" data-file="{{@guidePdfPath}}" download data-guide-download data-track="Guide Download" data-position="guide-done">{{t:guide.download}}</a>
             <p class="guide-done-call">{{t:guide.doneCall}}</p>
             <a class="button button-ghost-ink button-block" href="{{@bookingUrl}}" data-booking data-track="CTA Click" data-position="guide-done-book">{{t:guide.book}}</a>
           </div>

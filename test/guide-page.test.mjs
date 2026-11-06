@@ -10,7 +10,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => readFileSync(ROOT + p, "utf8");
 const PAGE = "guides/google-profile-checklist.html";
-const PDF = "guides/google-profile-checklist.pdf";
+import { GUIDE_PDF_FILE, GUIDE_PDF_PATH } from "../_src/links.mjs";
+const PDF = "guides/" + GUIDE_PDF_FILE;
+const OLD_PDF = "guides/google-profile-checklist.pdf";
 const PDF_SRC = "_src/guides/google-profile-checklist.pdf.html";
 const AGENCY = "https://agency.icbusinesssystems.com";
 const AI_WORDS = /\b(AI|A\.I\.|artificial intelligence|automat\w*|generative|generated|LLM|GPT|ChatGPT|Claude|Anthropic|OpenAI|machine learning|chatbot|bot-written)\b/i;
@@ -35,15 +37,20 @@ test("guide page is built, indexable, English-only and canonical", () => {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
 });
 
-test("guide form: Worker endpoint, magnet, email required, business + website, honeypot, hidden download", () => {
+test("guide form: Worker endpoint, magnet, name + email + phone required, business + website, honeypot, hidden download", () => {
   const html = read(PAGE);
   const form = html.match(/<form\b[^>]*data-guide-form[^>]*>/);
   assert.ok(form, "form with data-guide-form");
   assert.match(form[0], new RegExp(`data-endpoint="${AGENCY}/api/leads/public"`));
   assert.match(form[0], /data-magnet="gbp-checklist"/);
   assert.doesNotMatch(form[0], /\saction=/, "no action: site.js posts it");
+  assert.match(html, /<input type="text" id="g-name" name="name" autocomplete="name"[^>]*required/);
+  assert.match(html, /<label for="g-name">/);
   assert.match(html, /<input type="email" id="g-email" name="email"[^>]*required/);
   assert.match(html, /<label for="g-email">/);
+  assert.match(html, /<input type="tel" id="g-phone" name="phone" autocomplete="tel"[^>]*required/);
+  assert.match(html, /<label for="g-phone">/);
+  for (const id of ["g-name", "g-email", "g-phone"]) assert.match(html, new RegExp(`<p class="field-error" id="${id}-err" hidden>`), id + " error slot");
   assert.match(html, /<input[^>]*id="g-business" name="business"/);
   assert.match(html, /<label for="g-business">/);
   assert.match(html, /<input[^>]*id="g-website" name="website"/);
@@ -51,9 +58,32 @@ test("guide form: Worker endpoint, magnet, email required, business + website, h
   assert.match(html, /<div class="hp" aria-hidden="true">[\s\S]*?name="company_website_hp" tabindex="-1" autocomplete="off"/);
   const done = html.match(/<div class="guide-done"[^>]*>/);
   assert.ok(done && /\shidden[\s>]/.test(done[0]), "download panel starts hidden");
-  assert.match(html, /<a class="button[^"]*" href="\/guides\/google-profile-checklist\.pdf" download[^>]*data-guide-download/);
+  const dl = html.match(/<a [^>]*data-guide-download[^>]*>/);
+  assert.ok(dl, "download button exists in the hidden panel");
+  assert.doesNotMatch(dl[0], /\shref=/, "no href before signup: site.js sets it after a 2xx");
+  assert.ok(dl[0].includes(`data-file="${GUIDE_PDF_PATH}"`), "data-file carries the gated path");
   assert.match(html, /data-booking[^>]*>Book a 15-minute call</, "booking button");
   assert.match(html, /<script src="\/site\.js\?v=\d+" defer><\/script>/);
+});
+
+test("PDF is gated: unguessable name, not linked or listed anywhere, old guessable URL gone", () => {
+  assert.match(GUIDE_PDF_FILE, /^google-profile-checklist-[0-9a-f]{12,}\.pdf$/, "random suffix of at least 12 hex chars");
+  assert.equal(GUIDE_PDF_PATH, "/guides/" + GUIDE_PDF_FILE, "single source of truth in _src/links.mjs");
+  assert.ok(!existsSync(ROOT + OLD_PDF), "old guessable PDF must not exist");
+  const html = read(PAGE);
+  // the only place the file name appears in the page is the hidden panel's data-file attribute
+  assert.equal(html.split(GUIDE_PDF_FILE).length - 1, 1);
+  assert.doesNotMatch(html, /href="[^"]*\.pdf/i, "no PDF href anywhere in the page");
+  assert.doesNotMatch(html, /DigitalDocument/, "structured data does not advertise the PDF");
+  assert.doesNotMatch(html, /google-profile-checklist\.pdf/);
+  // nothing else public mentions it: other pages, sitemap, robots, llms.txt, scripts, styles
+  for (const f of ["sitemap.xml", "robots.txt", "llms.txt", "site.js", "styles.css", "index.html", "es/index.html", "google-business-profile/index.html"]) {
+    const t = read(f);
+    assert.ok(!t.includes(GUIDE_PDF_FILE), f + " must not mention the gated PDF");
+    assert.doesNotMatch(t, /google-profile-checklist\.pdf/, f + " must not mention the old PDF");
+  }
+  assert.doesNotMatch(read("robots.txt"), /pdf|guides/i, "robots.txt must not reveal the file name");
+  assert.ok(!existsSync(ROOT + "_headers"), "no committed _headers; it is generated into dist/");
 });
 
 test("booking button points at the BOOKING_URL constant (a page that exists until Irving's calendar link arrives)", async () => {
@@ -83,6 +113,14 @@ test("house style on the page: no italics, no AI wording", () => {
   assert.doesNotMatch(guideCss, /italic/);
 });
 
+test("privacy line says plainly what the email and phone number are for, in first person", async () => {
+  const { strings } = await import("../_src/strings.mjs");
+  assert.match(strings.en["guide.privacy"], /\bI['’]ll only use your email and phone number\b/);
+  assert.match(strings.en["guide.privacy"], /never sell/i);
+  assert.match(strings.es["guide.privacy"], /correo y tu teléfono/);
+  assert.match(read(PAGE), /I&#39;ll only use your email and phone number|I'll only use your email and phone number/);
+});
+
 test("guide strings exist in both languages (build parity) and carry no AI wording", async () => {
   const { strings } = await import("../_src/strings.mjs");
   const keys = Object.keys(strings.en).filter((k) => k.startsWith("guide."));
@@ -109,13 +147,18 @@ test("CSP template allows the Worker in connect-src and form-action", () => {
   assert.ok(dir("form-action").split(" ").includes(AGENCY), "form-action");
 });
 
-test("deploy.mjs CSP inventory passes and ships the page + PDF but not the PDF source", () => {
+test("deploy.mjs CSP inventory passes and ships the page + gated PDF (noindex header) but not the PDF source or the old PDF", () => {
   const r = node("_src/deploy.mjs");
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const headers = read("dist/_headers");
   assert.match(headers, new RegExp(`connect-src [^;]*${AGENCY.replace(/\./g, "\\.")}`));
   assert.ok(existsSync(ROOT + "dist/" + PAGE));
   assert.ok(existsSync(ROOT + "dist/" + PDF));
+  assert.ok(!existsSync(ROOT + "dist/" + OLD_PDF), "old guessable PDF is not shipped (the URL answers 404)");
+  assert.match(headers, new RegExp(`^${GUIDE_PDF_PATH.replace(/\./g, "\\.")}\\n  X-Robots-Tag: noindex, nofollow$`, "m"));
+  assert.ok(!/^\/guides\/\*/m.test(headers), "no wildcard noindex over /guides/* (it would hide the guide page)");
+  assert.ok(!read("dist/robots.txt").includes("pdf"));
+  assert.ok(!read("dist/sitemap.xml").includes(".pdf"));
   assert.ok(!existsSync(ROOT + "dist/_src"));
 });
 

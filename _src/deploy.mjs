@@ -11,6 +11,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { createHash } from "node:crypto";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { GUIDE_PDF_FILE, GUIDE_PDF_PATH } from "./links.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -60,13 +61,27 @@ for (const file of htmlFiles) {
     if (!ALLOWED_HOSTS.has(host)) problems.push(`${rel}: <${tag}> loads ${ref[1]} (host not in the CSP)`);
   }
 }
+// Gated guide PDF: it must ship, under its unguessable name only, and nothing public may point at it except the guide
+// page's reveal panel (data-file). The old guessable name must not ship at all.
+{
+  const GUIDE_PAGE = "guides/google-profile-checklist.html";
+  if (!existsSync(join(DIST, "guides", GUIDE_PDF_FILE))) problems.push(`guides/${GUIDE_PDF_FILE} missing (run node _src/guide-pdf.mjs)`);
+  if (existsSync(join(DIST, "guides", "google-profile-checklist.pdf"))) problems.push("the old guessable guides/google-profile-checklist.pdf still ships (delete it)");
+  for (const file of [...htmlFiles, join(DIST, "sitemap.xml"), join(DIST, "robots.txt"), join(DIST, "llms.txt")]) {
+    if (!existsSync(file)) continue;
+    const rel = relative(DIST, file).split(sep).join("/");
+    const text = readFileSync(file, "utf8");
+    if (rel !== GUIDE_PAGE && text.includes(GUIDE_PDF_FILE)) problems.push(`${rel}: mentions the gated guide PDF (only ${GUIDE_PAGE} may)`);
+    if (/google-profile-checklist\.pdf/.test(text)) problems.push(`${rel}: mentions the old guessable guide PDF name`);
+  }
+}
 if (problems.length) {
   console.error("CSP inventory failed:\n  " + [...new Set(problems)].join("\n  "));
   process.exit(1);
 }
 
 const tmpl = readFileSync(join(ROOT, "_src", "headers.tmpl"), "utf8").replace(/\r\n/g, "\n");
-const out = tmpl.replace("{{SCRIPT_HASHES}}", [...hashes.keys()].sort().join(" "));
+const out = tmpl.replace("{{SCRIPT_HASHES}}", [...hashes.keys()].sort().join(" ")).replace("{{GUIDE_PDF_PATH}}", GUIDE_PDF_PATH);
 if (/\{\{/.test(out)) throw new Error("unfilled placeholder in headers template");
 writeFileSync(join(DIST, "_headers"), out);
 

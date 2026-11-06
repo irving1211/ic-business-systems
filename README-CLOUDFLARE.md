@@ -63,8 +63,15 @@ and from `dist/`.
 
 ## Free guide (/guides/google-profile-checklist)
 
-The page posts JSON to the icbs-agency Worker (`AGENCY_LEADS_URL` in `_src/links.mjs`; CSP `connect-src` allows it) and
-shows the PDF download only after the Worker answers `{ok:true}`. The PDF is built from
-`_src/guides/google-profile-checklist.pdf.html` with `node _src/guide-pdf.mjs` (Playwright + internet for Google Fonts),
-which also writes the page-1 preview JPG. When Irving's calendar link arrives, set `BOOKING_URL` in `_src/links.mjs`,
-then run `node _src/build.mjs` and `node _src/guide-pdf.mjs` (the link is baked into the PDF).
+The page posts JSON (name, email, phone, optional business and website) to the icbs-agency Worker (`AGENCY_LEADS_URL` in
+`_src/links.mjs`; CSP `connect-src` allows it). The PDF is a soft gate: the page has no link to it until the Worker answers
+2xx `{ok:true}`, then `site.js` copies the button's `data-file` into `href`. The file is published as
+`guides/<GUIDE_PDF_FILE>` (unguessable name, set once in `_src/links.mjs`); it is not in `sitemap.xml`, `robots.txt` or any
+other page, and `dist/_headers` gives that exact path `X-Robots-Tag: noindex, nofollow` (`deploy.mjs` fills it in and fails
+if anything public mentions the file or the old `google-profile-checklist.pdf` still ships; the old URL answers 404).
+Anyone who has the URL can still open it: a static site cannot lock a file. To rotate it, change the suffix in
+`_src/links.mjs`, run `node _src/build.mjs` and `node _src/guide-pdf.mjs`, delete the old PDF from `guides/`, redeploy.
+The Worker's `MAGNET_DOWNLOADS` (icbs-agency `worker/src/routes/leads.ts`) must not return the old URL; the page ignores it.
+The PDF is built from `_src/guides/google-profile-checklist.pdf.html` with `node _src/guide-pdf.mjs` (Playwright + internet
+for Google Fonts), which also writes the page-1 preview JPG. When Irving's calendar link arrives, set `BOOKING_URL` in
+`_src/links.mjs`, then run `node _src/build.mjs` and `node _src/guide-pdf.mjs` (the link is baked into the PDF).

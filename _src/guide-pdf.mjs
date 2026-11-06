@@ -1,7 +1,7 @@
 // Builds the free guide PDF and its page preview from the HTML source:
 //   node _src/guide-pdf.mjs
 //   in:  _src/guides/google-profile-checklist.pdf.html   ({{BOOKING_URL}} filled in from _src/links.mjs)
-//   out: guides/google-profile-checklist.pdf             (Letter, 3 pages)
+//   out: guides/<GUIDE_PDF_FILE from _src/links.mjs>      (Letter, 3 pages; unguessable name, gated behind the signup)
 //        guides/google-profile-checklist-cover.jpg       (page 1 preview shown on the guide page)
 // Needs Playwright with Chromium: the project's own install, PLAYWRIGHT_MODULE=<path to the playwright package>,
 // or one in the npm npx cache (`npx playwright install chromium` once). Needs internet for Google Fonts;
@@ -11,13 +11,13 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BOOKING_URL } from "./links.mjs";
+import { BOOKING_URL, GUIDE_PDF_FILE } from "./links.mjs";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const ORIGIN = "https://icbusinesssystems.com";
 const IN = join(SRC, "guides", "google-profile-checklist.pdf.html");
-const OUT_PDF = join(ROOT, "guides", "google-profile-checklist.pdf");
+const OUT_PDF = join(ROOT, "guides", GUIDE_PDF_FILE);
 const OUT_COVER = join(ROOT, "guides", "google-profile-checklist-cover.jpg");
 export const COVER_WIDTH = 704;           // px; shown at up to 352 CSS px on the page (2x)
 

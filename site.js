@@ -329,33 +329,47 @@
   }
 
   /* ---------- free guide form (/guides/*): JSON POST to the icbs-agency Worker ----------
-     Body: email, business, website, magnet (data-magnet), angle + utm_source/utm_campaign from the page URL, and the
-     company_website_hp honeypot (the Worker answers ok and stores nothing when it is filled). The download panel is
-     shown only after the Worker answers {ok:true}. Analytics never get the form contents. */
+     Body: name, email, phone, business, website, magnet (data-magnet), angle + utm_source/utm_campaign from the page URL,
+     and the company_website_hp honeypot (the Worker answers ok and stores nothing when it is filled). The PDF link is
+     not in the page source as a link: the download panel stays hidden and its button has no href until the Worker
+     answers 2xx {ok:true}; then site.js copies data-file into href. Analytics never get the form contents (no name,
+     email or phone). */
   const guide = document.querySelector("[data-guide-form]");
   if (guide) {
     guide.noValidate = true;
+    const gName = guide.querySelector('[name="name"]');
     const gEmail = guide.querySelector('[name="email"]');
-    const gEmailErr = document.getElementById(gEmail.id + "-err");
+    const gPhone = guide.querySelector('[name="phone"]');
     const gBusiness = guide.querySelector('[name="business"]');
     const gWebsite = guide.querySelector('[name="website"]');
     const gHp = guide.querySelector('[name="company_website_hp"]');
     const gSendErr = guide.querySelector(".send-error");
     const gSubmit = guide.querySelector('[type="submit"]');
     const gDone = document.querySelector("[data-guide-done]");
+    const gDownload = document.querySelector("[data-guide-download]");
     const gLabel = gSubmit.textContent;
     const ANGLES = ["tradesman", "growth-studio", "niche"];
     const params = new URLSearchParams(location.search);
     let gStarted = false, gTouched = false, gBusy = false;
     ["pointerdown", "keydown", "input"].forEach((t) => guide.addEventListener(t, (e) => { if (e.isTrusted) gTouched = true; }, true));
     guide.addEventListener("focusin", () => { if (!gStarted) { gStarted = true; track("Guide Form Start", { magnet: guide.dataset.magnet }); } });
-    const setEmailError = (msg) => {
-      gEmailErr.textContent = msg;
-      gEmailErr.hidden = !msg;
-      if (msg) { gEmail.setAttribute("aria-invalid", "true"); gEmail.setAttribute("aria-describedby", gEmailErr.id); }
-      else { gEmail.removeAttribute("aria-invalid"); gEmail.removeAttribute("aria-describedby"); }
+    const setFieldError = (input, msg) => {
+      const err = document.getElementById(input.id + "-err");
+      err.textContent = msg;
+      err.hidden = !msg;
+      if (msg) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", err.id); }
+      else { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
     };
-    gEmail.addEventListener("input", () => { if (gEmail.getAttribute("aria-invalid")) setEmailError(""); });
+    [gName, gEmail, gPhone].forEach((input) => input.addEventListener("input", () => { if (input.getAttribute("aria-invalid")) setFieldError(input, ""); }));
+    // Light phone check, US formats first: 978-208-9829, (978) 208 9829, 978.208.9829, +1 978 208 9829, 1-978-208-9829.
+    // Also lets an international +number through. Only digits, spaces and + ( ) - . are allowed (what the Worker accepts).
+    const phoneOk = (v) => {
+      if (!/^[0-9 +().\-]+$/.test(v)) return false;
+      const digits = v.replace(/\D/g, "");
+      if (digits.length === 10) return true;
+      if (digits.length === 11 && digits[0] === "1") return true;
+      return v.charAt(0) === "+" && digits.length >= 8 && digits.length <= 15;
+    };
     const gFail = (msg) => {
       gBusy = false;
       gSubmit.disabled = false;
@@ -368,18 +382,23 @@
       ev.preventDefault();
       if (gBusy) return;
       gSendErr.hidden = true;
+      const name = gName.value.trim();
       const email = gEmail.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        setEmailError(guide.dataset.errEmail);
-        gEmail.focus();
+      const phone = gPhone.value.trim();
+      const bad = [];
+      if (!name) bad.push([gName, guide.dataset.errName]);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad.push([gEmail, guide.dataset.errEmail]);
+      if (!phoneOk(phone)) bad.push([gPhone, guide.dataset.errPhone]);
+      [gName, gEmail, gPhone].forEach((input) => { const hit = bad.find((b) => b[0] === input); setFieldError(input, hit ? hit[1] : ""); });
+      if (bad.length) {
+        bad[0][0].focus();
         track("Guide Form Error");
         return;
       }
-      setEmailError("");
       // Scripted submit with no real tap, click or key press: send nothing, but never fail silently
       // (the normal message with the email fallback, so a person on an odd device still has a way through).
       if (!gTouched) { gFail(guide.dataset.errSend); return; }
-      const body = { email };
+      const body = { name: name.slice(0, 200), email, phone: phone.slice(0, 50) };
       const business = gBusiness.value.trim();
       const website = gWebsite.value.trim();
       if (business) body.business = business.slice(0, 200);
@@ -402,6 +421,7 @@
         .then((res) => res.json().catch(() => ({})).then((data) => ({ status: res.status, data })))
         .then(({ status, data }) => {
           if (status >= 200 && status < 300 && data && data.ok === true) {
+            gDownload.setAttribute("href", gDownload.dataset.file);
             guide.hidden = true;
             gDone.hidden = false;
             gDone.focus();
