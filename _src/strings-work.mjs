@@ -1,0 +1,33 @@
+// work2.* strings. Every key must exist in both en and es.
+export const en = {
+  "work2.h1": "Websites I built for local businesses",
+  "work2.sub": "A plumber, a salon, a food truck. All live.",
+  "work2.ringLabel": "First thing customers read",
+  "work2.altDeskSm": "S. Meredith Plumbing home page on a laptop",
+  "work2.altPhoneSm": "S. Meredith Plumbing home page on a phone",
+  "work2.altDeskMia": "Mia Beauty Boutique home page on a laptop",
+  "work2.altPhoneMia": "Mia Beauty Boutique home page on a phone",
+  "work2.altDeskSigs": "Sig's Kitchen BBQ home page on a laptop",
+  "work2.altPhoneSigs": "Sig's Kitchen BBQ home page on a phone",
+  "work2.demoTag": "Demo, not a client",
+  "work2.demoOpen": "Open the demo",
+  "work2.from": "from $3,900",
+  "work2.note": "Send a note",
+  "work2.cards": "Demo sites",
+};
+export const es = {
+  "work2.h1": "Sitios web que hice para negocios locales",
+  "work2.sub": "Un plomero, un salón, un food truck. Todos en vivo.",
+  "work2.ringLabel": "Lo primero que lee el cliente",
+  "work2.altDeskSm": "Inicio de S. Meredith Plumbing en una laptop",
+  "work2.altPhoneSm": "Inicio de S. Meredith Plumbing en un teléfono",
+  "work2.altDeskMia": "Inicio de Mia Beauty Boutique en una laptop",
+  "work2.altPhoneMia": "Inicio de Mia Beauty Boutique en un teléfono",
+  "work2.altDeskSigs": "Inicio de Sig's Kitchen BBQ en una laptop",
+  "work2.altPhoneSigs": "Inicio de Sig's Kitchen BBQ en un teléfono",
+  "work2.demoTag": "Demo, no es cliente",
+  "work2.demoOpen": "Abre el demo",
+  "work2.from": "desde $3,900",
+  "work2.note": "Escríbeme",
+  "work2.cards": "Sitios demo",
+};

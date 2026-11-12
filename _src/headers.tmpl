@@ -6,13 +6,13 @@
 # Third parties this site loads (inventory, checked by deploy.mjs):
 #   Google Analytics 4 (G-33SF0MN2GL): googletagmanager.com (script), *.google-analytics.com / *.analytics.google.com (beacons)
 #   Plausible: plausible.io (script + /api/event)
-#   Google Fonts: fonts.googleapis.com (CSS), fonts.gstatic.com (font files)
+#   Fonts: self-hosted in /fonts (no Google Fonts request since the 2026-11 redesign)
 #   Cloudflare Turnstile (contact form, loaded on first focus): challenges.cloudflare.com (script + iframe)
 #   icbs-agency Worker (guide form, POST /api/leads/public via fetch): agency.icbusinesssystems.com (connect-src; form-action too)
 #   Cloudflare Web Analytics beacon (auto-injected by Pages when enabled): static.cloudflareinsights.com, cloudflareinsights.com
 # form-action also allows formsubmit.co: site.js posts there while /api/contact has no mail provider (see README-CLOUDFLARE.md).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' {{SCRIPT_HASHES}} https://www.googletagmanager.com https://plausible.io https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://plausible.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://agency.icbusinesssystems.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co https://agency.icbusinesssystems.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' {{SCRIPT_HASHES}} https://www.googletagmanager.com https://plausible.io https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://plausible.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://agency.icbusinesssystems.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co https://agency.icbusinesssystems.com; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

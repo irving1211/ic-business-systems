@@ -3,7 +3,8 @@
 <head>
   <title>{{t:case.{{cs}}.title}}</title>
   <meta name="description" content="{{t:case.{{cs}}.description}}">
-{{> head}}
+{{> head-ic}}
+  <link rel="stylesheet" href="/ic-inner.css?v={{@v}}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="IC Business Systems">
   <meta property="og:title" content="IC Business Systems | {{t:case.{{cs}}.h1}}">
@@ -49,102 +50,106 @@
   </script>
 </head>
 <body class="page-case">
-{{> header}}
+{{> marks-ic}}
+{{> header-ic}}
 
-  <main id="main">
-    <section class="hero svc-hero" aria-labelledby="case-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="wrap svc-head">
-        <nav class="crumbs" aria-label="{{t:svc.crumbLabel}}">
+  <main id="main" class="pg-main">
+    <section class="pg-head" aria-labelledby="case-title">
+      <div class="giant" aria-hidden="true">Work</div>
+      <div class="pg-w">
+        <nav class="pg-crumbs" aria-label="{{t:svc.crumbLabel}}">
           <ol>
             <li><a href="{{@base}}">{{t:svc.home}}</a></li>
-            <li><a href="{{@base}}#work">{{t:case.workCrumb}}</a></li>
+            <li><a href="{{url:workIndex}}">{{t:case.workCrumb}}</a></li>
             <li><span aria-current="page">{{t:case.{{cs}}.crumb}}</span></li>
           </ol>
         </nav>
-        <p class="hero-kicker">{{t:case.kicker}}</p>
-        <h1 id="case-title" class="svc-title">{{t:case.{{cs}}.h1}}</h1>
-        <p class="hero-sub svc-answer">{{t:case.{{cs}}.lede}}</p>
-        <div class="hero-actions">
-          <a class="text-link" href="https://smeredithplumbing.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="smeredith"><span class="live-dot" aria-hidden="true"></span>{{t:case.liveLink}} <span aria-hidden="true">↗</span></a>
+        <p class="pg-kicker">{{t:case.kicker}}</p>
+        <h1 id="case-title" class="pg-h1">{{t:case.{{cs}}.h1}}<span class="pg-end" aria-hidden="true"><svg class="mk pg-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></span></h1>
+        <p class="pg-lede">{{t:case.{{cs}}.lede}}</p>
+        <div class="pg-act">
+          <a class="call" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="case-{{cs}}-hero"><span>{{t:home2.action}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></a>
+          <a class="quiet" href="https://smeredithplumbing.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="smeredith"><span class="pg-dot" aria-hidden="true"></span>{{t:case.liveLink}} <span aria-hidden="true">↗</span><svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
         </div>
         {{> byline}}
       </div>
     </section>
 
-    <section class="section case-compare" aria-label="{{t:compare.label}}">
-      <div class="wrap">
+    <section class="pg-w" aria-label="{{t:compare.label}}">
 {{> compare-sm}}
-      </div>
     </section>
 
-    <section class="section paper" aria-labelledby="problem-title">
-      <div class="wrap svc-split">
+    <section class="pg-sec" aria-labelledby="problem-title">
+      <div class="pg-w pg-two">
         <div>
-          <h2 id="problem-title" class="svc-h2">{{t:case.problemTitle}}</h2>
-          <ul class="svc-limits">
-            <li>{{t:case.{{cs}}.problem.1}}</li>
-            <li>{{t:case.{{cs}}.problem.2}}</li>
-            <li>{{t:case.{{cs}}.problem.3}}</li>
+          <h2 id="problem-title" class="pg-h2">{{t:case.problemTitle}}</h2>
+          <ul class="pg-crosses">
+            <li><svg class="mk" data-draw viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#cross"/></svg><span>{{t:case.{{cs}}.problem.1}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#cross"/></svg><span>{{t:case.{{cs}}.problem.2}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#cross"/></svg><span>{{t:case.{{cs}}.problem.3}}</span></li>
           </ul>
         </div>
         <div>
-          <h2 class="svc-h2">{{t:case.builtTitle}}</h2>
-          <ul class="plan-list case-list">
-            <li>{{t:case.{{cs}}.built.1}}</li>
-            <li>{{t:case.{{cs}}.built.2}}</li>
-            <li>{{t:case.{{cs}}.built.3}}</li>
-            <li>{{t:case.{{cs}}.built.4}}</li>
-            <li>{{t:case.{{cs}}.built.5}}</li>
-            <li>{{t:case.{{cs}}.built.6}}</li>
+          <h2 class="pg-h2">{{t:case.builtTitle}}</h2>
+          <ul class="pg-ticks">
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.1}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.2}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.3}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.4}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.5}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.6}}</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="shots-title">
-      <div class="wrap svc-split case-shots-row">
+    <section class="pg-sec" aria-labelledby="shots-title">
+      <div class="pg-w pg-two">
         <div>
-          <h2 id="shots-title" class="svc-h2">{{t:case.shotsTitle}}</h2>
-          <div class="case-shots">
-            <div class="phone"><img src="/images/work/smeredith-phone-300.webp" srcset="/images/work/smeredith-phone-300.webp 300w, /images/work/smeredith-phone-600.webp 600w" sizes="(min-width: 900px) 220px, 42vw" width="300" height="649" alt="{{t:case.{{cs}}.phoneAlt}}" loading="lazy" decoding="async"></div>
-            <div class="phone"><img src="/images/work/smeredith-request-300.webp" srcset="/images/work/smeredith-request-300.webp 300w, /images/work/smeredith-request-600.webp 600w" sizes="(min-width: 900px) 220px, 42vw" width="600" height="1298" alt="{{t:case.{{cs}}.requestAlt}}" loading="lazy" decoding="async"></div>
+          <h2 id="shots-title" class="pg-h2">{{t:case.shotsTitle}}</h2>
+          <div class="pg-shots">
+            <div class="pg-phone"><img class="pg-scr" src="/images/work/smeredith-phone-300.webp" srcset="/images/work/smeredith-phone-300.webp 300w, /images/work/smeredith-phone-600.webp 600w" sizes="(min-width: 900px) 220px, 42vw" width="300" height="649" alt="{{t:case.{{cs}}.phoneAlt}}" loading="lazy" decoding="async"><img class="pg-frame" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+            <div class="pg-phone"><img class="pg-scr" src="/images/work/smeredith-request-300.webp" srcset="/images/work/smeredith-request-300.webp 300w, /images/work/smeredith-request-600.webp 600w" sizes="(min-width: 900px) 220px, 42vw" width="600" height="1298" alt="{{t:case.{{cs}}.requestAlt}}" loading="lazy" decoding="async"><img class="pg-frame" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
           </div>
         </div>
         <div>
-          <h2 class="svc-h2">{{t:case.resultsTitle}}</h2>
-          <ul class="plan-list case-list">
-            <li>{{t:case.{{cs}}.result.1}}</li>
-            <li>{{t:case.{{cs}}.result.2}}</li>
-            <li>{{t:case.{{cs}}.result.3}}</li>
+          <h2 class="pg-h2">{{t:case.resultsTitle}}</h2>
+          <ul class="pg-ticks">
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.result.1}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.result.2}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.result.3}}</span></li>
           </ul>
-          <p class="work-honest case-note">{{t:case.{{cs}}.resultsNote}}</p>
-          <div class="svc-links">
-            <h2 class="plan-label">{{t:case.servicesTitle}}</h2>
+          <p class="pg-fine">{{t:case.{{cs}}.resultsNote}}</p>
+          <div class="pg-links">
+            <h2 class="pg-label">{{t:case.servicesTitle}}</h2>
             <ul>
-              <li><a class="text-link" href="{{url:web}}">{{t:svc.web.short}}</a></li>
-              <li><a class="text-link" href="{{url:gbp}}">{{t:svc.gbp.short}}</a></li>
-              <li><a class="text-link" href="{{url:analytics}}">{{t:svc.analytics.short}}</a></li>
+              <li><a class="quiet" href="{{url:web}}">{{t:svc.web.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+              <li><a class="quiet" href="{{url:gbp}}">{{t:svc.gbp.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+              <li><a class="quiet" href="{{url:analytics}}">{{t:svc.analytics.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section paper svc-cta" aria-labelledby="cta-title">
-      <div class="wrap">
-        <h2 id="cta-title" class="svc-h2">{{t:case.ctaTitle}}</h2>
-        <p class="review-lede">{{t:case.ctaText}}</p>
-        <div class="hero-actions">
-          <a class="button button-large" href="{{@base}}#review" data-track="CTA Click" data-position="case-{{cs}}-bottom">{{t:cta.primary}}</a>
-          <p class="svc-write">{{t:footer.write}} <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
+    <section class="pg-cta" aria-labelledby="cta-title">
+      <div class="pg-w">
+        <h2 id="cta-title" class="pg-h2">{{t:case.ctaTitle}}</h2>
+        <p class="pg-sub">{{t:case.ctaText}}</p>
+        <div class="pg-dial">
+          <svg class="mk dial-arrow" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <a class="dial-num" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="case-{{cs}}-bottom"><span>{{t:contact.phone}}</span><svg class="mk dial-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></a>
         </div>
+        <div class="pg-act">
+          <a class="quiet" href="{{url:contact}}" data-track="CTA Click" data-position="case-{{cs}}-bottom">{{t:inner2.note}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        <p class="pg-write">{{t:footer.write}} <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
       </div>
     </section>
   </main>
 
-{{> footer}}
-
-  <script src="/site.js?v={{@v}}" defer></script>
+{{> footer-ic}}
+  <script src="/ic.js?v={{@v}}" defer></script>
+  <script src="/ic-inner.js?v={{@v}}" defer></script>
 </body>
 </html>

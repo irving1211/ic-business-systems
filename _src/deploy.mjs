@@ -15,7 +15,7 @@ import { GUIDE_PDF_FILE, GUIDE_PDF_PATH } from "./links.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const SKIP_TOP = new Set(["_src", "functions", "test", "dist", "node_modules", "CNAME", "_config.yml", "package.json", "package-lock.json", "wrangler.toml", "README-CLOUDFLARE.md"]);
+const SKIP_TOP = new Set(["_src", "b2", "design", "qa", "functions", "test", "dist", "node_modules", "CNAME", "_config.yml", "package.json", "package-lock.json", "wrangler.toml", "README-CLOUDFLARE.md"]);
 // Hosts a page may reference in script/link/img/iframe sources (anchors to other sites are not checked).
 const ALLOWED_HOSTS = new Set([
   "www.googletagmanager.com", "plausible.io", "fonts.googleapis.com", "fonts.gstatic.com", "icbusinesssystems.com",

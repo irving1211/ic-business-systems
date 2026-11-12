@@ -2,16 +2,18 @@
 
 > Web design business in Lawrence, Massachusetts, run by Irving Carrion. Websites, Google Business Profile setup and request forms for plumbers, HVAC companies, other trades and owner-led local businesses. English and Spanish. Not affiliated with IC System, Inc.
 
-- Based in Lawrence, MA. Meets clients in person across the Merrimack Valley (Methuen, Andover, North Andover, Haverhill, Lowell) and southern New Hampshire; works remotely with businesses anywhere.
+- Based in Lawrence, Massachusetts. In person across the Merrimack Valley and southern New Hampshire. Remote anywhere in the US.
+- Phone: (978) 228-1183 (call or text)
 - Builds custom-coded websites, or works on Squarespace when the owner wants to edit the site.
 - Clients keep their own domain and accounts.
-- Prices: websites by quote, consulting $75 an hour, monthly website support from $150 a month.
+- Prices: Websites from $1,000 (Essential $1,000 to $1,500, Signature $2,500 to $5,000, Website and systems from $6,000). Consulting $75 an hour. Monthly website support from $150 a month. Ongoing consulting from $300 a month. Accessibility Readiness Check from $3,900.
 
 ## Pages
 
 - [Home (English)](https://icbusinesssystems.com/): services, live client sites, pricing, FAQ, free site review form
 - [Inicio (español)](https://icbusinesssystems.com/es/): the same page in Spanish
 - [Free website self-check](https://icbusinesssystems.com/audit): check a site in 90 seconds
+- [Work](https://icbusinesssystems.com/work/): live client sites and two concept demos (español: https://icbusinesssystems.com/es/trabajos/)
 
 ## Services
 
@@ -24,10 +26,13 @@ Each service has its own page in English and Spanish (what's included, who it's 
 - [Google Analytics and Search Console setup](https://icbusinesssystems.com/google-analytics-search-console-setup/): GA4 and Search Console that count calls and quote requests (español: https://icbusinesssystems.com/es/configuracion-google-analytics-search-console/)
 - [Squarespace website fixes](https://icbusinesssystems.com/squarespace-website-fixes/): mobile layout, galleries, Fluid Engine sections, custom CSS and forms (español: https://icbusinesssystems.com/es/arreglos-sitio-squarespace/)
 - [Website promo videos](https://icbusinesssystems.com/website-promo-video/): short videos built from a real site on a phone and a desktop (español: https://icbusinesssystems.com/es/video-promocional-de-sitio-web/)
+- [Website accessibility audits](https://icbusinesssystems.com/website-accessibility-audit/): Accessibility Readiness Check from $3,900 (español: https://icbusinesssystems.com/es/auditoria-de-accesibilidad-web/)
+- [School websites](https://icbusinesssystems.com/school-websites/): websites for schools (español: https://icbusinesssystems.com/es/sitios-web-para-escuelas/)
 
 ## Case studies
 
-- [S. Meredith Plumbing & Heating, Saugus MA](https://icbusinesssystems.com/work/s-meredith-plumbing/): a plumber's "coming soon" page replaced with a phone-first site, 10 service pages, 9 town pages, a work page from his own Instagram and a request form that emails the owner (español: https://icbusinesssystems.com/es/trabajos/s-meredith-plumbing/)
+- [S. Meredith Plumbing & Heating, Saugus MA](https://icbusinesssystems.com/work/s-meredith-plumbing/): a plumber's "coming soon" page replaced with a phone-first site, 10 service pages, 9 town pages, a work page with 35 jobs and 86 photos and a request form that emails the owner (español: https://icbusinesssystems.com/es/trabajos/s-meredith-plumbing/)
+- [Mia Beauty Boutique, Lawrence MA](https://icbusinesssystems.com/work/mia-beauty-boutique/): Spanish and English salon website, 22 pages (español: https://icbusinesssystems.com/es/trabajos/mia-beauty-boutique/)
 
 ## Contact
 

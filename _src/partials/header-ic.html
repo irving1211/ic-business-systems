@@ -1,0 +1,19 @@
+  <a class="skip" href="#main">{{t:skip}}</a>
+  <header class="top">
+    <a class="brand" href="{{@base}}" aria-label="{{t:brand.home}}">
+      <span class="mono"><img src="/images/logo-ic-96.webp" width="32" height="32" alt="" decoding="async"></span>
+      <span>IC Business Systems</span>
+    </a>
+    <div class="tools">
+      <p class="lang" aria-label="{{t:home2.langLabel}}">{{if:en}}<a href="{{@base}}" lang="en" aria-current="true">EN</a> · <a href="{{@altUrl}}" hreflang="es" lang="es" data-track="Language Switch">ES</a>{{/if}}{{if:es}}<a href="{{@altUrl}}" hreflang="en" lang="en" data-track="Language Switch">EN</a> · <a href="{{@base}}" lang="es" aria-current="true">ES</a>{{/if}}</p>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{t:nav.menuOpen}}" data-label-open="{{t:nav.menuOpen}}" data-label-close="{{t:nav.menuClose}}"><span></span><span></span></button>
+    </div>
+    <nav id="menu" class="panel" aria-label="{{t:nav.label}}" hidden>
+      <a href="{{url:workIndex}}">{{t:nav.work}}</a>
+      <a href="{{@base}}#prices">{{t:home2.menuPrices}}</a>
+      <a href="{{@base}}#about">{{t:nav.about}}</a>
+      <a href="{{url:contact}}">{{t:home2.menuContact}}</a>
+      <a href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="menu">{{t:contact.callLabel}}</a>
+      <a href="sms:{{@phoneTel}}" data-track="Text Click" data-position="menu">{{t:contact.textLabel}}</a>
+    </nav>
+  </header>

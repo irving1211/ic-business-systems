@@ -3,7 +3,8 @@
 <head>
   <title>{{t:svc.{{svc}}.title}}</title>
   <meta name="description" content="{{t:svc.{{svc}}.description}}">
-{{> head}}
+{{> head-ic}}
+  <link rel="stylesheet" href="/ic-inner.css?v={{@v}}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IC Business Systems">
   <meta property="og:title" content="IC Business Systems | {{t:svc.{{svc}}.h1}}">
@@ -84,132 +85,169 @@
   </script>
 </head>
 <body class="page-service">
-{{> header}}
+{{> marks-ic}}
+{{> header-ic}}
 
-  <main id="main">
+  <main id="main" class="pg-main">
     <!-- ================= ANSWER FIRST: h1 + the sentence answer engines quote ================= -->
-    <section class="hero svc-hero" aria-labelledby="svc-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="wrap svc-head">
-        <nav class="crumbs" aria-label="{{t:svc.crumbLabel}}">
+    <section class="pg-head" aria-labelledby="svc-title">
+      <div class="giant" aria-hidden="true">Service</div>
+      <div class="pg-w">
+        <nav class="pg-crumbs" aria-label="{{t:svc.crumbLabel}}">
           <ol>
             <li><a href="{{@base}}">{{t:svc.home}}</a></li>
             <li><span aria-current="page">{{t:svc.{{svc}}.short}}</span></li>
           </ol>
         </nav>
-        <p class="hero-kicker">{{t:svc.kicker}}</p>
-        <h1 id="svc-title" class="svc-title">{{t:svc.{{svc}}.h1}}</h1>
-        <p class="hero-sub svc-answer">{{t:svc.{{svc}}.lede}}</p>
-        <div class="hero-actions">
-          <a class="button button-large" href="{{@base}}#review" data-track="CTA Click" data-position="service-{{svc}}-hero">{{t:cta.primary}}</a>
-          <a class="text-link" href="#included">{{t:svc.seeIncluded}} <span aria-hidden="true">↓</span></a>
+        <p class="pg-kicker">{{t:svc.kicker}}</p>
+        <h1 id="svc-title" class="pg-h1">{{t:svc.{{svc}}.h1}}<span class="pg-end" aria-hidden="true"><svg class="mk pg-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></span></h1>
+        <div class="pg-dev">
+          <div class="mac">
+            <div class="mscr"><img class="pg-shot" src="/images/work/smeredith-desktop-800.webp" srcset="/images/work/smeredith-desktop-800.webp 800w, /images/work/smeredith-desktop-1600.webp 1600w" sizes="(min-width: 1000px) 520px, 90vw" width="800" height="500" alt="{{t:work2.altDeskSm}}" decoding="async"></div>
+            <img class="mframe" decoding="async" src="/images/home/macbook-frame.webp" width="1400" height="854" alt="" aria-hidden="true">
+            <svg class="mk pg-ring" data-draw viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#ring-wide"/></svg>
+          </div>
+          <div class="dph">
+            <div class="pscr"><img class="pg-shot" src="/images/work/smeredith-phone-300.webp" srcset="/images/work/smeredith-phone-300.webp 300w, /images/work/smeredith-phone-600.webp 600w" sizes="130px" width="300" height="649" alt="{{t:work2.altPhoneSm}}" decoding="async"></div>
+            <img class="pframe" decoding="async" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true">
+          </div>
+        </div>
+        <p class="pg-lede">{{t:svc.{{svc}}.lede}}</p>
+        {{has:svc.{{svc}}.deadline}}<p class="pg-flag">{{t:svc.{{svc}}.deadline}}</p>{{/has}}
+        <div class="pg-act">
+          <a class="call" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="service-{{svc}}-hero"><span>{{t:home2.action}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></a>
+          <a class="quiet" href="{{url:contact}}" data-track="CTA Click" data-position="service-{{svc}}-hero">{{t:inner2.note}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+          <a class="quiet" href="#included">{{t:svc.seeIncluded}} <span aria-hidden="true">↓</span><svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
         </div>
         {{> byline}}
       </div>
     </section>
 
     <!-- ================= WHAT'S INCLUDED ================= -->
-    <section id="included" class="section svc-included" aria-labelledby="inc-title">
-      <div class="wrap svc-split">
-        <header class="section-head">
-          <h2 id="inc-title">{{t:svc.includedTitle}}</h2>
-          <p>{{t:svc.{{svc}}.why}}</p>
-        </header>
-        <ul class="plan-list svc-list">
-          <li>{{t:svc.{{svc}}.inc.1}}</li>
-          <li>{{t:svc.{{svc}}.inc.2}}</li>
-          <li>{{t:svc.{{svc}}.inc.3}}</li>
-          <li>{{t:svc.{{svc}}.inc.4}}</li>
-          <li>{{t:svc.{{svc}}.inc.5}}</li>
-          <li>{{t:svc.{{svc}}.inc.6}}</li>
+    <section id="included" class="pg-sec" aria-labelledby="inc-title">
+      <div class="pg-w">
+        <h2 id="inc-title" class="pg-h2">{{t:svc.includedTitle}}</h2>
+        <p class="pg-sub">{{t:svc.{{svc}}.why}}</p>
+        <ul class="pg-ticks is-2">
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:svc.{{svc}}.inc.1}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:svc.{{svc}}.inc.2}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:svc.{{svc}}.inc.3}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:svc.{{svc}}.inc.4}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:svc.{{svc}}.inc.5}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:svc.{{svc}}.inc.6}}</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- ================= WHO IT'S FOR + HONEST LIMITS ================= -->
-    <section class="section paper svc-fit" aria-labelledby="who-title">
-      <div class="wrap svc-split">
-        <div>
-          <h2 id="who-title" class="svc-h2">{{t:svc.whoTitle}}</h2>
-          <p class="svc-text">{{t:svc.{{svc}}.who}}</p>
-        </div>
-        <div>
-          <h2 class="svc-h2">{{t:svc.limitsTitle}}</h2>
-          <ul class="svc-limits">
-            <li>{{t:svc.{{svc}}.limit.1}}</li>
-            <li>{{t:svc.{{svc}}.limit.2}}</li>
-            <li>{{t:svc.{{svc}}.limit.3}}</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= HOW + FAQ ================= -->
-    <section class="section how" aria-labelledby="how-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="how-title">{{t:svc.howTitle}}</h2>
-        </header>
-        <ol class="steps svc-steps">
-          <li><h3>{{t:svc.{{svc}}.step.1.t}}</h3><p>{{t:svc.{{svc}}.step.1.d}}</p></li>
-          <li><h3>{{t:svc.{{svc}}.step.2.t}}</h3><p>{{t:svc.{{svc}}.step.2.d}}</p></li>
-          <li><h3>{{t:svc.{{svc}}.step.3.t}}</h3><p>{{t:svc.{{svc}}.step.3.d}}</p></li>
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="pg-sec" aria-labelledby="how-title">
+      <div class="pg-w">
+        <h2 id="how-title" class="pg-h2">{{t:svc.howTitle}}</h2>
+        <ol class="pg-steps">
+          <li><span class="pg-num" aria-hidden="true"><svg class="mk" data-draw viewBox="0 0 70 70" focusable="false"><use href="#circle-number"/></svg></span><svg class="mk pg-join" data-draw viewBox="0 0 140 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg><h3>{{t:svc.{{svc}}.step.1.t}}</h3><p>{{t:svc.{{svc}}.step.1.d}}</p></li>
+          <li><span class="pg-num" aria-hidden="true"><svg class="mk" data-draw viewBox="0 0 70 70" focusable="false"><use href="#circle-number"/></svg></span><svg class="mk pg-join" data-draw viewBox="0 0 140 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg><h3>{{t:svc.{{svc}}.step.2.t}}</h3><p>{{t:svc.{{svc}}.step.2.d}}</p></li>
+          <li><span class="pg-num" aria-hidden="true"><svg class="mk" data-draw viewBox="0 0 70 70" focusable="false"><use href="#circle-number"/></svg></span><h3>{{t:svc.{{svc}}.step.3.t}}</h3><p>{{t:svc.{{svc}}.step.3.d}}</p></li>
         </ol>
-
-        <div class="faq">
-          <h2 class="faq-title">{{t:svc.faqTitle}}</h2>
-          <div class="faq-list">
-            <details><summary>{{t:svc.{{svc}}.q1}}</summary><p>{{t:svc.{{svc}}.a1}}</p></details>
-            <details><summary>{{t:svc.{{svc}}.q2}}</summary><p>{{t:svc.{{svc}}.a2}}</p></details>
-            <details><summary>{{t:svc.{{svc}}.q3}}</summary><p>{{t:svc.{{svc}}.a3}}</p></details>
-            <details><summary>{{t:svc.{{svc}}.q4}}</summary><p>{{t:svc.{{svc}}.a4}}</p></details>
-            <details><summary>{{t:svc.{{svc}}.q5}}</summary><p>{{t:svc.{{svc}}.a5}}</p></details>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ================= COST + RELATED ================= -->
-    <section class="section pricing svc-cost" aria-labelledby="cost-title">
-      <div class="wrap svc-split">
+    <!-- ================= WHO IT'S FOR + HONEST LIMITS ================= -->
+    <section class="pg-sec" aria-labelledby="who-title">
+      <div class="pg-w pg-two">
         <div>
-          <h2 id="cost-title" class="svc-h2">{{t:svc.costTitle}}</h2>
-          <p class="svc-text">{{t:svc.{{svc}}.cost}}</p>
-          <a class="text-link" href="{{@base}}#pricing">{{t:svc.costLink}} <span aria-hidden="true">→</span></a>
+          <h2 id="who-title" class="pg-h2">{{t:svc.whoTitle}}</h2>
+          <p class="pg-text">{{t:svc.{{svc}}.who}}</p>
         </div>
-        <div class="svc-links">
-          <h2 class="plan-label">{{t:svc.relatedTitle}}</h2>
-          <ul>
-            <li><a class="text-link" href="{{url:{{rel1}}}}">{{t:svc.{{rel1}}.short}}</a></li>
-            <li><a class="text-link" href="{{url:{{rel2}}}}">{{t:svc.{{rel2}}.short}}</a></li>
-            <li><a class="text-link" href="{{url:{{rel3}}}}">{{t:svc.{{rel3}}.short}}</a></li>
-          </ul>
-          <h2 class="plan-label">{{t:svc.moreTitle}}</h2>
-          <ul>
-            <li><a class="text-link" href="{{url:caseSm}}" data-track="Case Study Open" data-project="smeredith" data-position="service-{{svc}}">{{t:svc.caseLink}}</a></li>
-            <li><a class="text-link" href="{{@base}}#work">{{t:nav.work}}</a></li>
-            <li><a class="text-link" href="{{@base}}#build">{{t:nav.build}}</a></li>
-            <li><a class="text-link" href="{{@base}}#about">{{t:nav.about}}</a></li>
+        <div>
+          <h2 class="pg-h2">{{t:svc.limitsTitle}}</h2>
+          <ul class="pg-crosses">
+            <li><svg class="mk" data-draw viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#cross"/></svg><span>{{t:svc.{{svc}}.limit.1}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#cross"/></svg><span>{{t:svc.{{svc}}.limit.2}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#cross"/></svg><span>{{t:svc.{{svc}}.limit.3}}</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ================= CTA: the free site review form lives on the home page ================= -->
-    <section class="section paper svc-cta" aria-labelledby="cta-title">
-      <div class="wrap">
-        <h2 id="cta-title" class="svc-h2">{{t:svc.ctaTitle}}</h2>
-        <p class="review-lede">{{t:svc.ctaText}}</p>
-        <div class="hero-actions">
-          <a class="button button-large" href="{{@base}}#review" data-track="CTA Click" data-position="service-{{svc}}-bottom">{{t:cta.primary}}</a>
-          <p class="svc-write">{{t:footer.write}} <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
+    <!-- ================= FAQ ================= -->
+    <section class="pg-sec" aria-labelledby="faq-title">
+      <div class="pg-w pg-split">
+        <h2 id="faq-title" class="pg-h2">{{t:svc.faqTitle}}</h2>
+        <div class="pg-faq">
+          <details><summary>{{t:svc.{{svc}}.q1}}</summary><p>{{t:svc.{{svc}}.a1}}</p></details>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 70 2, 150 7, 240 4 S 380 6, 470 3 S 560 5, 600 4"/></svg>
+          <details><summary>{{t:svc.{{svc}}.q2}}</summary><p>{{t:svc.{{svc}}.a2}}</p></details>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 90 7, 170 2, 270 5 S 400 3, 500 6 S 580 4, 600 4"/></svg>
+          <details><summary>{{t:svc.{{svc}}.q3}}</summary><p>{{t:svc.{{svc}}.a3}}</p></details>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3 C 60 5, 140 3, 250 5 S 370 7, 480 4 S 570 3, 600 5"/></svg>
+          <details><summary>{{t:svc.{{svc}}.q4}}</summary><p>{{t:svc.{{svc}}.a4}}</p></details>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 80 3, 190 6, 280 4 S 420 2, 510 5 S 580 6, 600 3"/></svg>
+          <details><summary>{{t:svc.{{svc}}.q5}}</summary><p>{{t:svc.{{svc}}.a5}}</p></details>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 100 6, 160 3, 260 5 S 410 6, 500 3 S 570 5, 600 4"/></svg>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= COST ================= -->
+    <section class="pg-sec" aria-labelledby="cost-title">
+      <div class="pg-w pg-split">
+        <div>
+          <h2 id="cost-title" class="pg-h2">{{t:svc.costTitle}}</h2>
+          <p class="pg-text">{{t:svc.{{svc}}.cost}}</p>
+          <a class="quiet" href="{{@base}}#prices">{{t:svc.costLink}} <span aria-hidden="true">→</span><svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        {{has:svc.{{svc}}.price.1.n}}<ul class="pg-ledger">
+          {{has:svc.{{svc}}.price.1.n}}<li><span>{{t:svc.{{svc}}.price.1.n}}</span><span>{{t:svc.{{svc}}.price.1.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 70 2, 150 7, 240 4 S 380 6, 470 3 S 560 5, 600 4"/></svg></li>{{/has}}
+          {{has:svc.{{svc}}.price.2.n}}<li><span>{{t:svc.{{svc}}.price.2.n}}</span><span>{{t:svc.{{svc}}.price.2.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 90 7, 170 2, 270 5 S 400 3, 500 6 S 580 4, 600 4"/></svg></li>{{/has}}
+          {{has:svc.{{svc}}.price.3.n}}<li><span>{{t:svc.{{svc}}.price.3.n}}</span><span>{{t:svc.{{svc}}.price.3.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3 C 60 5, 140 3, 250 5 S 370 7, 480 4 S 570 3, 600 5"/></svg></li>{{/has}}
+          {{has:svc.{{svc}}.price.4.n}}<li><span>{{t:svc.{{svc}}.price.4.n}}</span><span>{{t:svc.{{svc}}.price.4.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 80 3, 190 6, 280 4 S 420 2, 510 5 S 580 6, 600 3"/></svg></li>{{/has}}
+          {{has:svc.{{svc}}.price.5.n}}<li><span>{{t:svc.{{svc}}.price.5.n}}</span><span>{{t:svc.{{svc}}.price.5.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 100 6, 160 3, 260 5 S 410 6, 500 3 S 570 5, 600 4"/></svg></li>{{/has}}
+          {{has:svc.{{svc}}.price.6.n}}<li><span>{{t:svc.{{svc}}.price.6.n}}</span><span>{{t:svc.{{svc}}.price.6.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 70 2, 150 7, 240 4 S 380 6, 470 3 S 560 5, 600 4"/></svg></li>{{/has}}
+          {{has:svc.{{svc}}.price.7.n}}<li><span>{{t:svc.{{svc}}.price.7.n}}</span><span>{{t:svc.{{svc}}.price.7.p}}</span><svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 90 7, 170 2, 270 5 S 400 3, 500 6 S 580 4, 600 4"/></svg></li>{{/has}}
+        </ul>{{/has}}
+      </div>
+    </section>
+
+    <!-- ================= RELATED ================= -->
+    <section class="pg-sec" aria-label="{{t:svc.relatedTitle}}">
+      <div class="pg-w pg-two pg-links">
+        <div>
+          <h2 class="pg-label">{{t:svc.relatedTitle}}</h2>
+          <ul>
+            <li><a class="quiet" href="{{url:{{rel1}}}}">{{t:svc.{{rel1}}.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+            <li><a class="quiet" href="{{url:{{rel2}}}}">{{t:svc.{{rel2}}.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+            <li><a class="quiet" href="{{url:{{rel3}}}}">{{t:svc.{{rel3}}.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="pg-label">{{t:svc.moreTitle}}</h2>
+          <ul>
+            <li><a class="quiet" href="{{url:caseSm}}" data-track="Case Study Open" data-project="smeredith" data-position="service-{{svc}}">{{t:svc.caseLink}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+            <li><a class="quiet" href="{{url:workIndex}}">{{t:nav.work}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+            <li><a class="quiet" href="{{@base}}#about">{{t:nav.about}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA: call, or send a note ================= -->
+    <section class="pg-cta" aria-labelledby="cta-title">
+      <div class="pg-w">
+        <h2 id="cta-title" class="pg-h2">{{t:svc.ctaTitle}}</h2>
+        <p class="pg-sub">{{t:svc.ctaText}}</p>
+        <div class="pg-dial">
+          <svg class="mk dial-arrow" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <a class="dial-num" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="service-{{svc}}-bottom"><span>{{t:contact.phone}}</span><svg class="mk dial-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></a>
+        </div>
+        <div class="pg-act">
+          <a class="quiet" href="{{url:contact}}" data-track="CTA Click" data-position="service-{{svc}}-bottom">{{t:inner2.note}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        <p class="pg-write">{{t:footer.write}} <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
       </div>
     </section>
   </main>
 
-{{> footer}}
-
-  <script src="/site.js?v={{@v}}" defer></script>
+{{> footer-ic}}
+  <script src="/ic.js?v={{@v}}" defer></script>
 </body>
 </html>

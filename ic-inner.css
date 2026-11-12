@@ -1,0 +1,156 @@
+/* ic-inner.css: shared styles for inner pages (service, case study; reused later by self-check, thank-you, 404, guide). Tokens come from ic.css. All classes start pg-.
+   Layout   pg-main page, pg-w content width, pg-sec section, pg-split / pg-two column grids
+   Head     pg-head (+ .giant ghost word), pg-crumbs, pg-kicker, pg-h1 + pg-end/pg-ul drawn underline, pg-lede, pg-flag, pg-act, pg-byline
+   Text     pg-h2, pg-sub, pg-text, pg-fine, pg-label
+   Lists    pg-ticks / pg-crosses (drawn marks), pg-steps + pg-num + pg-join (ringed numerals), pg-ledger (prices)
+   FAQ      pg-faq (details rows, rule svg between)
+   Links    pg-links (quiet links), pg-live + pg-dot
+   Bottom   pg-cta, pg-dial, pg-write
+   Case     pg-browser, pg-bar, pg-cmp (before/after), pg-shots, pg-phone, pg-scr, pg-frame */
+
+.pg-main{display:block;position:relative;overflow-x:clip}
+.pg-w{position:relative;z-index:1;width:min(calc(100% - var(--gutter) * 2),var(--max));margin-inline:auto}
+.pg-sec{padding:var(--sp-6) 0}
+.pg-split,.pg-two{display:grid;gap:var(--sp-5)}
+.pg-two{gap:var(--sp-6)}
+
+/* head */
+.pg-head{position:relative;overflow:clip;isolation:isolate;padding:calc(56px + var(--sp-4)) 0 var(--sp-6)}
+.pg-head .giant{top:calc(56px + var(--sp-6));left:var(--gutter);font-size:clamp(100px,26vw,320px)}
+.pg-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;font-size:var(--fs-0);color:var(--paper-dim)}
+.pg-crumbs li+li::before{content:"/";margin:0 var(--sp-2);color:var(--gold)}
+.pg-crumbs a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.pg-kicker{margin-top:var(--sp-4);font-size:var(--fs-0);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pg-h1{position:relative;max-width:min(100%,20ch);margin-top:var(--sp-3);font-size:clamp(34px,7.2vw,68px);line-height:1.04}
+.pg-end{position:relative;display:inline-block;width:0;height:0}
+.pg-ul{position:absolute;right:0;top:.2em;width:1.8em;height:.34em;stroke-width:6px}
+.pg-lede{max-width:34em;margin-top:var(--sp-5);font-size:var(--fs-2);line-height:1.5}
+.pg-flag{max-width:34em;margin-top:var(--sp-3);font-weight:650;color:var(--gold)}
+.pg-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-5)}
+.pg-act .call{width:100%;max-width:420px}
+.pg-main .quiet{display:inline-flex;align-items:center;min-height:44px;margin-top:0}
+.pg-byline{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-2);margin-top:var(--sp-4);font-size:var(--fs-0);color:var(--paper-dim)}
+.pg-byline a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+
+/* service head: the S. Meredith site on a laptop and a phone, one ring on its headline */
+.pg-dev{position:relative;width:calc(100% - 4%);margin:var(--sp-5) 0 calc(var(--sp-6) + 6%)}
+.pg-dev .dph{width:25%;right:-4%;bottom:-13%}
+.pg-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.pg-ring{position:absolute;z-index:3;left:11%;top:8%;width:45%;height:39%;stroke-width:3px}
+.page-service .pg-dev+.pg-lede{margin-top:0}
+
+/* text */
+.pg-h2{max-width:20ch;margin:0;font-family:var(--display);font-weight:650;font-variation-settings:"opsz" 96;font-size:clamp(28px,4.6vw,48px);line-height:1.06;letter-spacing:-.02em}
+.pg-sub{max-width:34em;margin-top:var(--sp-3);font-size:var(--fs-2);color:var(--paper-dim)}
+.pg-text{max-width:34em;margin-top:var(--sp-4);font-size:var(--fs-2)}
+.pg-fine{max-width:34em;margin-top:var(--sp-4);color:var(--paper-dim)}
+.pg-fine+.pg-links{margin-top:var(--sp-5)}
+.pg-label{margin:0;font-size:var(--fs-0);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+
+/* marks lists */
+.pg-ticks,.pg-crosses{list-style:none;margin:var(--sp-5) 0 0;padding:0;display:grid;gap:var(--sp-4)}
+.pg-ticks li,.pg-crosses li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--sp-3);align-items:start;font-size:var(--fs-2);line-height:1.4}
+.pg-ticks .mk,.pg-crosses .mk{width:36px;height:36px;margin-top:-4px;stroke-width:5px}
+.pg-crosses .mk{color:var(--paper-dim);stroke-width:4px}
+.pg-ticks li:nth-child(2) .mk{--i:1}.pg-ticks li:nth-child(3) .mk{--i:2}.pg-ticks li:nth-child(4) .mk{--i:3}.pg-ticks li:nth-child(5) .mk{--i:4}.pg-ticks li:nth-child(6) .mk{--i:5}
+
+/* steps */
+.pg-steps{counter-reset:s;list-style:none;margin:var(--sp-5) 0 0;padding:0;display:grid;gap:var(--sp-5)}
+.pg-steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:var(--sp-4);align-items:start}
+.pg-num{grid-row:1 / 3;position:relative;width:72px;height:72px;display:grid;place-items:center;font-family:var(--display);font-variation-settings:"opsz" 96;font-weight:650;font-size:var(--fs-4)}
+.pg-num::after{content:counter(s)}
+.pg-num .mk{position:absolute;inset:0;width:100%;height:100%;stroke-width:3px}
+.pg-steps h3{margin:0 0 var(--sp-2);font-family:var(--display);font-variation-settings:"opsz" 72;font-weight:600;font-size:var(--fs-3);line-height:1.15}
+.pg-steps p{color:var(--paper-dim)}
+.pg-join{display:none}
+
+/* faq */
+.pg-faq summary{position:relative;display:block;min-height:44px;padding:var(--sp-4) var(--sp-6) var(--sp-4) 0;cursor:pointer;list-style:none;font-family:var(--display);font-variation-settings:"opsz" 72;font-weight:600;font-size:var(--fs-3);line-height:1.2}
+.pg-faq summary::-webkit-details-marker{display:none}
+.pg-faq summary::before,.pg-faq summary::after{content:"";position:absolute;right:var(--sp-1);top:50%;width:20px;height:2px;margin-top:-1px;border-radius:1px;background:var(--paper-dim);transition:transform var(--m-quick) var(--ease-out)}
+.pg-faq summary::after{transform:rotate(90deg)}
+.pg-faq details[open] summary::after{transform:rotate(0)}
+.pg-faq summary:hover{color:var(--gold)}
+.pg-faq details p{max-width:36em;padding:0 0 var(--sp-4);font-size:var(--fs-2);color:var(--paper-dim)}
+
+/* prices */
+.pg-ledger{list-style:none;margin:0;padding:0}
+.pg-ledger li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3) var(--sp-4);align-items:baseline;padding-top:var(--sp-4)}
+.pg-ledger li>span:first-child{font-size:var(--fs-2)}
+.pg-ledger li>span:nth-child(2){font-family:var(--display);font-variation-settings:"opsz" 72;font-weight:650;font-size:var(--fs-4);line-height:1.1;text-align:right}
+.pg-ledger .rule{grid-column:1 / -1}
+
+/* links */
+.pg-links ul{list-style:none;margin:var(--sp-2) 0 var(--sp-5);padding:0;display:grid;justify-items:start}
+.pg-links .quiet{font-size:var(--fs-2)}
+.pg-dot{display:inline-block;width:8px;height:8px;margin-right:var(--sp-2);border-radius:50%;background:var(--gold)}
+
+/* bottom */
+.pg-cta{padding:var(--sp-6) 0 var(--sp-7)}
+.pg-dial{position:relative;width:auto;margin:var(--sp-5) 0 0}
+.pg-dial .dial-num{font-size:clamp(34px,11.6vw,118px)}
+.pg-write{margin-top:var(--sp-4);color:var(--paper-dim)}
+.pg-write a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+
+/* case study */
+.pg-browser{margin-top:var(--sp-5);max-width:64rem;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;background:var(--ground-2)}
+.pg-bar{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);border-bottom:1px solid var(--rule);font-size:var(--fs-0);color:var(--paper-dim)}
+.pg-bar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.pg-bar span{margin-left:var(--sp-3)}
+.pg-cmp{--pos:50%}
+.pg-stage{position:relative;aspect-ratio:16 / 10;overflow:hidden;background:var(--ground)}
+.pg-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pg-stage .pg-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);object-position:center 30%}
+.pg-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
+.pg-handle::after{content:"\2039 \203A";position:absolute;top:50%;left:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:var(--radius);background:var(--gold);color:var(--gold-ink);font-weight:700}
+.pg-tag{position:absolute;top:var(--sp-3);padding:var(--sp-1) var(--sp-2);border-radius:var(--radius);background:var(--ground);color:var(--paper);font-size:var(--fs-0);line-height:1.2;pointer-events:none}
+.pg-tag.is-b{left:var(--sp-3)}
+.pg-tag.is-a{right:var(--sp-3)}
+.pg-range{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.pg-stage:has(.pg-range:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+.pg-shots{display:flex;gap:var(--sp-4);align-items:flex-start;margin-top:var(--sp-5)}
+.pg-phone{position:relative;flex:0 1 220px;width:min(42vw,220px);aspect-ratio:944 / 1966}
+.pg-scr{position:absolute;left:6.25%;top:2.39%;width:87.82%;height:95.17%;object-fit:cover;object-position:top;border-radius:10% / 4.6%;background:var(--ground-2)}
+.pg-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 14px 10px var(--ground))}
+
+/* footer and menu targets reach 44px on pages using this sheet */
+.brand,.foot-links a,.foot-svc a,.lang a{display:inline-flex;align-items:center;min-height:44px}
+.foot-rights a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (min-width:600px){
+  .pg-act .call{width:auto;min-width:300px}
+}
+@media (min-width:800px){
+  .pg-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1000px){
+  .pg-sec{padding:var(--sp-7) 0}
+  .pg-head{padding-bottom:var(--sp-7)}
+  .pg-head .giant{left:max(var(--gutter),calc((100% - var(--max)) / 2))}
+  .page-service .pg-head .pg-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);column-gap:var(--sp-6);align-content:start}
+  .page-service .pg-head .pg-w>*{grid-column:1}
+  .page-service .pg-head .pg-w>.pg-dev{grid-column:2;grid-row:2 / span 6;align-self:center;width:100%;margin:0}
+  .page-service .pg-dev+.pg-lede{margin-top:var(--sp-5)}
+  .pg-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--sp-6)}
+  .pg-ticks.is-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-6)}
+  .pg-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-6)}
+  .pg-steps li{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}
+  .pg-num{grid-row:auto}
+  .pg-join{display:block;position:absolute;left:96px;top:10px;width:calc(100% - 96px + var(--sp-6) - var(--sp-4));height:52px;stroke-width:4px}
+  .pg-dial .dial-num{font-size:clamp(60px,7.8vw,118px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .pg-faq summary::before,.pg-faq summary::after{transition:none}
+}
+/* fix pass 2026-11-12: case pages reach the before/after sooner on phones */
+@media (max-width:999px){.page-case .pg-head{padding-bottom:var(--sp-4)}}
+
+/* fix pass 2 (2026-11-12): on phones the call button comes before the mock-up; "Who it's for" reads as body text */
+@media (max-width:999px){
+  .page-service .pg-head .pg-w{display:flex;flex-direction:column;align-items:flex-start}
+  .page-service .pg-head .pg-w>.pg-dev{order:2;align-self:stretch;width:auto;margin-top:var(--sp-6)}
+  .page-service .pg-head .pg-w>.pg-byline{order:3}
+  .page-service .pg-head .pg-w>.pg-act{align-self:stretch}
+  .page-service .pg-h1+.pg-dev+.pg-lede{margin-top:var(--sp-4)}
+  #who-title+.pg-text{font-size:var(--fs-2);line-height:1.55;color:var(--paper-dim)}
+}

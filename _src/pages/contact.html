@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+  <title>{{t:contact2.title}}</title>
+  <meta name="description" content="{{t:contact2.description}}">
+{{> head-ic}}
+  <link rel="stylesheet" href="/ic-contact.css?v={{@v}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IC Business Systems">
+  <meta property="og:title" content="{{t:contact2.title}}">
+  <meta property="og:description" content="{{t:contact2.description}}">
+  <meta property="og:url" content="{{@canonical}}">
+  <meta property="og:locale" content="{{@ogLocale}}">
+  <meta property="og:locale:alternate" content="{{@ogLocaleAlt}}">
+  <meta property="og:image" content="https://icbusinesssystems.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IC Business Systems">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{t:contact2.title}}">
+  <meta name="twitter:description" content="{{t:contact2.description}}">
+  <meta name="twitter:image" content="https://icbusinesssystems.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "{{@canonical}}#webpage",
+        "name": "{{j:contact2.title}}",
+        "description": "{{j:contact2.description}}",
+        "url": "{{@canonical}}",
+        "inLanguage": "{{@lang}}",
+        "isPartOf": {"@id": "https://icbusinesssystems.com/#website"},
+        "breadcrumb": {"@id": "{{@canonical}}#breadcrumb"},
+        "mainEntity": {"@type": "Person", "name": "Irving Carrion", "telephone": "+19782281183", "email": "irving@icbusinesssystems.com"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{@canonical}}#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "{{j:svc.home}}", "item": "https://icbusinesssystems.com{{@base}}"},
+          {"@type": "ListItem", "position": 2, "name": "{{j:contact2.crumb}}", "item": "{{@canonical}}"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="page-contact">
+{{> marks-ic}}
+{{> header-ic}}
+  <main id="main">
+    <section class="scene contact" aria-labelledby="contact-h1">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Call</div>
+        <h1 id="contact-h1">{{t:contact2.h1}}</h1>
+      </div>
+      <div class="dial">
+        <svg class="mk dial-arrow" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+        <a class="dial-num" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="contact-page"><span>{{t:contact.phone}}</span><svg class="mk dial-ul i4" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></a>
+        <p class="dial-alt"><a href="sms:{{@phoneTel}}" data-track="Text Click" data-position="contact-page">{{t:home2.contactOrText}}</a> <span aria-hidden="true">·</span> <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
+        <p class="dial-promise">{{t:home2.contactPromise}}</p>
+      </div>
+      {{> form-ic}}
+    </section>
+
+    <section class="scene about who" aria-label="{{t:contact2.whoLabel}}">
+      <div class="about-stage">
+        <div class="figure">
+          <span class="ground" aria-hidden="true"></span>
+          <img class="cut" src="/images/home/irving-cut-720.webp" srcset="/images/home/irving-cut-480.webp 480w, /images/home/irving-cut-720.webp 719w" sizes="(min-width: 1000px) 520px, 84vw" width="719" height="900" loading="lazy" decoding="async" alt="{{t:home2.aboutAlt}}">
+        </div>
+        <ul class="irv">
+          <li>{{t:contact2.whoReply}}</li>
+          <li>{{t:contact2.whoLang}}</li>
+          <li>{{t:home2.aboutF1}}</li>
+        </ul>
+        <svg class="mk irv-bracket" data-draw viewBox="0 0 40 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#bracket-left"/></svg>
+      </div>
+    </section>
+
+    <section class="scene school" aria-label="{{t:contact2.schoolLabel}}">
+      <p class="p-all p-school">{{t:home2.pricesSchool}} <a class="quiet" href="{{url:a11y}}#cost-title" data-track="School Pricing Click" data-position="contact-page">{{t:home2.reviewLink}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a><svg class="mk tick" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg></p>
+    </section>
+  </main>
+{{> footer-ic}}
+  <script src="/ic.js?v={{@v}}" defer></script>
+</body>
+</html>

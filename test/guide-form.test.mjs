@@ -1,12 +1,12 @@
-// Unit tests for the guide form in site.js (/guides/google-profile-checklist).
-// site.js runs in a node:vm sandbox against a small fake DOM; fetch is a recorder, so nothing is sent anywhere.
+// Unit tests for the guide form in ic-tools.js (/guides/google-profile-checklist).
+// ic-tools.js runs in a node:vm sandbox against a small fake DOM; fetch is a recorder, so nothing is sent anywhere.
 // Run: node --test test/
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const SITE_JS = readFileSync(new URL("../site.js", import.meta.url), "utf8");
+const SITE_JS = readFileSync(new URL("../ic-tools.js", import.meta.url), "utf8");
 const ENDPOINT = "https://agency.icbusinesssystems.com/api/leads/public";
 const FILE = "/guides/google-profile-checklist-0123456789abcdef.pdf";   // stand-in for the real unguessable path
 

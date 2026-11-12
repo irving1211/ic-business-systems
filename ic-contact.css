@@ -1,0 +1,38 @@
+/* Contact page only. Everything else comes from /ic.css. */
+.scene h1{position:relative;z-index:1;margin:0;max-width:none;padding-top:calc(var(--fs-giant) * .3);font-size:var(--fs-5);line-height:1}
+.page-contact .dial-num{font-size:13vw}
+.page-contact .dial-num .dial-ul{height:.34em}
+.page-contact .dial-ul.i4{--i:4}
+.page-contact .contact{padding-bottom:var(--sp-5)}
+/* who answers: the home portrait, facts sit above it */
+.who{padding:var(--sp-5) 0 0}
+.who .about-stage{min-height:480px}
+.who .irv{top:var(--sp-2)}
+.who .irv-bracket{top:calc(var(--sp-2) - 4px);height:150px}
+.who .figure{margin-top:0}
+/* schools and towns */
+.school{padding:var(--sp-5) 0 var(--sp-7)}
+.school .p-all{margin-top:0;color:var(--paper);font-family:var(--display);font-variation-settings:"opsz" 72;font-weight:600;font-size:var(--fs-3);line-height:1.25}
+.school .p-school .quiet{display:inline-block;margin-top:var(--sp-2)}
+.school .tick{width:.9em;height:.9em;margin-left:var(--sp-2);vertical-align:-.1em}
+@media (min-width:600px){.page-contact .dial-num{font-size:min(13vw,9rem)}}
+@media (min-width:1000px){
+  .page-contact .contact{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding-bottom:var(--sp-6)}
+  .page-contact .dial-num{font-size:min(8.2vw,9rem)}
+  .scene h1{padding-top:calc(min(19vw,42vh) * .26);font-size:var(--fs-6);max-width:14ch}
+  .who{padding-top:var(--sp-6)}
+  .who .about-stage{min-height:600px}
+  .who .irv{top:var(--sp-5);font-size:clamp(40px,4.4vw,64px)}
+  .who .irv-bracket{top:calc(var(--sp-5) - 8px);height:230px}
+  .school{padding-bottom:var(--sp-7)}
+  .school .p-all{font-size:var(--fs-4)}
+}
+/* fix pass 2026-11-12: at desktop the note card rises beside the heading, the number sits right under it */
+@media (min-width:1000px){
+  .page-contact .contact .work-head{grid-column:1;grid-row:1;margin-right:0;margin-bottom:var(--sp-4)}
+  .page-contact .contact .dial{grid-column:1;grid-row:2;align-self:start}
+  .page-contact .contact .cform{grid-column:2;grid-row:1 / span 2;margin-top:var(--sp-6)}
+}
+
+/* fix pass 2 (2026-11-12): less empty space under the portrait on phones */
+@media (max-width:899px){.who .about-stage{min-height:400px}}

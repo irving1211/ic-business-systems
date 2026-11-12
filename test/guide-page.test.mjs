@@ -43,7 +43,7 @@ test("guide form: Worker endpoint, magnet, name + email + phone required, busine
   assert.ok(form, "form with data-guide-form");
   assert.match(form[0], new RegExp(`data-endpoint="${AGENCY}/api/leads/public"`));
   assert.match(form[0], /data-magnet="gbp-checklist"/);
-  assert.doesNotMatch(form[0], /\saction=/, "no action: site.js posts it");
+  assert.doesNotMatch(form[0], /\saction=/, "no action: ic-tools.js posts it");
   assert.match(html, /<input type="text" id="g-name" name="name" autocomplete="name"[^>]*required/);
   assert.match(html, /<label for="g-name">/);
   assert.match(html, /<input type="email" id="g-email" name="email"[^>]*required/);
@@ -63,7 +63,7 @@ test("guide form: Worker endpoint, magnet, name + email + phone required, busine
   assert.doesNotMatch(dl[0], /\shref=/, "no href before signup: site.js sets it after a 2xx");
   assert.ok(dl[0].includes(`data-file="${GUIDE_PDF_PATH}"`), "data-file carries the gated path");
   assert.match(html, /data-booking[^>]*>Book a 15-minute call</, "booking button");
-  assert.match(html, /<script src="\/site\.js\?v=\d+" defer><\/script>/);
+  assert.match(html, /<script src="\/ic-tools\.js\?v=\d+" defer><\/script>/);
 });
 
 test("PDF is gated: unguessable name, not linked or listed anywhere, old guessable URL gone", () => {
@@ -203,7 +203,7 @@ test("no copy promises that the guide (or anything else) is emailed: page, strin
 });
 
 test("footer links to the guide through the build's URL helper, English path on every page", () => {
-  assert.match(read("_src/partials/footer.html"), /href="\{\{url:guideGbp\}\}"/);
+  assert.match(read("_src/partials/footer-ic.html"), /href="\{\{url:guideGbp\}\}"/);
   for (const page of ["index.html", "es/index.html", "es/perfil-de-google-business/index.html", PAGE]) {
     assert.match(read(page), /<a href="\/guides\/google-profile-checklist" hreflang="en">/, page);
   }

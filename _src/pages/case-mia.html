@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+  <title>{{t:case.{{cs}}.title}}</title>
+  <meta name="description" content="{{t:case.{{cs}}.description}}">
+{{> head-ic}}
+  <link rel="stylesheet" href="/ic-inner.css?v={{@v}}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IC Business Systems">
+  <meta property="og:title" content="IC Business Systems | {{t:case.{{cs}}.h1}}">
+  <meta property="og:description" content="{{t:case.{{cs}}.description}}">
+  <meta property="og:url" content="{{@canonical}}">
+  <meta property="og:locale" content="{{@ogLocale}}">
+  <meta property="og:locale:alternate" content="{{@ogLocaleAlt}}">
+  <meta property="og:image" content="https://icbusinesssystems.com/og-image.png">
+  <meta property="og:image:alt" content="IC Business Systems">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{t:case.{{cs}}.h1}}">
+  <meta name="twitter:description" content="{{t:case.{{cs}}.description}}">
+  <meta name="twitter:image" content="https://icbusinesssystems.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "{{@canonical}}#webpage",
+        "url": "{{@canonical}}",
+        "name": "{{j:case.{{cs}}.title}}",
+        "description": "{{j:case.{{cs}}.description}}",
+        "inLanguage": "{{@lang}}",
+        "isPartOf": {"@id": "https://icbusinesssystems.com/#website"},
+        "about": {"@id": "https://icbusinesssystems.com/#business"},
+        "primaryImageOfPage": "https://icbusinesssystems.com/og-image.png",
+        "breadcrumb": {"@id": "{{@canonical}}#breadcrumb"},
+        "author": {"@type": "Person", "@id": "https://icbusinesssystems.com/#irving", "name": "Irving Carrion"},
+        "dateModified": "{{@updated}}"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{@canonical}}#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "{{j:svc.home}}", "item": "https://icbusinesssystems.com{{@base}}"},
+          {"@type": "ListItem", "position": 2, "name": "{{j:case.workCrumb}}", "item": "https://icbusinesssystems.com{{url:workIndex}}"},
+          {"@type": "ListItem", "position": 3, "name": "{{j:case.{{cs}}.crumb}}", "item": "{{@canonical}}"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="page-case">
+{{> marks-ic}}
+{{> header-ic}}
+
+  <main id="main" class="pg-main">
+    <section class="pg-head" aria-labelledby="case-title">
+      <div class="giant" aria-hidden="true">Work</div>
+      <div class="pg-w">
+        <nav class="pg-crumbs" aria-label="{{t:svc.crumbLabel}}">
+          <ol>
+            <li><a href="{{@base}}">{{t:svc.home}}</a></li>
+            <li><a href="{{url:workIndex}}">{{t:case.workCrumb}}</a></li>
+            <li><span aria-current="page">{{t:case.{{cs}}.crumb}}</span></li>
+          </ol>
+        </nav>
+        <p class="pg-kicker">{{t:case.kicker}}</p>
+        <h1 id="case-title" class="pg-h1">{{t:case.{{cs}}.h1}}<span class="pg-end" aria-hidden="true"><svg class="mk pg-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></span></h1>
+        <p class="pg-lede">{{t:case.{{cs}}.lede}}</p>
+        <div class="pg-act">
+          <a class="call" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="case-{{cs}}-hero"><span>{{t:home2.action}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></a>
+          <a class="quiet" href="https://miabeautyboutique.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="mia"><span class="pg-dot" aria-hidden="true"></span>{{t:case.liveLink}} <span aria-hidden="true">↗</span><svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        {{> byline}}
+      </div>
+    </section>
+
+    <section class="pg-sec" aria-labelledby="built-title">
+      <div class="pg-w">
+        <h2 id="built-title" class="pg-h2">{{t:case.builtTitle}}</h2>
+        <ul class="pg-ticks is-2">
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.1}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.2}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.3}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.4}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.5}}</span></li>
+          <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.built.6}}</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pg-sec" aria-labelledby="shots-title">
+      <div class="pg-w pg-two">
+        <div>
+          <h2 id="shots-title" class="pg-h2">{{t:case.shotsTitle}}</h2>
+          <div class="pg-shots">
+            <div class="pg-phone"><img class="pg-scr" src="/images/work/mia-mobile.png" width="390" height="844" alt="{{t:case.{{cs}}.phoneAlt}}" loading="lazy" decoding="async"><img class="pg-frame" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <div>
+          <h2 class="pg-h2">{{t:case.resultsTitle}}</h2>
+          <ul class="pg-ticks">
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.result.1}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.result.2}}</span></li>
+            <li><svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>{{t:case.{{cs}}.result.3}}</span></li>
+          </ul>
+          <p class="pg-fine">{{t:case.{{cs}}.resultsNote}}</p>
+          <div class="pg-links">
+            <h2 class="pg-label">{{t:case.servicesTitle}}</h2>
+            <ul>
+              <li><a class="quiet" href="{{url:web}}">{{t:svc.web.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+              <li><a class="quiet" href="{{url:gbp}}">{{t:svc.gbp.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+              <li><a class="quiet" href="{{url:analytics}}">{{t:svc.analytics.short}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-cta" aria-labelledby="cta-title">
+      <div class="pg-w">
+        <h2 id="cta-title" class="pg-h2">{{t:case.ctaTitle}}</h2>
+        <p class="pg-sub">{{t:case.ctaText}}</p>
+        <div class="pg-dial">
+          <svg class="mk dial-arrow" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <a class="dial-num" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="case-{{cs}}-bottom"><span>{{t:contact.phone}}</span><svg class="mk dial-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></a>
+        </div>
+        <div class="pg-act">
+          <a class="quiet" href="{{url:contact}}" data-track="CTA Click" data-position="case-{{cs}}-bottom">{{t:inner2.note}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        <p class="pg-write">{{t:footer.write}} <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
+      </div>
+    </section>
+  </main>
+
+{{> footer-ic}}
+  <script src="/ic.js?v={{@v}}" defer></script>
+</body>
+</html>

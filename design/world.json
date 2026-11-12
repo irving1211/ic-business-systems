@@ -1,0 +1,546 @@
+{
+  "worldgen": "1.1.0",
+  "pools": "1.0.1",
+  "seed": 375991,
+  "business": "web design and business systems for local trades, schools and service businesses, one-person, Lawrence MA",
+  "biome": {
+    "trade": 0.35,
+    "editorial": 0.4,
+    "civic": 0.25
+  },
+  "voiceTags": [
+    "multilingual"
+  ],
+  "lavish": true,
+  "evidence": "#D4AF37",
+  "picks": {
+    "voice": "parish-neighbour",
+    "surface": "ink-on-black",
+    "image": "straight-colour-editorial",
+    "opening": "timetable-board",
+    "grid": "news-6",
+    "type": "castoro",
+    "case": "upper-display",
+    "scale": "tight-minor-third",
+    "action": "ledger-row",
+    "chrome": "side-spine",
+    "lang": "greeting-words",
+    "nav": "reading-index",
+    "motion": "placed-weight",
+    "signature": "build-relationship"
+  },
+  "coherence": 0.779,
+  "offBiome": [],
+  "fit": {
+    "voice": 0.812,
+    "surface": 1,
+    "image": 0.908,
+    "opening": 0.648,
+    "grid": 0.771,
+    "type": 0.625,
+    "case": 1,
+    "scale": 1,
+    "action": 1,
+    "chrome": 0.749,
+    "lang": 0.634,
+    "nav": 0.686,
+    "motion": 0.774,
+    "signature": 0.294
+  },
+  "terrain": {
+    "hueNudge": 7.6,
+    "chroma": 0.834,
+    "depth": 0.925,
+    "density": 0.77,
+    "ratio": 1.219,
+    "h1Mult": 4.67,
+    "asym": 0.667,
+    "radius": 0,
+    "tempo": 1.192,
+    "gradeTempK": 250,
+    "gradeContrast": 1.14,
+    "spaceMult": 1.518,
+    "firstScreen": {
+      "desktopWords": 51,
+      "desktopElements": 13,
+      "phoneWords": 42,
+      "phoneElements": 11
+    },
+    "rhythm": {
+      "sections": [
+        "feature",
+        "compact",
+        "feature",
+        "compact",
+        "compact",
+        "feature",
+        "compact"
+      ],
+      "grounds": [
+        "neutral",
+        "neutral",
+        "dominant",
+        "neutral",
+        "neutral",
+        "dominant",
+        "neutral"
+      ]
+    }
+  },
+  "harmony": {
+    "id": "mono-accent",
+    "offset": 0,
+    "sign": 1
+  },
+  "palette": {
+    "hues": {
+      "dominant": 98.7,
+      "accent": 98.7,
+      "harmony": "mono-accent",
+      "evidence": "#D4AF37"
+    },
+    "dominant": {
+      "deep": "#140F00",
+      "base": "#594D00",
+      "raised": "#837200",
+      "pale": "#EFEACF",
+      "support": "#8F875D"
+    },
+    "neutral": {
+      "paper": "#F5F4EB",
+      "light": "#FCFBF7",
+      "rule": "#D3D1C6",
+      "ink": "#120E00",
+      "muted": "#5B5849",
+      "mutedOnDark": "#C1BEAC"
+    },
+    "accent": {
+      "base": "#D0BF68",
+      "pressed": "#BCAC55",
+      "on": "#140F00"
+    },
+    "ground": "dark",
+    "fixes": [],
+    "roles": {
+      "ground": "#140F00",
+      "reading": "#F5F4EB",
+      "raised": "#837200",
+      "text": "#F5F4EB",
+      "textMuted": "#C1BEAC",
+      "link": "#EFEACF",
+      "rule": "#837200",
+      "action": "#D0BF68",
+      "actionPressed": "#BCAC55",
+      "onAction": "#140F00",
+      "focus": "#F5F4EB"
+    },
+    "pairs": [
+      {
+        "name": "ink on paper",
+        "fg": "#120E00",
+        "bg": "#F5F4EB",
+        "min": 4.5,
+        "ratio": 17.48,
+        "pass": true
+      },
+      {
+        "name": "ink on light",
+        "fg": "#120E00",
+        "bg": "#FCFBF7",
+        "min": 4.5,
+        "ratio": 18.63,
+        "pass": true
+      },
+      {
+        "name": "ink on pale",
+        "fg": "#120E00",
+        "bg": "#EFEACF",
+        "min": 4.5,
+        "ratio": 15.93,
+        "pass": true
+      },
+      {
+        "name": "muted on paper",
+        "fg": "#5B5849",
+        "bg": "#F5F4EB",
+        "min": 4.5,
+        "ratio": 6.48,
+        "pass": true
+      },
+      {
+        "name": "link on paper",
+        "fg": "#594D00",
+        "bg": "#F5F4EB",
+        "min": 4.5,
+        "ratio": 7.65,
+        "pass": true
+      },
+      {
+        "name": "paper on deep",
+        "fg": "#F5F4EB",
+        "bg": "#140F00",
+        "min": 4.5,
+        "ratio": 17.32,
+        "pass": true
+      },
+      {
+        "name": "pale on deep",
+        "fg": "#EFEACF",
+        "bg": "#140F00",
+        "min": 4.5,
+        "ratio": 15.79,
+        "pass": true
+      },
+      {
+        "name": "muted-on-dark on deep",
+        "fg": "#C1BEAC",
+        "bg": "#140F00",
+        "min": 4.5,
+        "ratio": 10.23,
+        "pass": true
+      },
+      {
+        "name": "label on action",
+        "fg": "#140F00",
+        "bg": "#D0BF68",
+        "min": 4.5,
+        "ratio": 10.32,
+        "pass": true
+      },
+      {
+        "name": "label on pressed",
+        "fg": "#140F00",
+        "bg": "#BCAC55",
+        "min": 4.5,
+        "ratio": 8.35,
+        "pass": true
+      },
+      {
+        "name": "action vs ground (UI 3:1)",
+        "fg": "#D0BF68",
+        "bg": "#140F00",
+        "min": 3,
+        "ratio": 10.32,
+        "pass": true
+      },
+      {
+        "name": "focus vs ground (UI 3:1)",
+        "fg": "#F5F4EB",
+        "bg": "#140F00",
+        "min": 3,
+        "ratio": 17.32,
+        "pass": true
+      }
+    ],
+    "hueFamilies": {
+      "chromatic": 1,
+      "neutral": true,
+      "total": 2,
+      "clusters": [
+        96
+      ]
+    },
+    "actionDistinct": 0.382,
+    "area": "60% dominant deep . 30% neutral paper (reading sections) . <=10% accent, actions only"
+  },
+  "scale": {
+    "desktop": {
+      "caption": 14,
+      "body": 18,
+      "lead": 22,
+      "h3": 27,
+      "h2": 33,
+      "h1": 84,
+      "moment": 105
+    },
+    "mobile": {
+      "caption": 14,
+      "body": 18,
+      "lead": 22,
+      "h3": 27,
+      "h2": 33,
+      "h1": 43,
+      "moment": 52
+    },
+    "roles": {
+      "caption": {
+        "lh": 1.4,
+        "track": 0,
+        "weight": "regular",
+        "use": "chrome, captions, notices (one size)"
+      },
+      "body": {
+        "lh": 1.55,
+        "track": 0,
+        "weight": "regular",
+        "use": "reading, 45-70 ch desktop"
+      },
+      "lead": {
+        "lh": 1.45,
+        "track": 0,
+        "weight": "regular",
+        "use": "deck under headlines, list rows"
+      },
+      "h3": {
+        "lh": 1.2,
+        "track": 0,
+        "weight": "emphasis",
+        "use": "item titles"
+      },
+      "h2": {
+        "lh": 1.1,
+        "track": -0.01,
+        "weight": "display",
+        "use": "section heads (repeat below the hero, never invent new sizes)"
+      },
+      "h1": {
+        "lh": 1.02,
+        "track": -0.01,
+        "weight": "display",
+        "use": "one per page"
+      },
+      "moment": {
+        "lh": 1,
+        "track": -0.01,
+        "weight": "display",
+        "use": "one scale moment every 2-3 screens (a quote or a number)"
+      }
+    },
+    "clamp": {
+      "caption": "0.875rem",
+      "body": "1.125rem",
+      "lead": "1.375rem",
+      "h3": "1.6875rem",
+      "h2": "2.0625rem",
+      "h1": "clamp(2.6875rem, 1.7357rem + 3.9048vw, 5.25rem)",
+      "moment": "clamp(3.25rem, 2.0196rem + 5.0476vw, 6.5625rem)"
+    },
+    "lint": [
+      {
+        "rule": "1440: adjacent steps >= x1.2",
+        "pass": true,
+        "detail": "min x1.222"
+      },
+      {
+        "rule": "1440: <= 4 sizes between 12 and 22 px",
+        "pass": true,
+        "detail": "3 (14/18/22)"
+      },
+      {
+        "rule": "1440: 6-7 steps",
+        "pass": true,
+        "detail": "7: 14 / 18 / 22 / 27 / 33 / 84 / 105"
+      },
+      {
+        "rule": "1440: no half-steps (.5) or avoided derived sizes (19)",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "rule": "390: adjacent steps >= x1.2",
+        "pass": true,
+        "detail": "min x1.209"
+      },
+      {
+        "rule": "390: <= 4 sizes between 12 and 22 px",
+        "pass": true,
+        "detail": "3 (14/18/22)"
+      },
+      {
+        "rule": "390: 6-7 steps",
+        "pass": true,
+        "detail": "7: 14 / 18 / 22 / 27 / 33 / 43 / 52"
+      },
+      {
+        "rule": "390: no half-steps (.5) or avoided derived sizes (19)",
+        "pass": true,
+        "detail": "none"
+      },
+      {
+        "rule": "1440: H1 >= 4x body",
+        "pass": true,
+        "detail": "84/18 = x4.67"
+      },
+      {
+        "rule": "display tracking -0.01..-0.03em",
+        "pass": true,
+        "detail": "-0.01em"
+      },
+      {
+        "rule": "body 16-18 px, chrome 12-14 px",
+        "pass": true,
+        "detail": "body 18, chrome 14"
+      }
+    ]
+  },
+  "spacing": {
+    "base": 4,
+    "mult": 1.518,
+    "values": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      32,
+      48,
+      72
+    ],
+    "tiers": {
+      "compact": 56,
+      "standard": 96,
+      "feature": 144
+    },
+    "tierMobile": {
+      "compact": 40,
+      "standard": 56,
+      "feature": 80
+    },
+    "tierClamp": {
+      "compact": "clamp(2.5rem, 2.1286rem + 1.5238vw, 3.5rem)",
+      "standard": "clamp(3.5rem, 2.5714rem + 3.8095vw, 6rem)",
+      "feature": "clamp(5rem, 3.5143rem + 6.0952vw, 9rem)"
+    },
+    "lint": [
+      {
+        "rule": "spacing: <= 8 values",
+        "pass": true,
+        "detail": "4 / 8 / 12 / 16 / 20 / 32 / 48 / 72"
+      },
+      {
+        "rule": "spacing: no 2, 6, 10, 14",
+        "pass": true,
+        "detail": "ok"
+      },
+      {
+        "rule": "section tiers: compact ~64, standard 96-112, feature 144-160",
+        "pass": true,
+        "detail": "56/96/144"
+      }
+    ]
+  },
+  "motion": {
+    "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+    "dur": [
+      191,
+      334,
+      429
+    ],
+    "moves": "objects in the signature on deliberate input",
+    "never": "floating, springing, idle loops"
+  },
+  "radius": 0,
+  "hash": "4f06c2af37",
+  "designId": "D-7a95980bc4",
+  "profile": "directory",
+  "provenance": {
+    "generator": "1.1.0",
+    "generatorHash": "5ba0ba16ab",
+    "pools": "1.0.1",
+    "poolsHash": "da124b6025",
+    "policy": "2026-11-06.r3",
+    "policyHash": "bd777c7b31"
+  },
+  "physics": {
+    "generation": {
+      "pass": true,
+      "checks": [
+        {
+          "id": "contrast",
+          "pass": true,
+          "detail": "12 token pairs pass"
+        },
+        {
+          "id": "hues",
+          "pass": true,
+          "detail": "2 families"
+        },
+        {
+          "id": "action-distinct",
+          "pass": true,
+          "detail": "action vs dominant base: Oklab dE 0.382 (needs >= 0.15)"
+        },
+        {
+          "id": "one-family",
+          "pass": true,
+          "detail": "Castoro Titling + Castoro (OFL 1.1)"
+        },
+        {
+          "id": "weights",
+          "pass": true,
+          "detail": "400"
+        },
+        {
+          "id": "type-discipline",
+          "pass": true,
+          "detail": "type rules pass"
+        },
+        {
+          "id": "spacing-discipline",
+          "pass": true,
+          "detail": "4/8/12/16/20/32/48/72"
+        },
+        {
+          "id": "budgets",
+          "pass": true,
+          "detail": "first screen <= 51 words desktop / 42 phone"
+        },
+        {
+          "id": "opening-sketch",
+          "pass": true,
+          "detail": "opening \"timetable-board\" sketch puts the action inside 390x844 (hypothesis; the built page is checked by senior-lint FOLD)"
+        }
+      ]
+    },
+    "build": {
+      "status": "unverified",
+      "requirements": [
+        {
+          "id": "targets",
+          "status": "unverified",
+          "verifiedBy": "senior-lint X2"
+        },
+        {
+          "id": "focus",
+          "status": "unverified",
+          "verifiedBy": "senior-lint X1"
+        },
+        {
+          "id": "reduced-motion",
+          "status": "unverified",
+          "verifiedBy": "senior-lint X8 / RMR / LOOP"
+        },
+        {
+          "id": "speed",
+          "status": "unverified",
+          "verifiedBy": "senior-lint --lighthouse (P1)"
+        },
+        {
+          "id": "first-screen-action",
+          "status": "unverified",
+          "verifiedBy": "senior-lint FOLD"
+        },
+        {
+          "id": "contrast-built",
+          "status": "unverified",
+          "verifiedBy": "senior-lint C1 / I2"
+        },
+        {
+          "id": "honesty",
+          "status": "unverified",
+          "verifiedBy": "senior-lint K6 (disclosures) + assets check + judge"
+        }
+      ]
+    },
+    "summary": "generation PASS; build UNVERIFIED (measured only by senior-lint + judge acceptance)"
+  },
+  "evidenceContract": {
+    "complete": false,
+    "missing": [
+      "the whole contract (no --evidence-file)"
+    ],
+    "contract": null,
+    "file": null,
+    "suitabilityNotes": []
+  }
+}

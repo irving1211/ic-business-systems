@@ -1,0 +1,33 @@
+      <form class="cform" method="POST" aria-label="{{t:home2.cfLabel}}" data-contact-form data-thanks="{{@thanksPath}}" novalidate
+            data-ep="aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2lydmluZ2NhcnJpb24uMTdAZ21haWwuY29t"
+            data-err-name="{{t:form.errName}}" data-err-reach="{{t:home2.cfErrReach}}" data-err-send="{{t:home2.cfErr}}" data-sending="{{t:form.sending}}" data-slow="{{t:home2.cfSlow}}" data-turnstile="{{@turnstileSitekey}}">
+        <input type="hidden" name="_subject" value="{{t:form.subject.project}}">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_blacklist" value="wholesale prices, shop now, buy backlinks, guest post, casino, viagra, cialis">
+        <input type="hidden" name="topic" value="project">
+        <input type="hidden" name="page_language" value="{{@lang}}">
+        <div class="hp" aria-hidden="true"><label for="c-honey">Leave empty</label><input type="text" id="c-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="message" value="" data-note-msg data-tpl="{{t:home2.noteTpl}}" data-from="{{t:home2.noteTplFrom}}">
+        <h2 class="note-h">{{t:home2.noteH}}</h2>
+        <div class="cnote">
+          <span class="tape" aria-hidden="true"></span>
+          <p class="nl"><label for="c-name">{{t:home2.noteHi}}</label> <input class="blank" type="text" id="c-name" name="name" autocomplete="name" required maxlength="100" placeholder="{{t:home2.notePhName}}"> <label for="c-biz">{{t:home2.noteFrom}}</label> <input class="blank" type="text" id="c-biz" name="business" autocomplete="organization" maxlength="100" placeholder="{{t:home2.notePhBiz}}"></p>
+          <p class="fld-err" id="c-name-err" hidden></p>
+          <fieldset class="needs">
+            <legend>{{t:home2.noteNeed}}</legend>
+            <label class="pick"><input type="radio" name="need" value="{{t:home2.need1}}" checked><span>{{t:home2.need1}}</span></label>
+            <label class="pick"><input type="radio" name="need" value="{{t:home2.need2}}"><span>{{t:home2.need2}}</span></label>
+            <label class="pick"><input type="radio" name="need" value="{{t:home2.need3}}"><span>{{t:home2.need3}}</span></label>
+            <label class="pick"><input type="radio" name="need" value="{{t:home2.need4}}"><span>{{t:home2.need4}}</span></label>
+            <label class="pick"><input type="radio" name="need" value="{{t:home2.need5}}"><span>{{t:home2.need5}}</span></label>
+          </fieldset>
+          <p class="nl"><label for="c-reach">{{t:home2.noteReach}}</label> <input class="blank wide" type="text" id="c-reach" name="reach" autocomplete="email" required maxlength="200" placeholder="{{t:home2.cfReach}}"></p>
+          <p class="fld-err" id="c-reach-err" hidden></p>
+        </div>
+        <div data-turnstile-slot></div>
+        <button class="call send" type="submit"><span>{{t:home2.cfSend}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></button>
+        <p class="after">{{t:home2.cfAfter}}</p>
+        <p class="ok" role="status" tabindex="-1" hidden>{{t:home2.cfOk}}</p>
+        <p class="bad" role="alert" tabindex="-1" hidden></p>
+      </form>

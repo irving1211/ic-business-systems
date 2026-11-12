@@ -3,8 +3,9 @@
 <head>
   <title>{{t:audit.metaTitle}}</title>
   <meta name="description" content="{{t:audit.description}}">
-{{> head}}
-  <link rel="stylesheet" href="/audit.css?v={{@v}}">
+{{> head-ic}}
+  <link rel="stylesheet" href="/ic-inner.css?v={{@v}}">
+  <link rel="stylesheet" href="/ic-tools.css?v={{@v}}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IC Business Systems">
   <meta property="og:title" content="{{t:audit.metaTitle}}">
@@ -16,31 +17,36 @@
   <meta name="twitter:image" content="https://icbusinesssystems.com/og-image.png">
 </head>
 <body class="page-audit">
-{{> header}}
+{{> marks-ic}}
+{{> header-ic}}
 
-  <main id="main" class="audit-page">
-    <section class="wrap audit-intro">
-      <p class="hero-kicker">{{t:audit.eyebrow}}</p>
-      <h1>{{t:audit.title}}</h1>
-      <p class="audit-subhead">{{t:audit.subhead}}</p>
-      <p class="audit-tip">{{t:audit.tip}}</p>
+  <main id="main" class="pg-main">
+    <section class="pg-head tl-head" aria-labelledby="audit-title">
+      <div class="giant" aria-hidden="true">Check</div>
+      <div class="pg-w">
+        <p class="pg-kicker">{{t:audit.eyebrow}}</p>
+        <h1 id="audit-title" class="pg-h1">{{t:audit.title}}<span class="pg-end" aria-hidden="true"><svg class="mk pg-ul" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></span></h1>
+        <p class="pg-lede">{{t:audit.subhead}}</p>
+        <p class="pg-fine">{{t:audit.tip}}</p>
+      </div>
     </section>
 
-    <section class="wrap audit-work">
-      <form id="audit-form" class="audit-form" novalidate>
-        <div class="audit-card">
-          <h2 class="audit-card-title">{{t:audit.aboutHeading}}</h2>
-          <div class="field">
-            <label for="a-biz">{{t:audit.businessName}}</label>
-            <input type="text" id="a-biz" name="business_name" required autocomplete="organization" maxlength="100" placeholder="{{t:audit.businessNamePlaceholder}}">
+    <section class="tl-sec">
+      <div class="pg-w tl-grid">
+        <form id="audit-form" class="cnote tl-note" novalidate>
+          <span class="tape" aria-hidden="true"></span>
+          <h2 class="nl">{{t:audit.aboutHeading}}</h2>
+          <div class="tl-f">
+            <label class="tl-lab" for="a-biz">{{t:audit.businessName}}</label>
+            <input class="blank wide" type="text" id="a-biz" name="business_name" required autocomplete="organization" maxlength="100" placeholder="{{t:audit.businessNamePlaceholder}}">
           </div>
-          <div class="field">
-            <label for="a-url">{{t:audit.websiteUrl}}</label>
-            <input type="url" id="a-url" name="website_url" required inputmode="url" maxlength="500" placeholder="https://example.com">
+          <div class="tl-f">
+            <label class="tl-lab" for="a-url">{{t:audit.websiteUrl}}</label>
+            <input class="blank wide" type="url" id="a-url" name="website_url" required inputmode="url" maxlength="500" placeholder="https://example.com">
           </div>
-          <div class="field">
-            <label for="a-niche">{{t:audit.niche}}</label>
-            <select id="a-niche" name="niche" required>
+          <div class="tl-f">
+            <label class="tl-lab" for="a-niche">{{t:audit.niche}}</label>
+            <select class="blank wide" id="a-niche" name="niche" required>
               <option value="" disabled selected>{{t:audit.nichePlaceholder}}</option>
               <option value="plumbing">{{t:audit.nichePlumbing}}</option>
               <option value="hvac">{{t:audit.nicheHvac}}</option>
@@ -50,85 +56,77 @@
               <option value="other">{{t:audit.nicheOther}}</option>
             </select>
           </div>
-        </div>
 
-        <fieldset class="audit-card audit-checks">
-          <legend class="audit-card-title">{{t:audit.checksHeading}}</legend>
-
-          <label class="check">
-            <input type="checkbox" name="phoneVisible">
-            <span class="check-label">{{t:audit.checkPhone}}</span>
-            <small class="check-help">{{t:audit.checkPhoneHelp}}</small>
-          </label>
-          <label class="check">
-            <input type="checkbox" name="ctaClear">
-            <span class="check-label">{{t:audit.checkCta}}</span>
-            <small class="check-help">{{t:audit.checkCtaHelp}}</small>
-          </label>
-          <label class="check">
-            <input type="checkbox" name="trustProof">
-            <span class="check-label">{{t:audit.checkTrust}}</span>
-            <small class="check-help">{{t:audit.checkTrustHelp}}</small>
-          </label>
-          <fieldset class="check check-radio-group">
-            <legend class="check-label">{{t:audit.checkFriction}}</legend>
-            <small class="check-help">{{t:audit.checkFrictionHelp}}</small>
-            <div class="radio-row">
-              <label class="radio"><input type="radio" name="formFriction" value="low" required> <span>{{t:audit.frictionLow}}</span></label>
-              <label class="radio"><input type="radio" name="formFriction" value="medium"> <span>{{t:audit.frictionMedium}}</span></label>
-              <label class="radio"><input type="radio" name="formFriction" value="high"> <span>{{t:audit.frictionHigh}}</span></label>
-            </div>
+          <fieldset class="tl-set">
+            <legend class="nl">{{t:audit.checksHeading}}</legend>
+            <label class="tl-check">
+              <input type="checkbox" name="phoneVisible"><span class="tl-box" aria-hidden="true"></span>
+              <span class="tl-txt"><b>{{t:audit.checkPhone}}</b><small>{{t:audit.checkPhoneHelp}}</small></span>
+            </label>
+            <label class="tl-check">
+              <input type="checkbox" name="ctaClear"><span class="tl-box" aria-hidden="true"></span>
+              <span class="tl-txt"><b>{{t:audit.checkCta}}</b><small>{{t:audit.checkCtaHelp}}</small></span>
+            </label>
+            <label class="tl-check">
+              <input type="checkbox" name="trustProof"><span class="tl-box" aria-hidden="true"></span>
+              <span class="tl-txt"><b>{{t:audit.checkTrust}}</b><small>{{t:audit.checkTrustHelp}}</small></span>
+            </label>
+            <fieldset class="tl-q">
+              <legend>{{t:audit.checkFriction}}</legend>
+              <small>{{t:audit.checkFrictionHelp}}</small>
+              <div class="tl-pills">
+                <label class="tl-pill"><input type="radio" name="formFriction" value="low" required><span>{{t:audit.frictionLow}}</span></label>
+                <label class="tl-pill"><input type="radio" name="formFriction" value="medium"><span>{{t:audit.frictionMedium}}</span></label>
+                <label class="tl-pill"><input type="radio" name="formFriction" value="high"><span>{{t:audit.frictionHigh}}</span></label>
+              </div>
+            </fieldset>
+            <label class="tl-check">
+              <input type="checkbox" name="mobileReadable"><span class="tl-box" aria-hidden="true"></span>
+              <span class="tl-txt"><b>{{t:audit.checkMobile}}</b><small>{{t:audit.checkMobileHelp}}</small></span>
+            </label>
           </fieldset>
-          <label class="check">
-            <input type="checkbox" name="mobileReadable">
-            <span class="check-label">{{t:audit.checkMobile}}</span>
-            <small class="check-help">{{t:audit.checkMobileHelp}}</small>
-          </label>
-        </fieldset>
 
-        <div class="audit-submit-row">
-          <button type="submit" class="button button-large button-block">{{t:audit.submit}}</button>
-        </div>
-        <ul id="audit-errors" class="form-errors" hidden></ul>
-      </form>
+          <ul id="audit-errors" class="tl-errs" hidden></ul>
+          <button type="submit" class="call send tl-send"><span>{{t:audit.submit}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></button>
+        </form>
 
-      <section id="audit-results" class="audit-results" hidden aria-live="polite">
-        <div class="audit-card results-summary">
-          <div class="score-row">
-            <div class="score-badge">
-              <span class="score-number" id="result-score">—</span>
-              <span class="score-out">{{t:audit.scoreOf}}</span>
+        <section id="audit-results" class="tl-results" hidden aria-live="polite">
+          <div class="tl-score">
+            <div class="tl-ring">
+              <svg class="mk" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg>
+              <span class="tl-num" id="result-score">—</span>
+              <span class="tl-of">{{t:audit.scoreOf}}</span>
             </div>
-            <div class="score-meta">
+            <div>
               <p class="score-priority" id="result-priority"></p>
               <p class="score-summary" id="result-summary"></p>
             </div>
           </div>
-        </div>
-        <div class="audit-card results-top-leak">
-          <h2 class="audit-card-title">{{t:audit.topLeakHeading}}</h2>
-          <p class="leak-issue" id="result-top-leak-issue"></p>
-          <p class="leak-fix" id="result-top-leak-fix"></p>
-        </div>
-        <div class="audit-card results-findings">
-          <h2 class="audit-card-title">{{t:audit.findingsHeading}}</h2>
-          <ul class="findings-list" id="result-findings"></ul>
-        </div>
-        <div class="audit-card results-cta">
-          <h2 class="audit-card-title">{{t:audit.ctaHeading}}</h2>
-          <p class="cta-text">{{t:audit.ctaText}}</p>
-          <div class="cta-row">
-            <a id="cta-send" class="button" href="{{@base}}#review" data-track="CTA Click" data-position="self-check">{{t:audit.ctaPrimary}}</a>
-            <a class="button button-ghost" href="https://www.instagram.com/icbusinesssystems/" target="_blank" rel="noopener">{{t:audit.ctaSecondary}}</a>
+          <div>
+            <h2 class="pg-label">{{t:audit.topLeakHeading}}</h2>
+            <p class="leak-issue" id="result-top-leak-issue"></p>
+            <p class="leak-fix" id="result-top-leak-fix"></p>
           </div>
-        </div>
-      </section>
+          <div>
+            <h2 class="pg-label">{{t:audit.findingsHeading}}</h2>
+            <ul class="findings-list" id="result-findings"></ul>
+          </div>
+          <div class="tl-cta">
+            <h2 class="pg-h2">{{t:audit.ctaHeading}}</h2>
+            <p class="pg-sub">{{t:audit.ctaText}}</p>
+            <div class="pg-act">
+              <a class="call" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="self-check"><span>{{t:home2.action}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></a>
+              <a id="cta-send" class="quiet" href="{{url:contact}}" data-track="CTA Click" data-position="self-check">{{t:inner2.note}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+              <a class="quiet" href="https://www.instagram.com/icbusinesssystems/" target="_blank" rel="noopener">{{t:audit.ctaSecondary}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+            </div>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
 
-{{> footer}}
-
+{{> footer-ic}}
   <script type="module" src="/audit.js?v=1"></script>
-  <script src="/site.js?v={{@v}}" defer></script>
+  <script src="/ic.js?v={{@v}}" defer></script>
 </body>
 </html>

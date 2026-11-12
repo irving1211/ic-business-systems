@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{@lang}}">
 <head>
-  <title>{{t:home.title}}</title>
-  <meta name="description" content="{{t:home.description}}">
-{{> head}}
+  <title>{{t:home2.title}}</title>
+  <meta name="description" content="{{t:home2.description}}">
+{{> head-ic}}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IC Business Systems">
-  <meta property="og:title" content="{{t:home.ogTitle}}">
-  <meta property="og:description" content="{{t:home.description}}">
+  <meta property="og:title" content="{{t:home2.title}}">
+  <meta property="og:description" content="{{t:home2.description}}">
   <meta property="og:url" content="{{@canonical}}">
   <meta property="og:locale" content="{{@ogLocale}}">
   <meta property="og:locale:alternate" content="{{@ogLocaleAlt}}">
@@ -16,19 +16,19 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IC Business Systems">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{t:home.ogTitle}}">
-  <meta name="twitter:description" content="{{t:home.description}}">
+  <meta name="twitter:title" content="{{t:home2.title}}">
+  <meta name="twitter:description" content="{{t:home2.description}}">
   <meta name="twitter:image" content="https://icbusinesssystems.com/og-image.png">
-  <link rel="preload" as="image" href="/images/work/smeredith-request-600.webp" imagesrcset="/images/work/smeredith-request-300.webp 300w, /images/work/smeredith-request-600.webp 600w" imagesizes="(min-width: 1080px) 250px, 46vw" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": "https://icbusinesssystems.com/#business",
     "name": "IC Business Systems",
-    "description": "{{j:home.description}}",
+    "description": "{{j:home2.description}}",
     "url": "https://icbusinesssystems.com/",
     "email": "irving@icbusinesssystems.com",
+    "telephone": "+19782281183",
     "image": "https://icbusinesssystems.com/og-image.png",
     "logo": "https://icbusinesssystems.com/og-image.png",
     "disambiguatingDescription": "Web design business in Lawrence, Massachusetts run by Irving Carrion. Not affiliated with IC System, Inc.",
@@ -47,7 +47,7 @@
     ],
     "founder": {"@type": "Person", "@id": "https://icbusinesssystems.com/#irving", "name": "Irving Carrion", "jobTitle": "Web designer", "worksFor": {"@id": "https://icbusinesssystems.com/#business"}, "knowsLanguage": ["en", "es"]},
     "knowsLanguage": ["en", "es"],
-    "sameAs": ["https://www.instagram.com/icbusinesssystems/", "https://www.fiverr.com/irving1211"],
+    "sameAs": ["https://www.instagram.com/icbusinesssystems/"],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "{{j:build.title}}",
@@ -56,6 +56,8 @@
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:build.2.t}}", "description": "{{j:build.2.d}}"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:build.3.t}}", "description": "{{j:build.3.d}}"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:build.4.t}}", "description": "{{j:build.4.d}}"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:svc.web.short}}"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "1000", "priceCurrency": "USD"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:svc.a11y.short}}"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "3900", "priceCurrency": "USD"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:plan.c.name}}", "description": "{{j:plan.c.best}}"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "75", "priceCurrency": "USD", "unitText": "HOUR"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:plan.s.name}}", "description": "{{j:plan.s.best}}"}, "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": "150", "priceCurrency": "USD", "unitText": "MONTH"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{j:plan.o.name}}", "description": "{{j:plan.o.best}}"}, "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": "300", "priceCurrency": "USD", "unitText": "MONTH"}}
@@ -68,564 +70,318 @@
     "@context": "https://schema.org",
     "@graph": [
       {"@type": "WebSite", "@id": "https://icbusinesssystems.com/#website", "name": "IC Business Systems", "url": "https://icbusinesssystems.com/", "inLanguage": ["en", "es"], "publisher": {"@id": "https://icbusinesssystems.com/#business"}},
-      {"@type": "WebPage", "@id": "{{@canonical}}#webpage", "url": "{{@canonical}}", "name": "{{j:home.title}}", "inLanguage": "{{@lang}}", "isPartOf": {"@id": "https://icbusinesssystems.com/#website"}, "about": {"@id": "https://icbusinesssystems.com/#business"}, "author": {"@type": "Person", "@id": "https://icbusinesssystems.com/#irving", "name": "Irving Carrion"}, "dateModified": "{{@updated}}"}
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "{{j:faq.q1}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a1}}"}},
-      {"@type": "Question", "name": "{{j:faq.q2}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a2}}"}},
-      {"@type": "Question", "name": "{{j:faq.q3}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a3}}"}},
-      {"@type": "Question", "name": "{{j:faq.q4}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a4}}"}},
-      {"@type": "Question", "name": "{{j:faq.q8}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a8}}"}},
-      {"@type": "Question", "name": "{{j:faq.q5}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a5}}"}},
-      {"@type": "Question", "name": "{{j:faq.q6}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a6}}"}},
-      {"@type": "Question", "name": "{{j:faq.q9}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a9}}"}},
-      {"@type": "Question", "name": "{{j:faq.q7}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a7}}"}},
-      {"@type": "Question", "name": "{{j:faq.q10}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a10}}"}},
-      {"@type": "Question", "name": "{{j:faq.q11}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a11}}"}},
-      {"@type": "Question", "name": "{{j:faq.q12}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a12}}"}},
-      {"@type": "Question", "name": "{{j:faq.q13}}", "acceptedAnswer": {"@type": "Answer", "text": "{{j:faq.a13}}"}}
+      {"@type": "WebPage", "@id": "{{@canonical}}#webpage", "url": "{{@canonical}}", "name": "{{j:home2.title}}", "inLanguage": "{{@lang}}", "isPartOf": {"@id": "https://icbusinesssystems.com/#website"}, "about": {"@id": "https://icbusinesssystems.com/#business"}, "author": {"@type": "Person", "@id": "https://icbusinesssystems.com/#irving", "name": "Irving Carrion"}, "dateModified": "{{@updated}}"}
     ]
   }
   </script>
 </head>
 <body class="page-home">
-{{> header}}
-
+{{> marks-ic}}
+{{> header-ic}}
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-kicker"><span class="kicker-a">{{t:hero.kickerA}}</span> <span>{{t:hero.kickerB}}</span></h1>
-          <p id="hero-title" class="hero-title">
-            <span class="ht-line ht-a"><span class="ht-k">{{t:hero.from}}</span> <span class="ht-q">{{t:hero.q1}}</span></span>
-            <span class="ht-line ht-b"><span class="ht-k">{{t:hero.to}}</span> <span class="ht-q">{{t:hero.q2}}</span></span>
+    <section class="hero" aria-labelledby="h1">
+      <div class="copy">
+        <h1 id="h1">{{t:home2.h1a}} <span class="ringed">{{t:home2.h1ring}}<svg class="ring" viewBox="0 0 200 48" aria-hidden="true" focusable="false"><path pathLength="1" d="M30 9 C 80 0, 160 1, 190 15 C 204 28, 170 43, 100 45 C 40 46, 4 37, 8 24 C 11 12, 44 5, 86 4"/></svg></span></h1>
+        <p class="support">{{t:home2.support}}</p>
+      </div>
+
+      <div class="stage">
+        <div class="giant" aria-hidden="true">Lawrence</div>
+        <div class="fan" tabindex="-1" role="group" aria-label="{{t:home2.fanLabel}}" data-open="{{t:home2.ariaOpen}}" data-front="{{t:home2.ariaFront}}">
+          <a class="phone" data-slot="c" data-name="{{t:home2.nameSm}}" data-site="smeredithplumbing.com" data-track="Work Open" href="https://smeredithplumbing.com" target="_blank" rel="noopener">
+            <span class="cap">{{t:home2.capSm}}</span>
+            <img src="/images/home/smeredith-600.webp" srcset="/images/home/smeredith-600.webp 600w, /images/home/smeredith-900.webp 900w" sizes="(min-width: 1000px) 300px, 270px" width="600" height="1250" fetchpriority="high" alt="{{t:home2.altSm}}">
+          </a>
+          <a class="phone" data-slot="r" data-name="{{t:home2.nameSigs}}" data-site="sigskitchen.com" data-track="Work Open" href="https://sigskitchen.com" target="_blank" rel="noopener">
+            <span class="cap">{{t:home2.capSigs}}</span>
+            <img src="/images/home/sigs-600.webp" fetchpriority="low" width="600" height="1250" alt="{{t:home2.altSigs}}">
+          </a>
+          <a class="phone" data-slot="l" data-name="{{t:home2.nameMia}}" data-site="miabeautyboutique.com" data-track="Work Open" href="https://miabeautyboutique.com" target="_blank" rel="noopener">
+            <span class="cap">{{t:home2.capMia}}</span>
+            <img src="/images/home/mia-600.webp" fetchpriority="low" width="600" height="1250" alt="{{t:home2.altMia}}">
+          </a>
+
+          <p class="note">
+            <svg class="note-text" viewBox="{{t:home2.noteBox}}" role="img" aria-label="{{t:home2.note}}"><path d="{{t:home2.noteD}}"/></svg>
+            <svg class="arrow" viewBox="0 0 90 70" aria-hidden="true" focusable="false"><path d="M80 6 C 70 30, 50 46, 14 54"/><path d="M27 43 C 21 48, 16 52, 12 55 C 18 57, 23 60, 29 64"/></svg>
           </p>
-          <p class="hero-sub">{{t:hero.sub}}</p>
-          <div class="hero-actions">
-            <a class="button button-large" href="#review" data-track="CTA Click" data-position="hero">{{t:cta.primary}}</a>
-            <a class="text-link" href="#work" data-track="See Work Click" data-position="hero">{{t:cta.secondary}} <span aria-hidden="true">→</span></a>
-          </div>
-          <p class="hero-live">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>{{t:hero.liveLabel}}:</span>
-            <a href="https://smeredithplumbing.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="smeredith">smeredithplumbing.com</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://sigskitchen.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="sigs">sigskitchen.com</a>
-          </p>
         </div>
+      </div>
 
-        <figure class="stage" aria-labelledby="stage-cap">
-          <div class="stage-box" data-stage>
-            <svg class="pipe pipe-desk" viewBox="0 0 620 640" aria-hidden="true" focusable="false">
-              <path class="pipe-shadow" d="M330 318 H352 V178 H508 V420"/>
-              <path class="pipe-run" d="M330 318 H352 V178 H508 V420"/>
-              <circle class="fitting" cx="352" cy="318" r="6"/><circle class="fitting" cx="352" cy="178" r="6"/>
-              <circle class="fitting" cx="508" cy="296" r="6"/><circle class="fitting" cx="508" cy="420" r="6"/>
-              <circle class="packet" r="7" cx="330" cy="318"/>
-            </svg>
-            <svg class="pipe pipe-mob" viewBox="0 0 360 480" aria-hidden="true" focusable="false">
-              <path class="pipe-shadow" d="M164 236 H176 V112 H272 V300"/>
-              <path class="pipe-run" d="M164 236 H176 V112 H272 V300"/>
-              <circle class="fitting" cx="176" cy="236" r="4.5"/><circle class="fitting" cx="176" cy="112" r="4.5"/>
-              <circle class="fitting" cx="272" cy="300" r="4.5"/>
-              <circle class="packet" r="5.5" cx="164" cy="236"/>
-            </svg>
-
-            <div class="phone phone-back" aria-hidden="true">
-              <img src="/images/work/sigs-phone-300.webp" srcset="/images/work/sigs-phone-300.webp 300w, /images/work/sigs-phone-600.webp 600w" sizes="190px" width="300" height="649" alt="" decoding="async">
-            </div>
-            <div class="phone phone-front" data-step="1">
-              <img src="/images/work/smeredith-request-600.webp" srcset="/images/work/smeredith-request-300.webp 300w, /images/work/smeredith-request-600.webp 600w" sizes="(min-width: 1080px) 250px, 46vw" width="600" height="1298" alt="{{t:stage.phoneAlt}}" fetchpriority="high" decoding="async">
-            </div>
-            <span class="chip chip-front"><span class="live-dot" aria-hidden="true"></span>{{t:stage.chipFront}}</span>
-            <span class="chip chip-back"><span class="live-dot" aria-hidden="true"></span>{{t:stage.chipBack}}</span>
-
-            <div class="mail" data-step="2">
-              <p class="art-step"><span class="art-n">2</span>{{t:stage.step2}}</p>
-              <p class="mail-meta">{{t:stage.mailFrom}} · {{t:stage.mailTo}}</p>
-              <p class="mail-subject">{{t:stage.mailSubject}}</p>
-              <ul class="mail-lines">
-                <li>{{t:stage.mailLine1}}</li>
-                <li><span class="ok" aria-hidden="true">✓</span> {{t:stage.mailLine2}}</li>
-                <li>{{t:stage.mailLine3}}</li>
-              </ul>
-            </div>
-            <div class="reply" data-step="3">
-              <p class="art-step"><span class="art-n">3</span>{{t:stage.step3}}</p>
-              <p class="reply-bubble">{{t:stage.reply}}</p>
-            </div>
-            <p class="art-step art-step-1" data-step="1"><span class="art-n">1</span>{{t:stage.step1}}</p>
-          </div>
-          <figcaption id="stage-cap" class="stage-cap">
-            <span>{{t:stage.caption}}</span>
-            <button type="button" class="stage-toggle" aria-pressed="false" data-label-pause="{{t:stage.pause}}" data-label-play="{{t:stage.play}}" hidden>{{t:stage.pause}}</button>
-          </figcaption>
-        </figure>
+      <div class="act">
+        <a class="call" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="hero"><span>{{t:home2.action}}</span><svg class="call-arrow" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 13 C 12 11, 22 12, 35 12 M27 4 C 31 8, 35 10, 37 12 C 34 15, 30 18, 26 21"/></svg></a>
+        <a class="quiet" href="#work">{{t:home2.seeWork}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
       </div>
     </section>
 
-    <!-- ================= WORK ================= -->
-    <section id="work" class="section work" aria-labelledby="work-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="work-title">{{t:work.title}}</h2>
-          <p>{{t:work.intro}}</p>
-        </header>
-
-        <article class="spread">
-          <div class="spread-media">
-{{> compare-sm}}
+    <section id="work" class="work" aria-labelledby="work-h2">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Work</div>
+        <h2 id="work-h2">{{t:home2.workH2}}</h2>
+      </div>
+      <article class="biz" data-side="r" aria-labelledby="biz-sm">
+        <div class="biz-text">
+          <div class="biz-head">
+            <h3 id="biz-sm"><a href="https://smeredithplumbing.com" target="_blank" rel="noopener" data-track="Work Open" data-site="smeredithplumbing.com">{{t:home2.nameSm}}</a></h3>
+            <p class="place">{{t:home2.placeSm}}</p>
           </div>
-          <div class="spread-copy">
-            <h3>{{t:work.sm.name}}</h3>
-            <p class="spread-where">{{t:work.sm.where}}</p>
-            <dl class="ledger">
-              <div><dt>{{t:work.asked}}</dt><dd>{{t:work.sm.asked}}</dd></div>
-              <div><dt>{{t:work.built}}</dt><dd>{{t:work.sm.built}}</dd></div>
-              <div><dt>{{t:work.liveAt}}</dt><dd><a href="https://smeredithplumbing.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="smeredith"><span class="live-dot" aria-hidden="true"></span>smeredithplumbing.com</a></dd></div>
-            </dl>
-            <a class="text-link case-link" href="{{url:caseSm}}" data-track="Case Study Open" data-project="smeredith">{{t:work.sm.case}} <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="spread spread-flip">
-          <div class="spread-media">
-            <a class="browser" href="https://sigskitchen.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="sigs" aria-label="sigskitchen.com">
-              <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>sigskitchen.com</span></span>
-              <img src="/images/work/sigs-desktop-800.webp" srcset="/images/work/sigs-desktop-800.webp 800w, /images/work/sigs-desktop-1600.webp 1600w" sizes="(min-width: 1080px) 640px, 100vw" width="1600" height="1000" alt="{{t:work.sigs.alt}}" loading="lazy" decoding="async">
-            </a>
-            <div class="phone phone-inline">
-              <img src="/images/work/sigs-phone-300.webp" srcset="/images/work/sigs-phone-300.webp 300w, /images/work/sigs-phone-600.webp 600w" sizes="170px" width="300" height="649" alt="{{t:work.sigs.phoneAlt}}" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="spread-copy">
-            <h3>{{t:work.sigs.name}}</h3>
-            <p class="spread-where">{{t:work.sigs.where}}</p>
-            <dl class="ledger">
-              <div><dt>{{t:work.asked}}</dt><dd>{{t:work.sigs.asked}}</dd></div>
-              <div><dt>{{t:work.built}}</dt><dd>{{t:work.sigs.built}}</dd></div>
-              <div><dt>{{t:work.liveAt}}</dt><dd><a href="https://sigskitchen.com/" target="_blank" rel="noopener" data-track="Work Open" data-project="sigs"><span class="live-dot" aria-hidden="true"></span>sigskitchen.com</a></dd></div>
-            </dl>
-          </div>
-        </article>
-
-        <div class="work-foot">
-          <p>{{t:work.also}}</p>
-          <p class="work-honest">{{t:work.honest}}</p>
+          <ul class="facts" data-counts>
+            <li><span class="n"><span class="sr">27</span><span aria-hidden="true" data-count="27">27</span></span><span class="l">{{t:home2.lPages}}</span></li>
+            <li><span class="n"><span class="sr">35</span><span aria-hidden="true" data-count="35">35</span></span><span class="l">{{t:home2.lJobs}}</span></li>
+            <li><span class="n"><span class="sr">86</span><span aria-hidden="true" data-count="86">86</span><svg class="mk ringmk" data-draw viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span><span class="l">{{t:home2.lPhotos}}</span></li>
+          </ul>
+          <svg class="mk biz-arrow di-3" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <a class="quiet biz-link" href="{{url:caseSm}}">{{t:home2.linkBuilt}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
         </div>
+        <div class="biz-phone">
+          <div class="ph po-sm">
+            <div class="scr" tabindex="0"><img class="shot" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/long-smeredith.webp" loading="lazy" decoding="async" width="780" height="6400" alt="{{t:home2.altCapSm}}"></div>
+            <img class="frame" loading="lazy" decoding="async" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true">
+          </div>
+          <p class="hint"><span class="h-hover">{{t:home2.scrollHint}}</span><span class="h-touch">{{t:home2.scrollHintTouch}}</span></p>
+        </div>
+      </article>
+      <article class="biz" data-side="l" data-variant="row" aria-labelledby="biz-mia">
+        <div class="biz-text">
+          <div class="biz-head">
+            <h3 id="biz-mia"><a href="https://miabeautyboutique.com" target="_blank" rel="noopener" data-track="Work Open" data-site="miabeautyboutique.com">{{t:home2.nameMia}}</a></h3>
+            <p class="place">{{t:home2.placeMia}}</p>
+          </div>
+          <ul class="facts" data-counts>
+            <li><span class="n"><span class="sr">22</span><span aria-hidden="true" data-count="22">22</span></span><span class="l">{{t:home2.lPages}}</span></li>
+            <li><span class="n"><span class="sr">2</span><span aria-hidden="true" data-count="2">2</span><svg class="mk ringmk" data-draw viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span><span class="l">{{t:home2.lLang}}</span></li>
+            <li><span class="n"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="l">{{t:home2.lServices}}</span></li>
+          </ul>
+          <svg class="mk biz-arrow di-3" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-left"/></svg>
+          <a class="quiet biz-link" href="https://miabeautyboutique.com" target="_blank" rel="noopener" data-track="Work Open" data-site="miabeautyboutique.com">{{t:home2.linkLive}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        <div class="biz-phone">
+          <div class="ph po-mia">
+            <div class="scr" tabindex="0"><img class="shot" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/long-mia.webp" loading="lazy" decoding="async" width="780" height="6400" alt="{{t:home2.altCapMia}}"></div>
+            <img class="frame" loading="lazy" decoding="async" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true">
+          </div>
+          <p class="hint"><span class="h-hover">{{t:home2.scrollHint}}</span><span class="h-touch">{{t:home2.scrollHintTouch}}</span></p>
+        </div>
+      </article>
+      <article class="biz" data-side="r" data-variant="ring" aria-labelledby="biz-sigs">
+        <div class="biz-text">
+          <div class="biz-head">
+            <h3 id="biz-sigs"><a href="https://sigskitchen.com" target="_blank" rel="noopener" data-track="Work Open" data-site="sigskitchen.com">{{t:home2.nameSigs}}</a></h3>
+            <p class="place">{{t:home2.placeSigs}}</p>
+          </div>
+          <ul class="facts" data-counts>
+            <li><span class="n"><span class="sr">7</span><span aria-hidden="true" data-count="7">7</span></span><span class="l">{{t:home2.lPages}}</span></li>
+            <li><span class="n"><span class="sr">1</span><span aria-hidden="true" data-count="1">1</span></span><span class="l">{{t:home2.lForm}}</span></li>
+            <li><span class="n"><span class="sr">2</span><span aria-hidden="true" data-count="2">2</span><svg class="mk ringmk" data-draw viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span><span class="l">{{t:home2.lOwners}}</span></li>
+          </ul>
+          <svg class="mk biz-arrow di-3" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <a class="quiet biz-link" href="https://sigskitchen.com" target="_blank" rel="noopener" data-track="Work Open" data-site="sigskitchen.com">{{t:home2.linkLive}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
+        </div>
+        <div class="biz-phone">
+          <div class="ph po-sigs">
+            <div class="scr" tabindex="0"><img class="shot" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/long-sigs.webp" loading="lazy" decoding="async" width="780" height="6400" alt="{{t:home2.altCapSigs}}"></div>
+            <img class="frame" loading="lazy" decoding="async" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true">
+          </div>
+          <p class="hint"><span class="h-hover">{{t:home2.scrollHint}}</span><span class="h-touch">{{t:home2.scrollHintTouch}}</span></p>
+        </div>
+      </article>
+      <p class="work-src">{{t:home2.workSrc}}</p>
+    </section>
+
+    <section id="demos" class="scene demos" aria-labelledby="demos-h2">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Demos</div>
+        <h2 id="demos-h2">{{t:home2.demosH2}}</h2>
+      </div>
+      <div class="d-body" data-demos>
+        <div class="d-top">
+          <p class="d-label">{{t:home2.demosLabel}}</p>
+          <svg class="mk d-arrow di-2" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+        </div>
+        <div class="d-tabs" role="tablist" aria-label="{{t:home2.demosTabs}}">
+          <button type="button" role="tab" id="dt0" aria-selected="true" aria-controls="dstage" tabindex="0">{{t:home2.dT1}}</button>
+          <button type="button" role="tab" id="dt1" aria-selected="false" aria-controls="dstage" tabindex="-1">{{t:home2.dT2}}</button>
+          <button type="button" role="tab" id="dt2" aria-selected="false" aria-controls="dstage" tabindex="-1">{{t:home2.dT3}}</button>
+          <span class="d-bar" aria-hidden="true"></span>
+        </div>
+        <div class="d-stage" id="dstage" role="tabpanel" aria-labelledby="dt0">
+          <div class="mac">
+            <div class="mscr"><div class="dimg dlive on" data-i="0" data-live tabindex="0"><div class="dlong"><img class="dbase" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-live-d.webp" decoding="async" width="1800" height="3146" alt="{{t:home2.dA1L}}"><span class="dln dln-d1" aria-hidden="true"><img class="on" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-1-en.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-1-es.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-1-ht.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-1-pt.webp" decoding="async" alt=""></span><span class="dln dln-d2" aria-hidden="true"><img class="on" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-2-en.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-2-es.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-2-ht.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-d-2-pt.webp" decoding="async" alt=""></span></div></div><div class="dimg dlive" data-i="1" data-tour="0.2556,0.4833" tabindex="0" aria-hidden="true"><div class="dlong"><img class="dbase" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/dental-live-d.webp" decoding="async" width="1800" height="4500" alt="{{t:home2.dA2L}}"></div></div><img class="dimg" data-i="2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/demo-industrial-desktop.webp" decoding="async" width="2160" height="1350" alt="{{t:home2.dA3L}}" aria-hidden="true"></div>
+            <img class="mframe" loading="lazy" decoding="async" src="/images/home/macbook-frame.webp" width="1400" height="854" alt="" aria-hidden="true">
+          </div>
+          <div class="dph">
+            <div class="pscr"><div class="dimg dlive on" data-i="0" data-live tabindex="0"><div class="dlong"><img class="dbase" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-live-p.webp" decoding="async" width="780" height="4726" alt="{{t:home2.dA1P}}"><span class="dln dln-p1" aria-hidden="true"><img class="on" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-1-en.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-1-es.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-1-ht.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-1-pt.webp" decoding="async" alt=""></span><span class="dln dln-p2" aria-hidden="true"><img class="on" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-2-en.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-2-es.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-2-ht.webp" decoding="async" alt=""><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/school-h-p-2-pt.webp" decoding="async" alt=""></span></div></div><div class="dimg dlive" data-i="1" data-tour="0.2444,0.4714" tabindex="0" aria-hidden="true"><div class="dlong"><img class="dbase" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/dental-live-p.webp" decoding="async" width="780" height="7200" alt="{{t:home2.dA2P}}"></div></div><img class="dimg" data-i="2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/images/home/demo-industrial-phone.webp" decoding="async" width="780" height="1688" alt="{{t:home2.dA3P}}" aria-hidden="true"></div>
+            <img class="pframe" loading="lazy" decoding="async" src="/images/home/iphone-frame.webp" width="700" height="1458" alt="" aria-hidden="true">
+          </div>
+        </div>
+        <p class="d-line"><span data-i="0">{{t:home2.dL1}}</span><span data-i="1" hidden>{{t:home2.dL2}}</span><span data-i="2" hidden>{{t:home2.dL3}}</span></p>
       </div>
     </section>
 
-    <!-- ================= FOLLOW ONE REQUEST ================= -->
-    <section id="flow" class="section flow paper" aria-labelledby="flow-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="flow-title">{{t:flow.title}}</h2>
-          <p>{{t:flow.intro}}</p>
-        </header>
-
-        <div class="flow-demo" data-flow>
-          <div class="flow-tabs" role="tablist" aria-label="{{t:flow.tabsLabel}}">
-            <button type="button" role="tab" id="ft-1" aria-controls="fp-1" aria-selected="true"><span class="ft-n">1</span>{{t:flow.t1}}</button>
-            <button type="button" role="tab" id="ft-2" aria-controls="fp-2" aria-selected="false" tabindex="-1"><span class="ft-n">2</span>{{t:flow.t2}}</button>
-            <button type="button" role="tab" id="ft-3" aria-controls="fp-3" aria-selected="false" tabindex="-1"><span class="ft-n">3</span>{{t:flow.t3}}</button>
-            <button type="button" role="tab" id="ft-4" aria-controls="fp-4" aria-selected="false" tabindex="-1"><span class="ft-n">4</span>{{t:flow.t4}}</button>
-          </div>
-
-          <div class="flow-panels">
-            <section class="flow-panel" role="tabpanel" id="fp-1" aria-labelledby="ft-1">
-              <div class="flow-art">
-                <div class="artifact artifact-form">
-                  <p class="artifact-head">smeredithplumbing.com/contact</p>
-                  <dl>
-                    <div><dt>{{t:flow.s1.k1}}</dt><dd>{{t:flow.s1.v1}}</dd></div>
-                    <div><dt>{{t:flow.s1.k2}}</dt><dd>{{t:flow.s1.v2}}</dd></div>
-                    <div><dt>{{t:flow.s1.k3}}</dt><dd>{{t:flow.s1.v3}}</dd></div>
-                    <div><dt>{{t:flow.s1.k4}}</dt><dd>{{t:flow.s1.v4}}</dd></div>
-                    <div><dt>{{t:flow.s1.k5}}</dt><dd><span class="ok" aria-hidden="true">✓</span> {{t:flow.s1.v5}}</dd></div>
-                    <div><dt>{{t:flow.s1.k6}}</dt><dd>{{t:flow.s1.v6}}</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="flow-copy">
-                <h3>{{t:flow.s1.title}}</h3>
-                <p>{{t:flow.s1.body}}</p>
-                <p class="status status-live"><span class="live-dot" aria-hidden="true"></span>{{t:flow.tagLive}}</p>
-              </div>
-            </section>
-
-            <section class="flow-panel" role="tabpanel" id="fp-2" aria-labelledby="ft-2">
-              <div class="flow-art">
-                <div class="artifact artifact-mail">
-                  <p class="artifact-head">{{t:flow.s2.mail}}</p>
-                  <p class="artifact-subject">{{t:flow.s2.subject}}</p>
-                  <p>{{t:flow.s2.lines}}</p>
-                  <p class="artifact-faint">{{t:flow.s2.source}}</p>
-                </div>
-              </div>
-              <div class="flow-copy">
-                <h3>{{t:flow.s2.title}}</h3>
-                <p>{{t:flow.s2.body}}</p>
-                <p class="status status-live"><span class="live-dot" aria-hidden="true"></span>{{t:flow.tagLive}}</p>
-              </div>
-            </section>
-
-            <section class="flow-panel" role="tabpanel" id="fp-3" aria-labelledby="ft-3">
-              <div class="flow-art">
-                <div class="artifact artifact-sheet">
-                  <p class="artifact-head">{{t:flow.s3.head}}</p>
-                  <table>
-                    <tbody>
-                      <tr><td>{{t:flow.s3.r1}}</td><td><span class="pill pill-new">{{t:flow.s3.st1}}</span></td></tr>
-                      <tr><td>{{t:flow.s3.r2}}</td><td><span class="pill">{{t:flow.s3.st2}}</span></td></tr>
-                      <tr><td>{{t:flow.s3.r3}}</td><td><span class="pill pill-won">{{t:flow.s3.st3}}</span></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="flow-copy">
-                <h3>{{t:flow.s3.title}}</h3>
-                <p>{{t:flow.s3.body}}</p>
-                <p class="status status-avail"><span class="avail-dot" aria-hidden="true"></span>{{t:flow.tagTemplate}}</p>
-              </div>
-            </section>
-
-            <section class="flow-panel" role="tabpanel" id="fp-4" aria-labelledby="ft-4">
-              <div class="flow-art">
-                <div class="artifact artifact-text">
-                  <p class="artifact-head">{{t:flow.s4.head}}</p>
-                  <p class="bubble">{{t:flow.s4.msg}}</p>
-                </div>
-              </div>
-              <div class="flow-copy">
-                <h3>{{t:flow.s4.title}}</h3>
-                <p>{{t:flow.s4.body}}</p>
-                <p class="status status-owner">{{t:flow.tagOwner}}</p>
-              </div>
-            </section>
-          </div>
-
-          <div class="flow-nav" hidden>
-            <button type="button" class="button button-ghost-ink" data-flow-prev>{{t:flow.prev}}</button>
-            <button type="button" class="button button-ink" data-flow-next>{{t:flow.next}}</button>
-          </div>
-          <p class="flow-note">{{t:flow.note}}</p>
+    <section id="review" class="scene review" aria-labelledby="review-h2">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Review</div>
+        <h2 id="review-h2">{{t:home2.reviewH2}}</h2>
+      </div>
+      <div class="rv-body">
+        <div class="stack" data-stack>
+          <button type="button" class="sheet" data-slot="1" aria-label="{{t:home2.ariaR1}}"><img src="/images/home/report-cover.webp" loading="lazy" decoding="async" width="900" height="1165" alt="{{t:home2.altR1}}"></button>
+          <button type="button" class="sheet" data-slot="0" aria-label="{{t:home2.ariaR2}}"><img src="/images/home/report-glance.webp" loading="lazy" decoding="async" width="900" height="1165" alt="{{t:home2.altR2}}"></button>
+          <button type="button" class="sheet" data-slot="2" aria-label="{{t:home2.ariaR3}}"><img src="/images/home/report-method.webp" loading="lazy" decoding="async" width="900" height="1165" alt="{{t:home2.altR3}}"></button>
+        </div>
+        <div class="rv-text">
+          <ul class="rv-n" data-counts>
+            <li><span class="n"><span class="sr">15</span><span aria-hidden="true" data-count="15">15</span></span><span class="l">{{t:home2.rPages}}</span></li>
+            <li><span class="n"><span class="sr">6</span><span aria-hidden="true" data-count="6">6</span></span><span class="l">{{t:home2.rPdfs}}</span></li>
+            <li><span class="n"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="l">{{t:home2.rIssues}}</span></li>
+            <li><span class="n"><span class="sr">3</span><span aria-hidden="true" data-count="3">3</span><svg class="mk ringw di-6" data-draw viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#ring-wide"/></svg></span><span class="l">{{t:home2.rSerious}}</span></li>
+          </ul>
+          <p class="rv-label">{{t:home2.reviewLabel}}</p>
+          <p class="rv-support">{{t:home2.reviewSupport}}</p>
+          <p class="rv-price">{{t:home2.reviewPrice}}</p>
+          <a class="quiet" href="{{url:a11y}}#cost-title" data-track="School Pricing Click">{{t:home2.reviewLink}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- ================= WHAT I BUILD ================= -->
-    <section id="build" class="section build" aria-labelledby="build-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="build-title">{{t:build.title}}</h2>
-          <p>{{t:build.intro}}</p>
-        </header>
-        <ul class="jobs">
-          <li><h3>{{t:build.1.t}}</h3><p>{{t:build.1.d}}</p><p class="status status-live"><span class="live-dot" aria-hidden="true"></span>{{t:build.1.s}}</p>
-            <p class="jobs-more">{{t:build.see}} <a href="{{url:web}}">{{t:svc.web.short}}</a> · <a href="{{url:squarespace}}">{{t:svc.squarespace.short}}</a> · <a href="{{url:gbp}}">{{t:svc.gbp.short}}</a> · <a href="{{url:aiCheck}}">{{t:svc.aiCheck.short}}</a></p></li>
-          <li><h3>{{t:build.2.t}}</h3><p>{{t:build.2.d}}</p><p class="status status-live"><span class="live-dot" aria-hidden="true"></span>{{t:build.2.s}}</p>
-            <p class="jobs-more">{{t:build.see}} <a href="{{url:web}}">{{t:svc.web.short}}</a></p></li>
-          <li><h3>{{t:build.3.t}}</h3><p>{{t:build.3.d}}</p><p class="status status-live"><span class="live-dot" aria-hidden="true"></span>{{t:build.3.s}}</p>
-            <p class="jobs-more">{{t:build.see}} <a href="{{url:analytics}}">{{t:svc.analytics.short}}</a></p></li>
-          <li><h3>{{t:build.4.t}}</h3><p>{{t:build.4.d}}</p><p class="status status-avail"><span class="avail-dot" aria-hidden="true"></span>{{t:build.4.s}}</p></li>
+    <section id="how" class="scene how" aria-labelledby="how-h2">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Request</div>
+        <h2 id="how-h2">{{t:home2.howH2}}</h2>
+      </div>
+      <div class="how-body">
+        <p class="eg">{{t:home2.howLabel}}</p>
+        <div class="route" role="group" aria-label="{{t:home2.howAlt}}" data-route>
+          <div class="fr f1 dk-0">
+            <span class="num dk-0">1<svg class="mk ringmk" viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span>
+            <div class="mini phone-mini"><div class="scrn">
+              <p class="mt">{{t:home2.howF1T}}</p>
+              <p class="inp">{{t:home2.howF1a}}</p>
+              <p class="inp">{{t:home2.howF1b}}</p>
+              <p class="inp">{{t:home2.howF1c}}</p>
+              <p class="inp">{{t:home2.howF1d}}</p>
+              <span class="btn">{{t:home2.howSend}}</span>
+            </div></div>
+          </div>
+          <svg class="mk arr a1 dk-0" viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <div class="fr f2 dk-1">
+            <span class="num dk-1">2<svg class="mk ringmk" viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span>
+            <div class="mini mail">
+              <span class="av" aria-hidden="true"></span>
+              <p class="mt">{{t:home2.howF2a}}</p>
+              <p class="dim">{{t:home2.howF2b}}</p>
+              <i class="stub" aria-hidden="true"></i><i class="stub s2" aria-hidden="true"></i>
+            </div>
+          </div>
+          <svg class="mk arr a2 dk-1" viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-left"/></svg>
+          <div class="fr f3 dk-2">
+            <span class="num dk-2">3<svg class="mk ringmk" viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span>
+            <div class="mini track">
+              <i class="stub row" aria-hidden="true"></i>
+              <i class="stub row s2" aria-hidden="true"></i>
+              <p class="newrow">{{t:home2.howF3}}</p>
+            </div>
+          </div>
+          <svg class="mk arr a3 dk-2" viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+          <div class="fr f4 dk-3">
+            <span class="num dk-3">4<svg class="mk ringmk" viewBox="0 0 70 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#circle-number"/></svg></span>
+            <p class="bubble">{{t:home2.howF4}}</p>
+          </div>
+        </div>
+        <p class="how-support">{{t:home2.howSupport}}</p>
+        <button class="quiet how-replay" type="button" data-replay>{{t:home2.howReplay}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></button>
+      </div>
+    </section>
+
+    <section id="prices" class="scene prices" aria-labelledby="prices-h2">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Prices</div>
+        <h2 id="prices-h2">{{t:home2.pricesH2}}</h2>
+      </div>
+      <ul class="ladder">
+        <li class="rung">
+          <button class="rung-btn" type="button" aria-expanded="false" aria-controls="rt1">
+            <span class="px"><span class="pv">{{t:home2.p1p}}</span><svg class="mk tick di-2" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span class="pu">{{t:home2.p1u}}</span></span>
+            <span class="nm">{{t:home2.p1n}}</span>
+            <span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="terms" id="rt1" hidden><p>{{t:home2.p1t}}</p></div>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 70 2, 150 7, 240 4 S 380 6, 470 3 S 560 5, 600 4"/></svg>
+        </li>
+        <li class="rung">
+          <button class="rung-btn" type="button" aria-expanded="false" aria-controls="rt2">
+            <span class="px"><span class="pv">{{t:home2.p2p}}</span><svg class="mk tick di-4" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span class="pu">{{t:home2.p2u}}</span></span>
+            <span class="nm">{{t:home2.p2n}}</span>
+            <span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="terms" id="rt2" hidden><p>{{t:home2.p2t}}</p></div>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 90 7, 170 2, 270 5 S 400 3, 500 6 S 580 4, 600 4"/></svg>
+        </li>
+        <li class="rung">
+          <button class="rung-btn" type="button" aria-expanded="false" aria-controls="rt3">
+            <span class="px"><span class="pv">{{t:home2.p3p}}</span><svg class="mk tick di-6" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span class="pu">{{t:home2.p3u}}</span></span>
+            <span class="nm">{{t:home2.p3n}}</span>
+            <span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="terms" id="rt3" hidden><p>{{t:home2.p3t}}</p></div>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3 C 60 5, 140 3, 250 5 S 370 7, 480 4 S 570 3, 600 5"/></svg>
+        </li>
+        <li class="rung">
+          <button class="rung-btn" type="button" aria-expanded="false" aria-controls="rt4">
+            <span class="px"><span class="pv">{{t:home2.p4p}}<svg class="mk pul di-16" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></span><svg class="mk tick di-8" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span class="pu">{{t:home2.p4u}}</span></span>
+            <span class="nm">{{t:home2.p4n}}</span>
+            <span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="terms" id="rt4" hidden><p>{{t:home2.p4t}}</p></div>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 5 C 80 3, 190 6, 280 4 S 420 2, 510 5 S 580 6, 600 3"/></svg>
+        </li>
+        <li class="rung">
+          <button class="rung-btn" type="button" aria-expanded="false" aria-controls="rt5">
+            <span class="px"><span class="pv">{{t:home2.p5p}}</span><svg class="mk tick di-10" data-draw viewBox="0 0 70 70" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span class="pu">{{t:home2.p5u}}</span></span>
+            <span class="nm">{{t:home2.p5n}}</span>
+            <span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="terms" id="rt5" hidden><p>{{t:home2.p5t}}</p></div>
+          <svg class="rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 C 100 6, 160 3, 260 5 S 410 6, 500 3 S 570 5, 600 4"/></svg>
+        </li>
+      </ul>
+      <p class="p-all">{{t:home2.pricesAll}}<br>{{t:home2.pricesSmall}}</p>
+      <p class="p-all p-school">{{t:home2.pricesSchool}} <a class="quiet" href="{{url:a11y}}#cost-title" data-track="School Pricing Click" data-position="prices">{{t:home2.reviewLink}}<svg class="squiggle" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 5 C 8 1, 14 1, 21 4 S 35 7, 42 4 S 56 1, 63 4 S 78 7, 85 4 S 95 2, 99 4"/></svg></a></p>
+    </section>
+
+    <section id="about" class="scene about" aria-labelledby="about-h2">
+      <div class="about-stage">
+        <div class="giant" aria-hidden="true">Lawrence</div>
+        <h2 id="about-h2">{{t:home2.aboutH2}}</h2>
+        <div class="figure">
+          <span class="ground" aria-hidden="true"></span>
+          <img class="cut" src="/images/home/irving-cut-720.webp" srcset="/images/home/irving-cut-480.webp 480w, /images/home/irving-cut-720.webp 719w" sizes="(min-width: 1000px) 520px, 84vw" width="719" height="900" loading="lazy" decoding="async" alt="{{t:home2.aboutAlt}}">
+        </div>
+        <ul class="irv">
+          <li>{{t:home2.aboutF1}}</li>
+          <li>{{t:home2.aboutF2}}</li>
+          <li>{{t:home2.aboutF3}}</li>
         </ul>
+        <svg class="mk irv-bracket" data-draw viewBox="0 0 40 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#bracket-left"/></svg>
       </div>
+      <p class="about-support">{{t:home2.aboutSupport}}</p>
     </section>
 
-    <!-- ================= PRICING (approved 2026-10-13: consulting $75/h, support from $150/mo, ongoing from $300/mo, projects by quote) ================= -->
-    <section id="pricing" class="section pricing" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="pricing-title">{{t:price.title}}</h2>
-          <p>{{t:price.intro}}</p>
-        </header>
-
-        <div class="plans">
-          <article class="plan" aria-labelledby="plan-c">
-            <h3 id="plan-c" class="plan-name">{{t:plan.c.name}}</h3>
-            <p class="plan-price"><span class="plan-amount">{{t:plan.c.price}}</span> <span class="plan-unit">{{t:plan.c.unit}}</span></p>
-            <p class="plan-best"><span class="plan-label">{{t:plan.best}}</span> {{t:plan.c.best}}</p>
-            <h4 class="plan-label">{{t:plan.includes}}</h4>
-            <ul class="plan-list">
-              <li>{{t:plan.c.i1}}</li>
-              <li>{{t:plan.c.i2}}</li>
-              <li>{{t:plan.c.i3}}</li>
-            </ul>
-            <dl class="plan-terms">
-              <div><dt>{{t:plan.how}}</dt><dd>{{t:plan.c.how}}</dd></div>
-              <div><dt>{{t:plan.not}}</dt><dd>{{t:plan.c.not}}</dd></div>
-            </dl>
-            <a class="button plan-cta" href="?topic=consulting#review" data-topic="consulting" data-track="CTA Click" data-position="pricing-consulting">{{t:cta.discuss}}</a>
-          </article>
-
-          <article class="plan" aria-labelledby="plan-s">
-            <h3 id="plan-s" class="plan-name">{{t:plan.s.name}}</h3>
-            <p class="plan-price"><span class="plan-amount">{{t:plan.s.price}}</span> <span class="plan-unit">{{t:plan.s.unit}}</span></p>
-            <p class="plan-best"><span class="plan-label">{{t:plan.best}}</span> {{t:plan.s.best}}</p>
-            <h4 class="plan-label">{{t:plan.includes}}</h4>
-            <ul class="plan-list">
-              <li>{{t:plan.s.i1}}</li>
-              <li>{{t:plan.s.i2}}</li>
-              <li>{{t:plan.s.i3}}</li>
-              <li>{{t:plan.s.i4}}</li>
-            </ul>
-            <dl class="plan-terms">
-              <div><dt>{{t:plan.not}}</dt><dd>{{t:plan.s.not}}</dd></div>
-              <div><dt>{{t:plan.extra}}</dt><dd>{{t:plan.s.extra}}</dd></div>
-              <div><dt>{{t:plan.terms}}</dt><dd>{{t:plan.monthly}}</dd></div>
-            </dl>
-            <a class="button plan-cta" href="?topic=support#review" data-topic="support" data-track="CTA Click" data-position="pricing-support">{{t:cta.discuss}}</a>
-          </article>
-
-          <article class="plan" aria-labelledby="plan-o">
-            <h3 id="plan-o" class="plan-name">{{t:plan.o.name}}</h3>
-            <p class="plan-price"><span class="plan-amount">{{t:plan.o.price}}</span> <span class="plan-unit">{{t:plan.o.unit}}</span></p>
-            <p class="plan-best"><span class="plan-label">{{t:plan.best}}</span> {{t:plan.o.best}}</p>
-            <h4 class="plan-label">{{t:plan.includes}}</h4>
-            <ul class="plan-list">
-              <li>{{t:plan.o.i1}}</li>
-              <li>{{t:plan.o.i2}}</li>
-              <li>{{t:plan.o.i3}}</li>
-              <li>{{t:plan.o.i4}}</li>
-            </ul>
-            <dl class="plan-terms">
-              <div><dt>{{t:plan.not}}</dt><dd>{{t:plan.o.not}}</dd></div>
-              <div><dt>{{t:plan.extra}}</dt><dd>{{t:plan.o.extra}}</dd></div>
-              <div><dt>{{t:plan.terms}}</dt><dd>{{t:plan.monthly}}</dd></div>
-            </dl>
-            <a class="button plan-cta" href="?topic=ongoing#review" data-topic="ongoing" data-track="CTA Click" data-position="pricing-ongoing">{{t:cta.discuss}}</a>
-          </article>
-        </div>
-
-        <article class="project" aria-labelledby="plan-p">
-          <div class="project-head">
-            <h3 id="plan-p" class="plan-name">{{t:proj.name}}</h3>
-            <p class="plan-price"><span class="plan-amount">{{t:proj.price}}</span></p>
-            <p class="plan-best"><span class="plan-label">{{t:plan.best}}</span> {{t:proj.best}}</p>
-            <p class="project-how">{{t:proj.how}}</p>
-            <a class="button plan-cta" href="?topic=project#review" data-topic="project" data-track="CTA Click" data-position="pricing-project">{{t:cta.discuss}}</a>
-          </div>
-          <div class="project-body">
-            <dl class="prices">
-              <div class="price-row"><dt>{{t:price.1.n}}</dt><dd class="price-amount">{{t:price.1.p}}</dd><dd class="price-desc">{{t:price.1.d}}</dd></div>
-              <div class="price-row"><dt>{{t:price.2.n}}</dt><dd class="price-amount">{{t:price.2.p}}</dd><dd class="price-desc">{{t:price.2.d}}</dd></div>
-              <div class="price-row"><dt>{{t:price.3.n}}</dt><dd class="price-amount">{{t:price.3.p}}</dd><dd class="price-desc">{{t:price.3.d}}</dd></div>
-              <div class="price-row price-row-small"><dt>{{t:price.5.n}}</dt><dd class="price-amount">{{t:price.5.p}}</dd><dd class="price-desc">{{t:price.5.d}}</dd></div>
-            </dl>
-            <p class="price-terms">{{t:price.terms}}</p>
-          </div>
-        </article>
-
-        <p class="price-note">{{t:price.reviewNote}} <a href="#review" data-topic="review" data-track="CTA Click" data-position="pricing-review">{{t:cta.primary}} <span aria-hidden="true">→</span></a></p>
+    <section id="contact" class="scene contact" aria-labelledby="contact-h2">
+      <div class="work-head">
+        <div class="giant" aria-hidden="true">Call</div>
+        <h2 id="contact-h2">{{t:home2.contactH2}}</h2>
       </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section id="about" class="section about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <!-- Portrait generated from Irving's own photos; shown at his request (2026-10-13). Not for Google Business Profile. -->
-        <figure class="portrait">
-          <img src="/images/irving-carrion.jpg" width="999" height="1250" alt="{{t:about.alt}}" loading="lazy" decoding="async">
-        </figure>
-        <div class="about-copy">
-          <h2 id="about-title">{{t:about.title}}</h2>
-          <p>{{t:about.p1}}</p>
-          <p>{{t:about.p2}}</p>
-          <p>{{t:about.p3}}</p>
-          <ul class="about-meta">
-            <li>{{t:about.m1}}</li>
-            <li>{{t:about.m2}}</li>
-            <li>{{t:about.m3}}</li>
-            <li>{{t:about.m4}}</li>
-          </ul>
-        </div>
+      <div class="dial">
+        <svg class="mk dial-arrow" data-draw viewBox="0 0 140 90" aria-hidden="true" focusable="false"><use href="#arrow-curve-right"/></svg>
+        <a class="dial-num" href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="contact"><span>{{t:contact.phone}}</span><svg class="mk dial-ul di-4" data-draw viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#underline-double"/></svg></a>
+        <p class="dial-alt"><a href="sms:{{@phoneTel}}" data-track="Text Click" data-position="contact">{{t:home2.contactOrText}}</a> <span aria-hidden="true">·</span> <a href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a></p>
+        <p class="dial-promise">{{t:home2.contactPromise}}</p>
       </div>
-    </section>
-
-    <!-- ================= HOW + FAQ ================= -->
-    <section id="how" class="section how" aria-labelledby="how-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="how-title">{{t:how.title}}</h2>
-        </header>
-        <ol class="steps">
-          <li><h3>{{t:how.1.t}}</h3><p>{{t:how.1.d}}</p></li>
-          <li><h3>{{t:how.2.t}}</h3><p>{{t:how.2.d}}</p></li>
-          <li><h3>{{t:how.3.t}}</h3><p>{{t:how.3.d}}</p></li>
-          <li><h3>{{t:how.4.t}}</h3><p>{{t:how.4.d}}</p></li>
-        </ol>
-
-        <div class="faq">
-          <div class="faq-head">
-            <h2 class="faq-title">{{t:faq.title}}</h2>
-            {{> byline}}
-          </div>
-          <div class="faq-list">
-            <details><summary>{{t:faq.q1}}</summary><p>{{t:faq.a1}}</p></details>
-            <details><summary>{{t:faq.q2}}</summary><p>{{t:faq.a2}}</p></details>
-            <details><summary>{{t:faq.q3}}</summary><p>{{t:faq.a3}}</p></details>
-            <details><summary>{{t:faq.q4}}</summary><p>{{t:faq.a4}}</p></details>
-            <details><summary>{{t:faq.q8}}</summary><p>{{t:faq.a8}}</p></details>
-            <details><summary>{{t:faq.q5}}</summary><p>{{t:faq.a5}}</p></details>
-            <details><summary>{{t:faq.q6}}</summary><p>{{t:faq.a6}}</p></details>
-            <details><summary>{{t:faq.q9}}</summary><p>{{t:faq.a9}}</p></details>
-            <details><summary>{{t:faq.q7}}</summary><p>{{t:faq.a7}}</p></details>
-            <details><summary>{{t:faq.q10}}</summary><p>{{t:faq.a10}}</p></details>
-            <details><summary>{{t:faq.q11}}</summary><p>{{t:faq.a11}}</p></details>
-            <details><summary>{{t:faq.q12}}</summary><p>{{t:faq.a12}}</p></details>
-            <details><summary>{{t:faq.q13}}</summary><p>{{t:faq.a13}}</p></details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FREE SITE REVIEW ================= -->
-    <section id="review" class="section review paper" aria-labelledby="review-title">
-      <div class="wrap review-grid">
-        <div class="review-copy">
-          <h2 id="review-title">{{t:review.title}}</h2>
-          <p class="review-lede">{{t:review.lede}}</p>
-          <h3 class="review-get">{{t:review.get}}</h3>
-          <ul class="review-list">
-            <li>{{t:review.g1}}</li>
-            <li>{{t:review.g2}}</li>
-            <li>{{t:review.g3}}</li>
-            <li>{{t:review.g4}}</li>
-          </ul>
-          <details class="sample">
-            <summary data-track="Sample Review Open">{{t:review.sample}}</summary>
-            <figure>
-              <img src="/images/review/old-home-1080-540.webp" srcset="/images/review/old-home-1080-540.webp 540w, /images/review/old-home-1080-1080.webp 1080w" sizes="(min-width: 1080px) 480px, 90vw" width="1080" height="900" alt="{{t:review.sampleAlt}}" loading="lazy" decoding="async">
-              <figcaption>{{t:review.sampleNote}}</figcaption>
-            </figure>
-            <ol>
-              <li>{{t:review.f1}}</li>
-              <li>{{t:review.f2}}</li>
-              <li>{{t:review.f3}}</li>
-            </ol>
-          </details>
-          <p class="review-self">{{t:review.self}} <a href="{{@auditPath}}" data-track="Self Check Click">{{t:review.selfLink}} <span aria-hidden="true">→</span></a></p>
-        </div>
-
-        <div class="form-card" id="quote-form">
-          <noscript><p class="form-privacy">{{t:form.noscript}} <a href="mailto:irving@icbusinesssystems.com">irving@icbusinesssystems.com</a></p></noscript>
-          <!-- Spam guard: no action in the HTML. On a real submit site.js POSTs to /api/contact (Pages Function). Until that
-               function has a mail provider it answers "not_configured" and site.js posts to FormSubmit instead, using the
-               base64 endpoint below (kept out of the HTML text so bots that read the page have nowhere to send fields).
-               The _subject/_captcha/_template/_blacklist/_autoresponse/_next fields are FormSubmit's; the function reads only _subject. -->
-          <form class="review-form" method="POST" aria-label="{{t:form.label}}" data-review-form
-                data-ep="aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2lydmluZ2NhcnJpb24uMTdAZ21haWwuY29t"
-                data-err-site="{{t:form.errSite}}" data-err-name="{{t:form.errName}}" data-err-email="{{t:form.errEmail}}" data-err-phone="{{t:form.errPhone}}"
-                data-label-email="{{t:form.contactEmail}}" data-label-text="{{t:form.contactText}}" data-label-call="{{t:form.contactCall}}" data-sending="{{t:form.sending}}"
-                data-site-required="{{t:form.site}}" data-site-optional="{{t:form.siteOptional}}" data-topic-note="{{t:form.topicNote}}"
-                data-subject-review="{{t:form.subject}}" data-subject-consulting="{{t:form.subject.consulting}}" data-subject-support="{{t:form.subject.support}}" data-subject-ongoing="{{t:form.subject.ongoing}}" data-subject-project="{{t:form.subject.project}}"
-                data-autoresponse-review="{{t:form.autoresponse}}" data-autoresponse-paid="{{t:form.autoresponsePaid}}"
-                data-topic-consulting="{{t:topic.consulting}}" data-topic-support="{{t:topic.support}}" data-topic-ongoing="{{t:topic.ongoing}}" data-topic-project="{{t:topic.project}}"
-                data-err-send="{{t:form.errSend}}" data-err-verify="{{t:form.errVerify}}" data-turnstile="{{@turnstileSitekey}}"
-                data-next="{{@thanksAbs}}">
-            <input type="hidden" name="_subject" value="{{t:form.subject}}">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_blacklist" value="wholesale prices, shop now, buy backlinks, guest post, casino, viagra, cialis">
-            <input type="hidden" name="_autoresponse" value="{{t:form.autoresponse}}">
-            <input type="hidden" name="_next" value="{{@thanksAbs}}">
-            <input type="hidden" name="page_language" value="{{@lang}}">
-            <div class="hp" aria-hidden="true"><label for="f-honey">Leave empty</label><input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
-
-            <div class="error-summary" role="alert" tabindex="-1" hidden>
-              <p>{{t:form.errTitle}}</p>
-              <ul></ul>
-            </div>
-
-            <div class="field">
-              <label for="f-topic">{{t:form.topic}}</label>
-              <select id="f-topic" name="topic">
-                <option value="review" selected>{{t:form.t.review}}</option>
-                <option value="consulting">{{t:form.t.consulting}}</option>
-                <option value="support">{{t:form.t.support}}</option>
-                <option value="ongoing">{{t:form.t.ongoing}}</option>
-                <option value="project">{{t:form.t.project}}</option>
-              </select>
-              <p class="topic-note" id="f-topic-note" aria-live="polite" hidden></p>
-            </div>
-            <div class="field">
-              <label for="f-site">{{t:form.site}}</label>
-              <p class="hint" id="f-site-hint">{{t:form.siteHint}}</p>
-              <input type="text" id="f-site" name="website" inputmode="url" autocomplete="url" required maxlength="500" aria-describedby="f-site-hint">
-              <p class="field-error" id="f-site-err" hidden></p>
-            </div>
-            <div class="field">
-              <label for="f-name">{{t:form.name}}</label>
-              <input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100">
-              <p class="field-error" id="f-name-err" hidden></p>
-            </div>
-            <fieldset class="field method">
-              <legend>{{t:form.method}}</legend>
-              <div class="method-options">
-                <label><input type="radio" name="contact_method" value="email" checked> <span>{{t:form.mEmail}}</span></label>
-                <label><input type="radio" name="contact_method" value="text"> <span>{{t:form.mText}}</span></label>
-                <label><input type="radio" name="contact_method" value="call"> <span>{{t:form.mCall}}</span></label>
-              </div>
-            </fieldset>
-            <div class="field">
-              <label for="f-contact">{{t:form.contactEmail}}</label>
-              <input type="email" id="f-contact" name="email" autocomplete="email" required maxlength="200">
-              <p class="field-error" id="f-contact-err" hidden></p>
-            </div>
-            <div class="field">
-              <label for="f-message">{{t:form.message}}</label>
-              <textarea id="f-message" name="message" rows="3" maxlength="2000" placeholder="{{t:form.messageHint}}"></textarea>
-            </div>
-            <div class="turnstile-slot" data-turnstile-slot></div>
-            <p class="field-error send-error" role="alert" tabindex="-1" hidden></p>
-            <button type="submit" class="button button-large button-block">{{t:form.submit}}</button>
-            <p class="form-privacy">{{t:form.privacy}}</p>
-          </form>
-        </div>
-      </div>
+      {{> form-ic}}
     </section>
   </main>
-
-{{> footer}}
-
-  <div class="sticky-cta" aria-label="{{t:sticky.label}}" role="region">
-    <a class="button" href="#review" data-track="CTA Click" data-position="sticky">{{t:cta.primary}}</a>
-    <a class="button button-ghost" href="mailto:irving@icbusinesssystems.com" data-track="Email Click">{{t:cta.email}}</a>
-  </div>
-
-  <!-- Self-check -> review form prefill (kept from Release 1, mapped to the new fields).
-       Dynamic import so a module failure can never break the lead path. -->
-  <script type="module">
-    const STORAGE_KEY = 'icbs.pendingAudit';
-    const TTL_MS = 30 * 60 * 1000;
-    const track = (e) => { if (typeof window.plausible === 'function') { try { window.plausible(e); } catch (x) {} } };
-    import('/validate.mjs?v=1').then(({ validatePendingAudit }) => {
-      let raw = null;
-      try { raw = sessionStorage.getItem(STORAGE_KEY); } catch (e) { return; }
-      if (!raw) return;
-      let data = null;
-      try { data = JSON.parse(raw); } catch (e) { sessionStorage.removeItem(STORAGE_KEY); track('Quote Prefill Failed'); return; }
-      const v = validatePendingAudit(data);
-      if (!v || Date.now() - v.ts > TTL_MS) { sessionStorage.removeItem(STORAGE_KEY); track('Quote Prefill Failed'); return; }
-      const form = document.querySelector('[data-review-form]');
-      if (!form) return;
-      const site = form.querySelector('[name="website"]');
-      const msg = form.querySelector('[name="message"]');
-      if (site && v.websiteUrl) site.value = v.websiteUrl;
-      if (msg) msg.value = ['From the 90-second self-check:', '  Business: ' + (v.businessName || ''), '  Score: ' + v.score + '/100', '  Top issue: ' + (v.topLeakIssue || 'none'), '  Type: ' + (v.niche || '')].join('\n');
-      form.addEventListener('submit', () => { try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {} }, { once: true });
-      track('Quote Prefill Success');
-    }).catch(() => { try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {} track('Quote Prefill Failed'); });
-  </script>
-  <script src="/site.js?v={{@v}}" defer></script>
+{{> footer-ic}}
+  <script src="/ic.js?v={{@v}}" defer></script>
 </body>
 </html>

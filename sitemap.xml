@@ -109,6 +109,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/website-promo-video/"/>
   </url>
   <url>
+    <loc>https://icbusinesssystems.com/website-accessibility-audit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/website-accessibility-audit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/auditoria-de-accesibilidad-web/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/website-accessibility-audit/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/es/auditoria-de-accesibilidad-web/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/website-accessibility-audit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/auditoria-de-accesibilidad-web/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/website-accessibility-audit/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/school-websites/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/school-websites/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/sitios-web-para-escuelas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/school-websites/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/es/sitios-web-para-escuelas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/school-websites/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/sitios-web-para-escuelas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/school-websites/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/es/contacto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/work/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/trabajos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/work/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/es/trabajos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/trabajos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/work/"/>
+  </url>
+  <url>
     <loc>https://icbusinesssystems.com/work/s-meredith-plumbing/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/work/s-meredith-plumbing/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/trabajos/s-meredith-plumbing/"/>
@@ -119,6 +167,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/work/s-meredith-plumbing/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/trabajos/s-meredith-plumbing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/work/s-meredith-plumbing/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/work/mia-beauty-boutique/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/work/mia-beauty-boutique/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/trabajos/mia-beauty-boutique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/work/mia-beauty-boutique/"/>
+  </url>
+  <url>
+    <loc>https://icbusinesssystems.com/es/trabajos/mia-beauty-boutique/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icbusinesssystems.com/work/mia-beauty-boutique/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://icbusinesssystems.com/es/trabajos/mia-beauty-boutique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icbusinesssystems.com/work/mia-beauty-boutique/"/>
   </url>
   <url>
     <loc>https://icbusinesssystems.com/guides/google-profile-checklist</loc>

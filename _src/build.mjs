@@ -11,7 +11,7 @@ import { BOOKING_URL, AGENCY_LEADS_URL, GUIDE_PDF_PATH } from "./links.mjs";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, "..");
 const ORIGIN = "https://icbusinesssystems.com";
-const ASSET_VERSION = "27";
+const ASSET_VERSION = "33";
 // Public Cloudflare Turnstile site key (widget "icbusinesssystems.com contact form", Irving's Cloudflare account;
 // the matching secret is TURNSTILE_SECRET_KEY on the Pages project). Empty string = the form skips Turnstile.
 const TURNSTILE_SITEKEY = "0x4AAAAAAFzIEdDfNswGYp-_";
@@ -21,6 +21,18 @@ const UPDATED_TEXT = { en: "October 29, 2026", es: "29 de octubre de 2026" };
 
 // Service pages share _src/pages/service.html. `svc` picks the strings prefix (svc.<svc>.*),
 // `rel` the three related service pages linked at the bottom.
+// Home page report card: {{ifreport}}...{{/ifreport}} keeps its body only when _src/report.json exists and has a
+// non-empty string for every key below (written by the lead after the measured gates); otherwise the block is dropped.
+const REPORT_KEYS = ["speed", "a11y", "langs", "pages", "layout"];
+function loadReport() {
+  const p = join(SRC, "report.json");
+  if (!existsSync(p)) return null;
+  let r;
+  try { r = JSON.parse(readFileSync(p, "utf8")); } catch { return null; }
+  return r && REPORT_KEYS.every((k) => typeof r[k] === "string" && r[k].trim()) ? r : null;
+}
+const REPORT = loadReport();
+
 const service = (svc, en, es, rel) => ({
   en, es, tpl: "service", svc, rel,
   out: { en: en.slice(1) + "index.html", es: es.slice(1) + "index.html" },
@@ -40,10 +52,18 @@ const PAGES = {
   analytics: service("analytics", "/google-analytics-search-console-setup/", "/es/configuracion-google-analytics-search-console/", ["web", "gbp", "aiCheck"]),
   squarespace: service("squarespace", "/squarespace-website-fixes/", "/es/arreglos-sitio-squarespace/", ["web", "analytics", "video"]),
   video: service("video", "/website-promo-video/", "/es/video-promocional-de-sitio-web/", ["web", "squarespace", "aiCheck"]),
+  a11y: service("a11y", "/website-accessibility-audit/", "/es/auditoria-de-accesibilidad-web/", ["schools", "web", "analytics"]),
+  schools: service("schools", "/school-websites/", "/es/sitios-web-para-escuelas/", ["a11y", "web", "gbp"]),
+  contact: { en: "/contact/", es: "/es/contacto/", tpl: "contact", out: { en: "contact/index.html", es: "es/contacto/index.html" } },
+  workIndex: { en: "/work/", es: "/es/trabajos/", tpl: "work", out: { en: "work/index.html", es: "es/trabajos/index.html" } },
   // Case studies share _src/pages/case.html. `cs` picks the strings prefix (case.<cs>.*).
   caseSm: {
     en: "/work/s-meredith-plumbing/", es: "/es/trabajos/s-meredith-plumbing/", tpl: "case", cs: "sm",
     out: { en: "work/s-meredith-plumbing/index.html", es: "es/trabajos/s-meredith-plumbing/index.html" },
+  },
+  caseMia: {
+    en: "/work/mia-beauty-boutique/", es: "/es/trabajos/mia-beauty-boutique/", tpl: "case-mia", cs: "mia",
+    out: { en: "work/mia-beauty-boutique/index.html", es: "es/trabajos/mia-beauty-boutique/index.html" },
   },
   // Free guides (lead magnets). English only: no es output, no hreflang alternates, an English-only sitemap entry;
   // `es` is where the language switch goes. `updated` overrides the site-wide byline date for this page.
@@ -90,6 +110,8 @@ function render(tpl, lang, page) {
     bookingUrl: BOOKING_URL,
     agencyLeadsUrl: AGENCY_LEADS_URL,
     guidePdfPath: GUIDE_PDF_PATH,
+    phoneTel: "+19782281183",
+    phoneDisplay: "(978) 228-1183",
   };
   // includes first (one level is enough for this site; repeat for nested partials)
   for (let i = 0; i < 3; i++) {
@@ -103,6 +125,13 @@ function render(tpl, lang, page) {
     if (!v) throw new Error(`{{${name}}} used in ${page}, which has no value for it`);
     return v;
   });
+  // {{has:key}}...{{/has}} keeps its body only when that string exists and is not empty
+  // (innermost first, so blocks may nest)
+  for (let prev = ""; prev !== tpl;) {
+    prev = tpl;
+    tpl = tpl.replace(/\{\{has:([\w.]+)\}\}((?:(?!\{\{has:)[\s\S])*?)\{\{\/has\}\}/g, (_, key, body) => (strings[lang][key] ? body : ""));
+  }
+  tpl = tpl.replace(/\{\{ifreport\}\}([\s\S]*?)\{\{\/ifreport\}\}\n?/g, (_, body) => (REPORT ? body : ""));
   // {{url:pageKey}} = that page's path in the current language (English-only pages: always the English path)
   tpl = tpl.replace(/\{\{url:(\w+)\}\}/g, (_, key) => {
     if (!PAGES[key]) throw new Error(`Unknown page "${key}" in {{url:}} (${page})`);
@@ -127,7 +156,7 @@ function render(tpl, lang, page) {
     })
     .replace(/\{\{if:(en|es)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, l, body) => (l === lang ? body : ""));
   // English-only pages: drop the hreflang alternates the shared head adds (there is no Spanish version to point at).
-  if (def.enOnly) out = out.replace(/\n[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
+  if (def.enOnly) out = out.replace(/\n[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "").replace(/ hreflang="es"/g, "");
   if (/\{\{/.test(out)) throw new Error(`Unrendered template tag left in ${page} (${lang}): ${out.match(/\{\{[^}]*\}\}/)[0]}`);
   return { html: out, used };
 }

@@ -1,0 +1,91 @@
+/* worldgen seed 375991 . hash 4f06c2af37 . web design and business systems for local trades, schools and service businesses, one-person, Lawrence MA
+   regenerate: node cli.mjs roll --seed 375991 --n 1 --business "web design and business systems for local trades, schools and service businesses, one-person, Lawrence MA" --evidence "#D4AF37"
+   fonts (prototype only; self-host + subset for production): https://fonts.googleapis.com/css2?family=Castoro+Titling&family=Castoro:ital@0;1&display=swap
+   Castoro Titling + Castoro . OFL 1.1 . Google Fonts (Tiro Typeworks) */
+:root {
+  /* palette: dominant family */
+  --c-dom-deep: #140F00;
+  --c-dom-base: #594D00;
+  --c-dom-raised: #837200;
+  --c-dom-pale: #EFEACF;
+  --c-dom-support: #8F875D;
+  /* palette: neutral (tinted toward the dominant) */
+  --c-paper: #F5F4EB;
+  --c-light: #FCFBF7;
+  --c-rule: #D3D1C6;
+  --c-ink: #120E00;
+  --c-muted: #5B5849;
+  --c-muted-on-dark: #C1BEAC;
+  /* palette: action accent (actions only, <= 10% of area) */
+  --c-accent: #D0BF68;
+  --c-accent-pressed: #BCAC55;
+  --c-on-accent: #140F00;
+  /* roles */
+  --ground: #140F00;
+  --reading: #F5F4EB;
+  --raised: #837200;
+  --text: #F5F4EB;
+  --text-muted: #C1BEAC;
+  --link: #EFEACF;
+  --rule: #837200;
+  --action: #D0BF68;
+  --action-pressed: #BCAC55;
+  --on-action: #140F00;
+  --focus: #F5F4EB;
+  /* type */
+  --font-display: "Castoro Titling", Georgia, serif;
+  --font-text: "Castoro", Georgia, serif;
+  --w-regular: 400;
+  --w-emphasis: 400;
+  --w-display: 400;
+  --fs-caption: 0.875rem; /* 14 -> 14 px */
+  --fs-body: 1.125rem; /* 18 -> 18 px */
+  --fs-lead: 1.375rem; /* 22 -> 22 px */
+  --fs-h3: 1.6875rem; /* 27 -> 27 px */
+  --fs-h2: 2.0625rem; /* 33 -> 33 px */
+  --fs-h1: clamp(2.6875rem, 1.7357rem + 3.9048vw, 5.25rem); /* 43 -> 84 px */
+  --fs-moment: clamp(3.25rem, 2.0196rem + 5.0476vw, 6.5625rem); /* 52 -> 105 px */
+  --lh-caption: 1.4;
+  --lh-body: 1.55;
+  --lh-lead: 1.45;
+  --lh-h3: 1.2;
+  --lh-h2: 1.1;
+  --lh-h1: 1.02;
+  --lh-moment: 1;
+  --track-display: -0.01em;
+  --track-label: 0em;
+  /* space: one base x one multiplier */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4.5rem; /* 72px */
+  --section-compact: clamp(2.5rem, 2.1286rem + 1.5238vw, 3.5rem); /* 40 -> 56 px */
+  --section-standard: clamp(3.5rem, 2.5714rem + 3.8095vw, 6rem); /* 56 -> 96 px */
+  --section-feature: clamp(5rem, 3.5143rem + 6.0952vw, 9rem); /* 80 -> 144 px */
+  /* grid */
+  --grid-max: 1280px;
+  --grid-gutter: 24px;
+  --grid-cols: 6;
+  --grid-major: 66.7%;
+  --measure: 64ch;
+  /* shape + physics */
+  --radius: 4px; /* owner override 2026-11-11: slightly rounded buttons (roll gave 0px) */
+  --target: 44px;
+  --focus-width: 3px;
+  /* motion */
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --dur-fast: 191ms;
+  --dur-base: 334ms;
+  --dur-slow: 429ms;
+  /* photo grade (apply in the edit, not as a CSS filter in production) */
+  --grade-temp: 250; /* kelvin shift */
+  --grade-contrast: 1.14;
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; } }
+:where(a, button, input, select, textarea, [role="button"]) { min-height: var(--target); }
+:where(a, button, input, select, textarea, [role="button"]):focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 3px; }
+html { font-synthesis: none; }

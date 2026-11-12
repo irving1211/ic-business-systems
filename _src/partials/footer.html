@@ -1,13 +1,18 @@
-  <footer class="footer">
+  <footer class="footer band-ink">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">IC</span>
+        <p class="wordmark">IC Business Systems</p>
         <p>{{t:footer.line}}</p>
+        <p>{{t:footer.place}}</p>
       </div>
       <div class="footer-contact">
         <p class="footer-write">{{t:footer.write}}</p>
+        <p class="footer-phone">{{t:contact.phone}}</p>
+        <p class="footer-pair">
+          <a href="tel:{{@phoneTel}}" data-track="Phone Click" data-position="footer">{{t:contact.callLabel}}</a>
+          <a href="sms:{{@phoneTel}}" data-track="Text Click" data-position="footer">{{t:contact.textLabel}}</a>
+        </p>
         <a class="footer-email" href="mailto:irving@icbusinesssystems.com" data-track="Email Click">irving@icbusinesssystems.com</a>
-        <p>{{t:footer.place}}</p>
       </div>
       <nav class="footer-services" aria-labelledby="footer-services-title">
         <p id="footer-services-title" class="footer-write">{{t:footer.services}}</p>
@@ -19,14 +24,16 @@
           <li><a href="{{url:analytics}}">{{t:svc.analytics.short}}</a></li>
           <li><a href="{{url:squarespace}}">{{t:svc.squarespace.short}}</a></li>
           <li><a href="{{url:video}}">{{t:svc.video.short}}</a></li>
+          <li><a href="{{url:a11y}}">{{t:svc.a11y.short}}</a></li>
+          <li><a href="{{url:schools}}">{{t:svc.schools.short}}</a></li>
+        </ul>
+        <ul class="footer-svc footer-links">
+          <li><a href="{{url:workIndex}}">{{t:nav.work}}</a></li>
+          <li><a href="{{@auditPath}}">{{t:footer.selfcheck}}</a></li>
+          <li><a href="{{url:guideGbp}}" hreflang="en">{{t:footer.guide}}</a></li>
+          <li><a href="{{@altUrl}}" lang="{{t:lang.switchShort}}" data-track="Language Switch">{{t:lang.switchLong}}</a></li>
         </ul>
       </nav>
-      <ul class="footer-links">
-        <li><a href="{{@auditPath}}">{{t:footer.selfcheck}}</a></li>
-        <li><a href="{{url:guideGbp}}" hreflang="en">{{t:footer.guide}}</a></li>
-        <li><a href="{{@altUrl}}" lang="{{t:lang.switchShort}}" data-track="Language Switch">{{t:lang.switchLong}}</a></li>
-        <li><a href="https://www.fiverr.com/irving1211" target="_blank" rel="noopener me" data-track="Fiverr Click">{{t:footer.fiverr}}</a></li>
-        <li>{{t:footer.rights}}</li>
-      </ul>
     </div>
+    <div class="wrap footer-base"><p>{{t:footer.rights}}</p></div>
   </footer>
